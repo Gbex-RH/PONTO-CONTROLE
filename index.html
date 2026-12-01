@@ -6192,6 +6192,7 @@ function audDentroDoContrato(dia, func) {
 }
 
 // Regra 9 — dias sem trabalho (ignorar quando sem batidas)
+const AUD_RE_FALTA_FOLHA = /FALTA\s*[\[(]\s*FOLHA\s*[\])]/i;   // v98b: só falta que desconta na folha (não a abonada)
 const AUD_RE_SEM_TRABALHO = /FOLGA|F[EÉ]RIAS|LICEN[CÇ]A|FALTA|ATESTADO|AFASTAMENTO/i;
 
 function audBatidasOrdenadas(dia) {
@@ -6524,6 +6525,23 @@ const AUD_REGRAS = [
         impacto: 'ambos'
       }];
     }
+  },
+
+  // ── Falta apontada pelo Fortes (v98b) ──
+  //  O espelho mostra "FALTA [FOLHA]" quando a falta vai para a folha de pagamento (desconto).
+  //  Falta justificada/abonada aparece com outro texto (ex.: "FALTA ABON. (DECLARAÇÃO...)") e NÃO entra aqui.
+  {
+    id: 'falta_folha',
+    nome: 'Falta apontada (FOLHA)',
+    check(dia, ctx) {
+      if (!AUD_RE_FALTA_FOLHA.test(dia.detalheTexto || '')) return null;
+      return [{
+        classe: 'inconsistencia', gravidade: 'media',
+        descricao: 'Falta apontada no espelho do Fortes (vai para a folha)' + (dia.prev ? ' — jornada prevista de ' + audFmtMin(dia.prev) : ''),
+        esperado: 'Conferir se a falta procede; se houver justificativa (atestado, abono), lançar no Fortes antes de fechar a folha',
+        impacto: 'colaborador'
+      }];
+    }
   }
 ];
 
@@ -6569,7 +6587,20 @@ function audAuditar(funcionarios, opcoes) {
       const tipoDia = audTipoDia(dia, func, feriados);
       // Regra 9 — dias sem trabalho e sem batidas: ignorar
       const semTrabalho = !batidas.length && AUD_RE_SEM_TRABALHO.test(dia.detalheTexto);
-      if (semTrabalho && !/AUS[EÊ]NCIA/i.test(dia.detalheTexto)) continue;
+      if (semTrabalho && !/AUS[EÊ]NCIA/i.test(dia.detalheTexto)) {
+        // v98b: dia de FALTA [FOLHA] sem batidas não passa pelas outras regras, mas a falta é apontada
+        const rf = AUD_REGRAS.find(r => r.id === 'falta_folha');
+        if (rf && !regrasDesativadas.has('falta_folha')) {
+          for (const r of (rf.check(dia, { func, batidas, tipoDia, semTrabalho }) || [])) {
+            issues.push({
+              dia: dia.rotulo, tipoDia, regraId: rf.id, regra: rf.nome,
+              prev: dia.prev, trab: dia.trab, saldo: (dia.trab === null ? null : dia.trab - (dia.prev || 0)),
+              hExtra: dia.hExtra, atSa: dia.atSa, abono: dia.abono, adNot: dia.adNot, ...r
+            });
+          }
+        }
+        continue;
+      }
       // Fora do contrato (antes da admissão / depois da rescisão): ignorar
       if (!audDentroDoContrato(dia, func) && !batidas.length) continue;
 
@@ -6725,10 +6756,10 @@ function audRender() {
   const res = audResultadoAtual || [];
   document.getElementById('aud-resumo-card').style.display = 'block';
 
-  let nInc = 0, nMan = 0;
+  let nInc = 0, nMan = 0, nFal = 0;
   const porTipo = {};
   res.forEach(r => r.issues.forEach(i => {
-    if (i.classe === 'manual') nMan++; else nInc++;
+    if (i.classe === 'manual') nMan++; else if (i.regraId === 'falta_folha') nFal++; else nInc++;   // v98b: falta tem chip próprio
     porTipo[i.regra] = porTipo[i.regra] || { inc: 0, man: 0 };
     if (i.classe === 'manual') porTipo[i.regra].man++; else porTipo[i.regra].inc++;
   }));
@@ -6744,6 +6775,7 @@ function audRender() {
     chip(res.length, 'Empregados no espelho') +
     chip(comApontamento, 'Com apontamento', comApontamento ? 'var(--yellow)' : 'var(--green)') +
     chip(nInc, 'Inconsistências', nInc ? 'var(--red)' : 'var(--green)') +
+    chip(nFal, 'Faltas (folha)', nFal ? 'var(--red)' : 'var(--text-muted)') +
     chip(nMan, 'Verificações manuais', nMan ? 'var(--yellow)' : 'var(--text-muted)');
 
   // Alertas sistêmicos (valem para a data inteira, não para um empregado)
