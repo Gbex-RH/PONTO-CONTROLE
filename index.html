@@ -595,6 +595,7 @@
     <button class="tab-btn hidden" id="tab-btn-validacao" onclick="switchTab('validacao')"><span class="tab-icon">✅</span><span class="tab-label">Validação &amp; AFDT</span><span class="tab-tooltip">Validação &amp; AFDT</span></button>
     <button class="tab-btn hidden" id="tab-btn-auditoria" onclick="switchTab('auditoria')"><span class="tab-icon">🔍</span><span class="tab-label">Auditoria</span><span class="tab-tooltip">Auditoria</span></button>
     <button class="tab-btn hidden" id="tab-btn-fechamento" onclick="window.open('fechamento/', '_blank')"><span class="tab-icon">🧪</span><span class="tab-label">Fechamento (teste)</span><span class="tab-tooltip">Fechamento (teste)</span></button>
+    <button class="tab-btn hidden" id="tab-btn-robo" onclick="window.open('https://github.com/Gbex-RH/ponto-rh-automacao/actions/workflows/processar_ponto.yml', '_blank', 'noopener')"><span class="tab-icon">🤖</span><span class="tab-label">Rodar robô</span><span class="tab-tooltip">Rodar robô (abre o GitHub: Run workflow)</span></button>
     <button class="tab-btn hidden" id="tab-btn-relogio" onclick="switchTab('relogio')"><span class="tab-icon">🕐</span><span class="tab-label">Bater Ponto</span><span class="tab-tooltip">Bater Ponto</span></button>
     <button class="tab-btn hidden" id="tab-btn-batidas" onclick="switchTab('batidas')"><span class="tab-icon">📋</span><span class="tab-label">Meus Lançamentos (HO)</span><span class="tab-tooltip">Meus Lançamentos (HO)</span></button>
   </div>
@@ -1848,6 +1849,8 @@ function iniciarApp() {
   const visibilidade = {
     pendencias: true, lancamento: true, meus: true, jornadas: true,
     validacao: isAdmin, auditoria: isAdmin, cadastros: isAdmin, fechamento: isAdmin,
+    // v98c: atalho para rodar o robô à mão — só o admin Breno. É só um link: quem dispara é o GitHub (exige o login dele lá).
+    robo: isAdmin && /^BRENO(?:\s|$)/i.test(currentUser.nome || ''),
     relogio: false, batidas: false
   };
   document.querySelectorAll('.tabs-nav .tab-btn').forEach(b => {

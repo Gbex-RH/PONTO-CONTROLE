@@ -70,15 +70,56 @@
 
   // AFDT ÚNICO do mês: tudo o que está no espelho simulado e ainda não está no espelho do Fortes.
   // A data é a de calendário da batida: a do próprio AFDT do app (b.cal) ou, nas batidas geradas pela ferramenta, a ordem no turno.
-  function linhasAFDT(sim, espelho, mesRef) {
+  //
+  // VARIAÇÃO DE 1 A 5 MIN (12/2026, decisão do Breno): o gestor costuma informar a batida esquecida num horário redondo
+  // (07:00). Para o AFDT não sair com horários todos redondos, as batidas que o GESTOR informou e que são NOVAS no dia
+  // (e só as terminadas em :00/:15/:30/:45) variam de 1 a 5 min. Regras:
+  //  - nunca em batida do relógio, do app de home office, pré-assinalada, de viagem, de intervalo (regra TI) ou da ferramenta;
+  //  - só em dia que já está dentro da tolerância (sem HE e sem atraso): depois da variação |trabalhado − previsto| continua ≤ 10 min
+  //    (a tolerância do Fortes é POR DIA), ou seja, a variação nunca muda pagamento;
+  //  - a sequência continua crescente e o intervalo nunca fica menor que o original;
+  //  - determinística: o mesmo dia gera sempre o mesmo horário (não muda entre duas gerações do arquivo).
+  const TOL_DIA = 10;
+  const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  function variacoesDia(cod, d) {
+    const out = new Map(), bats = d.bats || [];
+    if (d.situacao !== 'ok' || d.trab == null || !d.prev || d.he || d.at || bats.length % 2) return out;
+    const cand = []; bats.forEach((b, i) => { if (b.origem === 'gestor' && b.novo && b.t % 15 === 0) cand.push(i); });
+    if (!cand.length) return out;
+    const chave = i => `${cod}|${d.num}|${M.fmt(bats[i].t)}`;
+    const mag = cand.map(i => 1 + hash(chave(i)) % 5), sinal = cand.map(i => (hash('s' + chave(i)) & 1) ? 1 : -1);
+    const itv0 = bats.length >= 4 ? bats[2].r - bats[1].r : null;
+    for (let k = 5; k >= 1; k--) {
+      const sh = new Map(); let net = 0;
+      cand.forEach((i, j) => { const s = sinal[j] * Math.min(mag[j], k); sh.set(i, s); net += (i % 2 === 0 ? -s : s); });   // entrada mais tarde = menos trabalho; saída mais tarde = mais
+      if (Math.abs(d.trab + net - d.prev) > TOL_DIA) continue;
+      const r = bats.map((b, i) => b.r + (sh.get(i) || 0));
+      if (r.some((x, i) => i && x <= r[i - 1])) continue;
+      if (cand.some(i => bats[i].t + sh.get(i) < 0 || bats[i].t + sh.get(i) > 1439)) continue;
+      if (itv0 !== null && r[2] - r[1] < itv0) continue;
+      sh.forEach((s, i) => out.set(bats[i], s));
+      return out;
+    }
+    return out;
+  }
+
+  // opts.variar (padrão: sim) · opts.registro: array que recebe {cod, nome, dia, informado, enviado} de cada batida variada
+  function linhasAFDT(sim, espelho, mesRef, opts) {
+    opts = opts || {};
+    const variar = opts.variar !== false;
     const linhas = new Set(), ult = new Date(mesRef.ano, mesRef.mes, 0).getDate();
     for (const e of Object.values(sim)) {
       const pis = (espelho[e.codigo] || {}).pis; if (!pis) continue;
-      for (const d of Object.values(e.dias)) for (const b of d.bats) {
-        if (b.origem === 'espelho' || b.origem === 'automática') continue;
-        let dia = d.num + (b.cal !== undefined ? b.cal : (b.r >= 1440 ? 1 : 0)), mes = mesRef.mes, ano = mesRef.ano;
-        if (dia > ult) { dia -= ult; mes++; if (mes > 12) { mes = 1; ano++; } }
-        linhas.add(M.pis11(pis) + dd(dia) + dd(mes) + ano + M.fmt(b.t).replace(':', ''));
+      for (const d of Object.values(e.dias)) {
+        const vari = variar ? variacoesDia(e.codigo, d) : new Map();
+        for (const b of d.bats) {
+          if (b.origem === 'espelho' || b.origem === 'automática') continue;
+          let dia = d.num + (b.cal !== undefined ? b.cal : (b.r >= 1440 ? 1 : 0)), mes = mesRef.mes, ano = mesRef.ano;
+          if (dia > ult) { dia -= ult; mes++; if (mes > 12) { mes = 1; ano++; } }
+          const t = b.t + (vari.get(b) || 0);
+          if (vari.has(b) && opts.registro) opts.registro.push({ cod: e.codigo, nome: e.nome || (espelho[e.codigo] || {}).nome || '', dia: d.num, informado: M.fmt(b.t), enviado: M.fmt(t) });
+          linhas.add(M.pis11(pis) + dd(dia) + dd(mes) + ano + M.fmt(t).replace(':', ''));
+        }
       }
     }
     return [...linhas];
