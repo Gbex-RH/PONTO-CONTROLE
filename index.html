@@ -577,7 +577,7 @@
         <button class="empresa-btn gblog" id="btn-gblog" onclick="setEmpresa('GBLOG')">GBLOG</button>
       </div>
       <span class="topbar-user">Olá, <strong id="topbar-nome">—</strong></span>
-      <span style="font-size:10px;color:var(--text-muted);opacity:.6;border:1px solid var(--border);border-radius:4px;padding:2px 6px;">v97</span>
+      <span style="font-size:10px;color:var(--text-muted);opacity:.6;border:1px solid var(--border);border-radius:4px;padding:2px 6px;">v98</span>
       <button class="btn-ghost" onclick="trocarMinhaSenha()" title="Trocar minha senha">🔑</button>
       <button class="btn-ghost" onclick="doLogout()">Sair</button>
     </div>
@@ -1144,6 +1144,7 @@
           <div><label style="display:block;font-size:12px;color:var(--text-muted);font-weight:600;margin-bottom:4px">CPF (login)</label><input id="cad-cpf" maxlength="14" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:var(--font);font-size:13px;padding:7px 10px;border-radius:var(--radius-sm);outline:none;width:150px"></div>
           <div style="flex:1;min-width:240px"><label style="display:block;font-size:12px;color:var(--text-muted);font-weight:600;margin-bottom:4px">Nome completo</label><input id="cad-nome" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:var(--font);font-size:13px;padding:7px 10px;border-radius:var(--radius-sm);outline:none;width:100%"></div>
           <div><label style="display:block;font-size:12px;color:var(--text-muted);font-weight:600;margin-bottom:4px">Nome curto</label><input id="cad-nomec" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:var(--font);font-size:13px;padding:7px 10px;border-radius:var(--radius-sm);outline:none;width:150px"></div>
+          <div><label style="display:block;font-size:12px;color:var(--text-muted);font-weight:600;margin-bottom:4px">E-mail para cobrança de pendências</label><input id="cad-email" type="email" placeholder="gestor@empresa.com.br" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:var(--font);font-size:13px;padding:7px 10px;border-radius:var(--radius-sm);outline:none;width:260px"></div>
           <div><label style="display:block;font-size:12px;color:var(--text-muted);font-weight:600;margin-bottom:4px">Perfil</label><select id="cad-perfil" onchange="cadPerfilChange()" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:var(--font);font-size:13px;padding:7px 10px;border-radius:var(--radius-sm);outline:none">
             <option value="gestor">Gestor</option><option value="admin">Admin (acesso total)</option><option value="empregado">Home office (só bate ponto)</option></select></div>
           <div id="cad-senha-box"><label style="display:block;font-size:12px;color:var(--text-muted);font-weight:600;margin-bottom:4px">Senha inicial</label><input id="cad-senha" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:var(--font);font-size:13px;padding:7px 10px;border-radius:var(--radius-sm);outline:none;width:150px" placeholder="mín. 6 caracteres"></div>
@@ -4936,6 +4937,7 @@ function cadAbrirForm(cpf) {
   const cpfEl = document.getElementById('cad-cpf'); cpfEl.value = cpf || ''; cpfEl.disabled = !!cpf;
   document.getElementById('cad-nome').value = u.nome || '';
   document.getElementById('cad-nomec').value = u.nomeC || '';
+  document.getElementById('cad-email').value = u.email || '';
   document.getElementById('cad-perfil').value = u.admin ? 'admin' : (u.perfil === 'empregado' ? 'empregado' : 'gestor');
   document.getElementById('cad-senha-box').style.display = cpf ? 'none' : '';
   document.getElementById('cad-senha').value = '';
@@ -5040,6 +5042,10 @@ async function cadSalvar() {
     atualizado_por: currentUser.nome, atualizado_em: new Date().toISOString()
   };
   if (ant.uid) u.uid = ant.uid;
+  // v98: e-mail para a cobrança automática de pendências (dia 18). Opcional; só vale para gestor.
+  const email = document.getElementById('cad-email').value.trim().toLowerCase();
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('E-mail inválido.', 'error'); return; }
+  if (email) u.email = email;
   if (perfil === 'gestor') {
     u.filiais = marcados('cad-filiais'); u.setores = marcados('cad-setores');
     if (!u.filiais.length && !lista('cad-permitidos').length && !lista('cad-extras').length) { showToast('Marque ao menos uma filial.', 'error'); return; }
