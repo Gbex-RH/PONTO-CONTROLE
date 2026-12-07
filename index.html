@@ -592,6 +592,8 @@
   .je-total .v { font-size:19px; font-weight:700; } .je-total.ok { background:var(--green-dim); } .je-total.ok .v { color:var(--green); } .je-total.no .v { color:var(--yellow); }
   .je-total small { color:var(--text-muted); font-size:12px; }
   .je-nota { font-size:12px; margin-top:8px; display:none; } .je-nota.bloq { color:var(--red); } .je-nota.aviso { color:var(--yellow); }
+  .je-aviso44 { background:var(--yellow-dim); border:1px solid rgba(245,158,11,.5); color:var(--yellow); border-radius:var(--radius-sm); padding:9px 12px; font-size:12.5px; margin:0 0 12px; line-height:1.4; }
+  .je-aviso44 b { color:var(--yellow); }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -1360,21 +1362,21 @@
   <!-- ─── TAB: JORNADAS (consulta — gestores e admin) ─── -->
   <div class="tab-content" id="tab-jornadas">
     <div class="main">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px">
+        <div class="subnav" style="margin-bottom:0">
+          <button class="subnav-btn active" id="jor-sub-atual" onclick="jorSub('atual')">📋 Jornadas atuais</button>
+          <button class="subnav-btn" id="jor-sub-nova" onclick="jorSub('nova')">🗓️ Nova escala 42h</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px"><label style="font-size:12px;color:var(--text-muted);font-weight:600">Filial:</label><select id="jor-filial" onchange="jorFilialMudou()" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:var(--font);font-size:13px;padding:8px 12px;border-radius:var(--radius-sm);outline:none"></select></div>
+      </div>
+      <div class="subview active" id="jor-view-atual">
       <div class="card" style="margin-bottom:20px">
         <div class="card-title"><span class="dot"></span> Jornadas da filial</div>
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
-          <label style="font-size:12px;color:var(--text-muted);font-weight:600">Filial:</label>
-          <select id="jor-filial" onchange="renderJornadas();jeIniciar()"></select>
-          <span style="font-size:12px;color:var(--text-dim)">Somente consulta — alterações de jornada são feitas pelo RH no Fortes.</span>
-        </div>
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:14px">Somente consulta — alterações de jornada são feitas pelo RH no Fortes.</div>
         <details id="jor-lista-det" style="border:1px solid var(--border);border-radius:var(--radius-sm)">
           <summary style="cursor:pointer;padding:10px 12px;font-size:13px;font-weight:600;color:var(--text-muted)">Ver os horários desta filial <span id="jor-lista-qtd"></span></summary>
           <div class="val-table-wrap" id="jor-lista" style="padding:0 6px 6px"></div>
         </details>
-      </div>
-      <div class="card" id="je-card" style="margin-bottom:20px;border:1px solid var(--accent)">
-        <div class="card-title"><span class="dot"></span> 🗓️ Nova escala de 42 horas — a partir de 16/12/2026</div>
-        <div id="je-box"></div>
       </div>
       <div class="card">
         <div class="card-title"><span class="dot"></span> Jornada atual dos funcionários</div>
@@ -1409,6 +1411,13 @@
       <div class="card" style="margin-top:20px">
         <div class="card-title"><span class="dot"></span> Solicitações de mudança</div>
         <div class="val-table-wrap" id="jor-solic"><span style="font-size:13px;color:var(--text-dim)">Carregando...</span></div>
+      </div>
+      </div>
+      <div class="subview" id="jor-view-nova">
+      <div class="card" id="je-card" style="margin-bottom:20px">
+        <div class="card-title"><span class="dot"></span> Nova escala de 42 horas — a partir de 16/12/2026</div>
+        <div id="je-box"></div>
+      </div>
       </div>
     </div>
   </div>
@@ -5117,7 +5126,7 @@ async function jeIniciar() {
       st.emps[f.codigo] = { codigo: f.codigo, nome: f.nome, setor: f.setor || '', grupo: gid, jornada_atual: g || '', jornada_atual_horario: j ? jorHorarioTexto(j) : '' };
       st.sel[f.codigo] = true;
       if (!gmap[gid]) gmap[gid] = { id: gid, titulo: j ? jorHorarioTexto(j) : 'Jornada não cadastrada', sub: j ? 'Cód. Fortes ' + g + ' · ' + (j.semana || '') + '/semana' : 'Sem jornada mapeada no Fortes',
-                                   turno: j && j.linhas[0] && j.linhas[0].e1 ? e42TurnoDe(j.linhas[0].e1) : '', emps: [] };
+                                   turno: j && j.linhas[0] && j.linhas[0].e1 ? e42TurnoDe(j.linhas[0].e1) : '', semanaMin: j ? jeSemanaMin(j.semana) : null, emps: [] };
       gmap[gid].emps.push(f.codigo);
     });
     st.grupos = Object.values(gmap).sort((a, b) => b.emps.length - a.emps.length);
@@ -5129,12 +5138,19 @@ async function jeIniciar() {
 function jePendentes(gid) { const st = JE.st; return st.grupos.find(g => g.id === gid).emps.filter(c => !st.asg[c]); }
 function jeMarcados() { const st = JE.st; return st.ativo ? jePendentes(st.ativo).filter(c => st.sel[c]) : []; }
 function jeNomeEscala(id) { const st = JE.st; if (id === JE_MANTER) return 'Manter a escala atual'; const o = JE.opcoes[id] || st.custom.find(c => c.id === id); return o ? o.nome : id; }
-function jeOpcoesDaEmpresa() { return e42ListaOrdenada(Object.values(JE.opcoes).filter(o => o && o.ativo !== false && (!o.empresa || o.empresa === 'AMBAS' || o.empresa === JE.st.empresa))); }
+function jeOpcoesDaEmpresa() {
+  // enquanto o admin não cadastrou nenhuma escala em Cadastros → Escalas 42h, valem os modelos da planilha (embutidos no app)
+  if (!Object.keys(JE.opcoes || {}).length) { JE.opcoes = {}; E42_MODELOS.forEach(m => { JE.opcoes[m.id] = { ...m, empresa: 'AMBAS', ativo: true, minutos_semana: e42Total(m.dias) }; }); }
+  return e42ListaOrdenada(Object.values(JE.opcoes).filter(o => o && o.ativo !== false && (!o.empresa || o.empresa === 'AMBAS' || o.empresa === JE.st.empresa)));
+}
+// horas por semana da jornada atual (ex.: "44h", "42h30") em minutos; null quando não dá para saber (ciclo "Variável" ou sem jornada)
+function jeSemanaMin(txt) { const m = String(txt || '').match(/(\d+)\s*h\s*(\d+)?/i); return m ? (+m[1]) * 60 + (+(m[2] || 0)) : null; }
+function jePodeManter(g) { return g.semanaMin === null || g.semanaMin <= E42_SEMANA_MIN; }   // escala de mais de 42h não pode continuar como está
 
 function jeRender() {
   const st = JE.st, box = document.getElementById('je-box');
   if (!st.codigos.length) {
-    box.innerHTML = '<div class="je-ok">✓ ' + (st.jaN ? 'Todos os ' + st.jaN + ' empregados desta filial já têm pedido de nova escala enviado.' : 'Não há empregados seus nesta filial/empresa.') + ' Acompanhe em “Solicitações de mudança”, mais abaixo.</div>';
+    box.innerHTML = '<div class="je-ok">✓ ' + (st.jaN ? 'Todos os ' + st.jaN + ' empregados desta filial já têm pedido de nova escala enviado.' : 'Não há empregados seus nesta filial/empresa.') + ' <button class="je-link" onclick="jorSub(\'atual\')">Ver solicitações enviadas</button></div>';
     return;
   }
   const feitos = st.codigos.filter(c => st.asg[c]).length, tot = st.codigos.length, ok = feitos === tot;
@@ -5166,13 +5182,14 @@ function jeDireitaHTML(g) {
   };
   const manterOn = aberto(JE_MANTER), custOn = aberto('custom'), outrosOn = aberto('__outros__');
   return '<div class="je-h">Nova escala (42h)</div><div class="je-sub">Para os ' + pend.length + ' empregados de <b style="color:var(--text)">' + e42Esc(g.titulo) + '</b> que ainda não têm escala</div>' +
+    (jePodeManter(g) ? '' : '<div class="je-aviso44">Esta escala tem <b>' + e42Fmt(g.semanaMin) + ' por semana</b> e <b>precisa mudar</b> para uma escala de 42h.</div>') +
     (lista.length ? '' : '<div class="je-vazio">O Setor Pessoal ainda não cadastrou escalas sugeridas. Use “Outra escala”.</div>') +
     (mesmoTurno.length ? '<div class="je-sec">Sugeridas para este turno (' + g.turno.toLowerCase() + ')</div>' + mesmoTurno.map(cartao).join('') : '') +
     (outros.length ? '<div class="je-sec abre" data-je-d="__outros__"><span>' + (mesmoTurno.length ? 'Outros turnos' : 'Escalas sugeridas') + ' (' + outros.length + ')</span><span class="je-seta2" style="' + (outrosOn ? 'transform:rotate(90deg)' : '') + '">▶</span></div>' + (outrosOn || !mesmoTurno.length ? outros.map(cartao).join('') : '') : '') +
     st.custom.map(c => cartao({ id: c.id, nome: c.nome, dias: c.dias })).join('') +
     '<div class="je-sec">Outras opções</div>' +
     '<div class="je-cartao ' + (custOn ? 'on' : '') + '"><div class="je-cab" data-je-d="custom"><div class="je-tit"><div class="je-t1">Outra escala</div><div class="je-t2">Monte os horários — só salva se fechar 42:00 por semana</div></div><span class="je-seta2">▶</span></div><div class="je-corpo" id="je-custom">' + (custOn ? jeListaEmp(g) + e42FormHTML('ges', st.cf) + '<button class="je-btn pri" id="je-cap"></button>' : '') + '</div></div>' +
-    '<div class="je-cartao ' + (manterOn ? 'on' : '') + '"><div class="je-cab" data-je-d="' + JE_MANTER + '"><div class="je-tit"><div class="je-t1">Manter a escala atual</div><div class="je-t2">Para quem não vai mudar (por exemplo, já trabalha 40h ou menos)</div></div><span class="je-seta2">▶</span></div><div class="je-corpo">' + jeListaEmp(g) + jeBtnAplicar(JE_MANTER, 'Manter a escala atual de') + jeJaNela(JE_MANTER) + '</div></div>';
+    (jePodeManter(g) ? '<div class="je-cartao ' + (manterOn ? 'on' : '') + '"><div class="je-cab" data-je-d="' + JE_MANTER + '"><div class="je-tit"><div class="je-t1">Manter a escala atual</div><div class="je-t2">Para quem não vai mudar (a escala atual já não passa de 42h)</div></div><span class="je-seta2">▶</span></div><div class="je-corpo">' + jeListaEmp(g) + jeBtnAplicar(JE_MANTER, 'Manter a escala atual de') + jeJaNela(JE_MANTER) + '</div></div>' : '');
 }
 function jeListaEmp(g) {
   const st = JE.st, p = jePendentes(g.id), m = jeMarcados();
@@ -5206,7 +5223,8 @@ function jeLigar() {
   });
 }
 function jeAplicar(id) {
-  const st = JE.st; jeMarcados().forEach(c => { st.asg[c] = id; st.sel[c] = false; });
+  const st = JE.st;
+  if (id === JE_MANTER && !jePodeManter(st.grupos.find(g => g.id === st.ativo))) { showToast('Esta escala tem mais de 42h por semana e precisa mudar.', 'error'); return; } jeMarcados().forEach(c => { st.asg[c] = id; st.sel[c] = false; });
   st.aberto.clear();
   jePendentes(st.ativo).forEach(c => st.sel[c] = true);   // quem ficou de fora volta marcado, pronto para receber outra escala
   if (!jePendentes(st.ativo).length) { st.ativo = null; showToast('✓ Escala concluída — escolha a próxima', 'success'); }
@@ -5221,6 +5239,7 @@ function jeSalvarCustom(v) {
 async function jeEnviar() {
   const st = JE.st; if (JE.enviando || !st) return;
   if (st.codigos.some(c => !st.asg[c])) { showToast('Ainda há empregados sem escala.', 'error'); return; }
+  if (st.codigos.some(c => st.asg[c] === JE_MANTER && !jePodeManter(st.grupos.find(g => g.id === st.emps[c].grupo)))) { showToast('Há empregado de escala com mais de 42h marcado para manter — ele precisa mudar.', 'error'); return; }
   st.data = (document.getElementById('je-data') || {}).value || st.data; st.obs = (document.getElementById('je-obs') || {}).value || '';
   if (!st.data) { showToast('Informe a data de início.', 'error'); return; }
   const usadas = {}, cont = {};
@@ -5261,6 +5280,17 @@ function jorLinhaEscala42(s, isAdmin) {
       '<button class="btn-ghost" style="font-size:12px" onclick="jorAdminAcao(\'' + jorEsc(s.id) + '\',\'cancelar\')">Cancelar</button>' : '') + '</td>' : '') + '</tr>';
 }
 
+// ── duas abas dentro de Jornadas: "Jornadas atuais" (consulta) e "Nova escala 42h" ──
+function jorSub(qual) {
+  const nova = qual === 'nova';
+  document.getElementById('jor-view-atual').classList.toggle('active', !nova);
+  document.getElementById('jor-view-nova').classList.toggle('active', nova);
+  document.getElementById('jor-sub-atual').classList.toggle('active', !nova);
+  document.getElementById('jor-sub-nova').classList.toggle('active', nova);
+  if (nova) jeIniciar(); else window.scrollTo({ top: 0 });
+}
+function jorFilialMudou() { renderJornadas(); if (document.getElementById('jor-view-nova').classList.contains('active')) jeIniciar(); }
+
 function initJornadas() {
   const sel = document.getElementById('jor-filial');
   const nf = s => (s||'').toUpperCase().replace('FILIAL - ','').trim();
@@ -5273,7 +5303,7 @@ function initJornadas() {
   jorFecharForm();
   renderJornadas();
   jorRenderSolicitacoes();
-  jeIniciar();
+  jorSub('atual');
 }
 function renderJornadas() {
   const filial = document.getElementById('jor-filial').value;
