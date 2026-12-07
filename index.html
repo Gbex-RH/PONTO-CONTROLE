@@ -528,6 +528,70 @@
     .topbar { padding: 0 16px; }
     .topbar-title { display: none; }
   }
+
+  /* ═══ ESCALAS DE 42H (v99) ═══ */
+  .je-lead { color:var(--text-muted); font-size:13.5px; line-height:1.5; margin-bottom:10px; }
+  .je-ajuda { margin-bottom:14px; font-size:13px; }
+  .je-ajuda summary { cursor:pointer; color:var(--accent); list-style:none; }
+  .je-ajuda summary::-webkit-details-marker { display:none; }
+  .je-ajuda div { margin-top:8px; background:var(--surface2); border-radius:var(--radius-sm); padding:12px 14px; color:var(--text-muted); line-height:1.7; }
+  .je-ajuda b { color:var(--text); }
+  .je-cols { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start; }
+  @media (max-width:900px) { .je-cols { grid-template-columns:1fr; } }
+  .je-h { font-size:15px; font-weight:700; margin-bottom:2px; }
+  .je-sub { color:var(--text-muted); font-size:12.5px; margin-bottom:12px; line-height:1.4; }
+  #je-dircol { opacity:0; visibility:hidden; transform:translateX(12px); transition:opacity .2s, transform .2s; }
+  #je-dircol.on { opacity:1; visibility:visible; transform:none; }
+  .je-esc { display:flex; align-items:center; gap:12px; background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius); padding:13px 15px; margin-bottom:9px; cursor:pointer; user-select:none; }
+  .je-esc:hover { border-color:var(--text-dim); }
+  .je-esc.on { border-color:var(--accent); background:var(--accent-dim); }
+  .je-tit { flex:1; min-width:0; } .je-t1 { font-weight:600; font-size:14px; } .je-t2 { color:var(--text-muted); font-size:12px; margin-top:3px; line-height:1.4; }
+  .je-seta { color:var(--text-dim); } .je-esc.on .je-seta { color:var(--accent); }
+  .je-tag { font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:20px; white-space:nowrap; background:var(--surface3); color:var(--text-muted); }
+  .je-tag.ok { background:var(--green-dim); color:var(--green); } .je-tag.falta { background:var(--yellow-dim); color:var(--yellow); } .je-tag.n42 { background:var(--green-dim); color:var(--green); }
+  .je-cartao { background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:9px; overflow:hidden; }
+  .je-cartao.on { border-color:rgba(59,130,246,.55); }
+  .je-cab { display:flex; align-items:center; gap:12px; padding:12px 15px; cursor:pointer; user-select:none; }
+  .je-cab:hover { background:var(--surface3); }
+  .je-seta2 { color:var(--text-dim); font-size:11px; transition:transform .15s; } .je-cartao.on .je-seta2 { transform:rotate(90deg); }
+  .je-corpo { display:none; border-top:1px solid var(--border); padding:4px 15px 14px; } .je-cartao.on .je-corpo { display:block; }
+  .je-emp { display:flex; align-items:center; gap:12px; padding:8px 2px; border-bottom:1px solid var(--surface3); font-size:13.5px; }
+  .je-emp:last-child { border-bottom:none; } .je-emp .nm { flex:1; } .je-emp .cd { color:var(--text-dim); font-size:11.5px; font-family:Consolas,monospace; }
+  .je-emp input[type=checkbox], .je-lin input[type=checkbox] { width:17px; height:17px; accent-color:var(--accent); cursor:pointer; flex-shrink:0; }
+  .je-rot { display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--text-muted); font-weight:600; margin:12px 0 4px; text-transform:uppercase; letter-spacing:.04em; }
+  .je-link { background:none; border:none; color:var(--accent); cursor:pointer; font-size:12px; font-family:var(--font); text-transform:none; letter-spacing:0; font-weight:500; padding:0; }
+  .je-vazio { color:var(--text-dim); font-size:13px; font-style:italic; padding:6px 0; }
+  .je-semana { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; margin:10px 0 2px; }
+  .je-dia { text-align:center; border-radius:6px; padding:5px 0 4px; font-size:10.5px; font-weight:600; background:var(--surface3); color:var(--text-dim); }
+  .je-dia.t { background:var(--accent-dim); color:var(--accent); } .je-dia small { display:block; font-size:9.5px; font-weight:500; opacity:.9; }
+  .je-x { background:none; border:none; color:var(--text-dim); cursor:pointer; font-size:14px; padding:2px 6px; border-radius:6px; } .je-x:hover { color:var(--red); background:var(--surface3); }
+  .je-btn { background:var(--surface3); border:1px solid var(--border); color:var(--text); padding:9px 16px; border-radius:var(--radius-sm); font-size:13.5px; font-family:var(--font); cursor:pointer; }
+  .je-btn:hover { border-color:var(--text-dim); } .je-btn:disabled { opacity:.35; cursor:not-allowed; }
+  .je-btn.pri { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; width:100%; margin-top:12px; } .je-btn.pri:hover:not(:disabled) { background:var(--accent-hover); }
+  .je-btn.env { background:var(--green); border-color:var(--green); color:#04210f; font-weight:700; padding:11px 24px; font-size:14.5px; }
+  .je-btn.env:disabled { background:var(--surface3); border-color:var(--border); color:var(--text-dim); opacity:1; }
+  .je-sec { font-size:11.5px; color:var(--text-muted); font-weight:600; text-transform:uppercase; letter-spacing:.04em; margin:16px 0 8px; display:flex; justify-content:space-between; align-items:center; cursor:default; }
+  .je-sec.abre { cursor:pointer; } .je-sec.abre:hover { color:var(--text); }
+  .je-rod { position:sticky; bottom:0; margin-top:18px; background:rgba(19,19,26,.97); border:1px solid var(--border); border-radius:var(--radius); padding:12px 16px; z-index:5; box-shadow:0 -6px 18px rgba(0,0,0,.35); }
+  .je-rod .in { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .je-prog { flex:1; min-width:220px; } .je-prog .tx { font-size:13.5px; margin-bottom:6px; } .je-prog .tx b { color:var(--accent); }
+  .je-barra { height:7px; background:var(--surface3); border-radius:8px; overflow:hidden; } .je-barra i { display:block; height:100%; background:var(--accent); border-radius:8px; transition:width .25s; } .je-barra.cheia i { background:var(--green); }
+  .je-det { margin-top:10px; font-size:13px; } .je-det summary { cursor:pointer; color:var(--text-muted); }
+  .je-det .campos { display:grid; grid-template-columns:190px 1fr; gap:12px; margin-top:10px; }
+  .je-det label { display:block; font-size:11.5px; color:var(--text-muted); margin-bottom:4px; }
+  .je-in { background:var(--surface2); border:1px solid var(--border); color:var(--text); font-family:var(--font); font-size:13px; padding:7px 8px; border-radius:var(--radius-sm); outline:none; width:100%; color-scheme:dark; }
+  .je-in:focus { border-color:var(--accent); }
+  .je-ok { background:var(--green-dim); border:1px solid var(--green); color:var(--green); border-radius:var(--radius-sm); padding:12px 14px; font-size:13.5px; }
+  /* formulário de escala (admin e gestor) */
+  .e42-cab4 { display:grid; grid-template-columns:78px 1fr; gap:10px; font-size:11px; color:var(--text-dim); margin-top:10px; }
+  .e42-cab4 div:last-child { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; text-align:center; }
+  .je-linhas { display:grid; grid-template-columns:78px 1fr; gap:4px 10px; align-items:center; margin-top:6px; } .je-lin { display:contents; }
+  .je-lin .d { display:flex; align-items:center; gap:8px; font-size:13px; } .je-lin .h { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+  .je-lin.off .h { opacity:.25; pointer-events:none; }
+  .je-total { display:flex; align-items:center; justify-content:space-between; margin-top:12px; padding:11px 14px; border-radius:var(--radius-sm); background:var(--surface3); }
+  .je-total .v { font-size:19px; font-weight:700; } .je-total.ok { background:var(--green-dim); } .je-total.ok .v { color:var(--green); } .je-total.no .v { color:var(--yellow); }
+  .je-total small { color:var(--text-muted); font-size:12px; }
+  .je-nota { font-size:12px; margin-top:8px; display:none; } .je-nota.bloq { color:var(--red); } .je-nota.aviso { color:var(--yellow); }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -577,7 +641,7 @@
         <button class="empresa-btn gblog" id="btn-gblog" onclick="setEmpresa('GBLOG')">GBLOG</button>
       </div>
       <span class="topbar-user">Olá, <strong id="topbar-nome">—</strong></span>
-      <span style="font-size:10px;color:var(--text-muted);opacity:.6;border:1px solid var(--border);border-radius:4px;padding:2px 6px;">v98</span>
+      <span style="font-size:10px;color:var(--text-muted);opacity:.6;border:1px solid var(--border);border-radius:4px;padding:2px 6px;">v99</span>
       <button class="btn-ghost" onclick="trocarMinhaSenha()" title="Trocar minha senha">🔑</button>
       <button class="btn-ghost" onclick="doLogout()">Sair</button>
     </div>
@@ -1137,6 +1201,7 @@
         <button class="subnav-btn" id="cad-sub-funcs" onclick="cadSub('funcs')">👤 Funcionários</button>
         <button class="subnav-btn" id="cad-sub-ho" onclick="cadSub('ho')">🏠 Home office</button>
         <button class="subnav-btn" id="cad-sub-bk" onclick="cadSub('bk')">🗓️ Jornadas e PIS (backup)</button>
+        <button class="subnav-btn" id="cad-sub-esc" onclick="cadSub('esc')">⏱️ Escalas 42h</button>
       </div>
       <div id="cad-pane-logins">
       <div class="card" id="cad-form-card" style="display:none;margin-bottom:20px;border:1px solid var(--accent)">
@@ -1256,6 +1321,27 @@
         </div>
       </div>
 
+      <div id="cad-pane-esc" style="display:none">
+        <div class="card">
+          <div class="card-title"><span class="dot"></span> Escalas de 42h (a partir de 16/12/2026)</div>
+          <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px">São as escalas que o gestor vê para escolher na aba Jornadas. Cada escala precisa fechar <b>42:00</b> por semana e ter no máximo 5 dias de trabalho.</div>
+          <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+            <button class="btn-afdt" onclick="e42CadNova()">+ Nova escala</button>
+            <button class="btn-ghost" id="e42-cad-modelos" onclick="e42CadCarregarModelos()" style="display:none"></button>
+          </div>
+          <div class="card" id="e42-cad-form" style="display:none;border:1px solid var(--accent);margin-bottom:16px">
+            <div class="card-title"><span class="dot"></span> <span id="e42-cad-titulo">Nova escala</span></div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:6px">
+              <div style="flex:1;min-width:220px"><label style="display:block;font-size:12px;color:var(--text-muted);font-weight:600;margin-bottom:4px">Nome da escala</label><input class="je-in" id="e42-cad-nome" maxlength="60" placeholder="Ex.: Diurno 4 · entrada 08:00"></div>
+              <div><label style="display:block;font-size:12px;color:var(--text-muted);font-weight:600;margin-bottom:4px">Turno</label><select id="e42-cad-turno" class="je-in"><option>Diurno</option><option>Tarde</option><option>Noite</option></select></div>
+              <div><label style="display:block;font-size:12px;color:var(--text-muted);font-weight:600;margin-bottom:4px">Empresa</label><select id="e42-cad-empresa" class="je-in"><option value="AMBAS">GBEX e GBLOG</option><option value="GBEX">Só GBEX</option><option value="GBLOG">Só GBLOG</option></select></div>
+            </div>
+            <div id="e42-cad-horarios" style="max-width:560px"></div>
+            <div style="display:flex;gap:10px;margin-top:14px"><button class="btn-afdt" id="e42-cad-salvar" onclick="e42CadSalvar()">Salvar escala</button><button class="btn-ghost" onclick="e42CadFecharForm()">Cancelar</button></div>
+          </div>
+          <div class="val-table-wrap" id="e42-cad-lista"></div>
+        </div>
+      </div>
       <div id="cad-pane-ho" style="display:none">
         <div class="card">
           <div class="card-title"><span class="dot"></span> Funcionários em home office</div>
@@ -1278,13 +1364,17 @@
         <div class="card-title"><span class="dot"></span> Jornadas da filial</div>
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
           <label style="font-size:12px;color:var(--text-muted);font-weight:600">Filial:</label>
-          <select id="jor-filial" onchange="renderJornadas()"></select>
+          <select id="jor-filial" onchange="renderJornadas();jeIniciar()"></select>
           <span style="font-size:12px;color:var(--text-dim)">Somente consulta — alterações de jornada são feitas pelo RH no Fortes.</span>
         </div>
         <details id="jor-lista-det" style="border:1px solid var(--border);border-radius:var(--radius-sm)">
           <summary style="cursor:pointer;padding:10px 12px;font-size:13px;font-weight:600;color:var(--text-muted)">Ver os horários desta filial <span id="jor-lista-qtd"></span></summary>
           <div class="val-table-wrap" id="jor-lista" style="padding:0 6px 6px"></div>
         </details>
+      </div>
+      <div class="card" id="je-card" style="margin-bottom:20px;border:1px solid var(--accent)">
+        <div class="card-title"><span class="dot"></span> 🗓️ Nova escala de 42 horas — a partir de 16/12/2026</div>
+        <div id="je-box"></div>
       </div>
       <div class="card">
         <div class="card-title"><span class="dot"></span> Jornada atual dos funcionários</div>
@@ -4807,7 +4897,7 @@ async function jorRenderSolicitacoes() {
     : s.email_enviado ? '<span style="color:var(--accent)">E-mail enviado ao RH</span>'
     : '<span style="color:var(--yellow)">Aguardando envio</span>';
   el.innerHTML = `<table class="val-table"><thead><tr><th>Data</th><th>Funcionário</th><th>De → Para</th><th>A partir de</th><th>Motivo</th>${isAdmin ? '<th>Solicitante</th>' : ''}<th>Status</th>${isAdmin ? '<th></th>' : ''}</tr></thead><tbody>` +
-    lista.map(s => `<tr><td style="font-size:12px">${jorEsc(fmtDataHora(s.criado_em))}</td>
+    lista.map(s => s.tipo === 'escala_42h' ? jorLinhaEscala42(s, isAdmin) : `<tr><td style="font-size:12px">${jorEsc(fmtDataHora(s.criado_em))}</td>
       <td>${jorEsc(s.nome)}<br><span style="font-size:11px;color:var(--text-dim)">${jorEsc(s.codigo)} · ${jorEsc((s.filial||'').replace('FILIAL - ',''))}</span></td>
       <td><b>${jorEsc(s.jornada_atual || '—')}</b> → <b>${s.nova_jornada ? '<span style="color:var(--yellow)">NOVA (criar no Fortes)</span>' : jorEsc(s.jornada_nova)}</b><br><span style="font-size:11px;color:var(--text-dim)">${jorEsc(s.jornada_nova_horario)}</span></td>
       <td>${jorEsc(fmtData(s.data_inicio))}</td><td style="font-size:12px">${jorEsc(s.motivo)}</td>
@@ -4847,6 +4937,330 @@ function debounceRender(fn, ms = 300) {
   _debounceTimers.set(fn, setTimeout(fn, ms));
 }
 
+
+// ═════════════════════════════════════════════════════════════════════
+//  ESCALAS DE 42H (v99, dez/2026) — EC 141/2026: jornada semanal de 42h a partir de 16/12/2026
+//  Admin cadastra as opções em Cadastros → Escalas 42h (/escalas_opcoes/{id});
+//  o gestor associa cada empregado a uma escala na aba Jornadas e o robô manda UM e-mail por pedido (/solicitacoes_jornada, tipo 'escala_42h').
+// ═════════════════════════════════════════════════════════════════════
+const E42_NODE = 'escalas_opcoes';
+const E42_SEMANA_MIN = 42 * 60;      // carga semanal exigida
+const E42_MAX_DIAS = 5;              // 6 dias de trabalho (6x1) só com acordo coletivo — bloqueado
+const E42_DIA_MAX_SEM_ACORDO = 504;  // 8h24 — acima disso só com norma coletiva (apenas aviso)
+const E42_DIAS = [['Seg', 1], ['Ter', 2], ['Qua', 3], ['Qui', 4], ['Sex', 5], ['Sáb', 6], ['Dom', 0]];
+const E42_ORDEM_DIA = [1, 2, 3, 4, 5, 6, 0];
+const E42_MODELOS = [{"id":"diurno1","turno":"Diurno","nome":"Diurno 1 · entrada 07:30","dias":[{"d":1,"e1":"07:30","s1":"11:30","e2":"13:00","s2":"17:30"},{"d":2,"e1":"07:30","s1":"11:30","e2":"13:00","s2":"17:30"},{"d":3,"e1":"07:30","s1":"11:30","e2":"13:00","s2":"17:30"},{"d":4,"e1":"07:30","s1":"11:30","e2":"13:00","s2":"17:30"},{"d":5,"e1":"07:30","s1":"11:00","e2":"13:00","s2":"17:30"}]},{"id":"diurno2","turno":"Diurno","nome":"Diurno 2 · entrada 07:30","dias":[{"d":1,"e1":"07:30","s1":"11:30","e2":"12:30","s2":"17:00"},{"d":2,"e1":"07:30","s1":"11:30","e2":"12:30","s2":"17:00"},{"d":3,"e1":"07:30","s1":"11:30","e2":"12:30","s2":"17:00"},{"d":4,"e1":"07:30","s1":"11:30","e2":"12:30","s2":"17:00"},{"d":5,"e1":"07:30","s1":"11:30","e2":"13:00","s2":"17:00"}]},{"id":"diurno3","turno":"Diurno","nome":"Diurno 3 · entrada 07:30","dias":[{"d":1,"e1":"07:30","s1":"12:00","e2":"13:00","s2":"17:00"},{"d":2,"e1":"07:30","s1":"12:00","e2":"13:00","s2":"17:00"},{"d":3,"e1":"07:30","s1":"12:00","e2":"13:00","s2":"17:00"},{"d":4,"e1":"07:30","s1":"12:00","e2":"13:00","s2":"17:00"},{"d":5,"e1":"07:30","s1":"12:00","e2":"13:30","s2":"17:00"}]},{"id":"diurno4","turno":"Diurno","nome":"Diurno 4 · entrada 08:00","dias":[{"d":1,"e1":"08:00","s1":"12:00","e2":"13:30","s2":"18:00"},{"d":2,"e1":"08:00","s1":"12:00","e2":"13:30","s2":"18:00"},{"d":3,"e1":"08:00","s1":"12:00","e2":"13:30","s2":"18:00"},{"d":4,"e1":"08:00","s1":"12:00","e2":"13:30","s2":"18:00"},{"d":5,"e1":"08:00","s1":"12:00","e2":"14:00","s2":"18:00"}]},{"id":"diurno5","turno":"Diurno","nome":"Diurno 5 · entrada 08:00","dias":[{"d":1,"e1":"08:00","s1":"12:00","e2":"13:00","s2":"17:30"},{"d":2,"e1":"08:00","s1":"12:00","e2":"13:00","s2":"17:30"},{"d":3,"e1":"08:00","s1":"12:00","e2":"13:00","s2":"17:30"},{"d":4,"e1":"08:00","s1":"12:00","e2":"13:00","s2":"17:30"},{"d":5,"e1":"08:00","s1":"12:00","e2":"13:00","s2":"17:00"}]},{"id":"tarde1","turno":"Tarde","nome":"Tarde 1 · entrada 13:00","dias":[{"d":1,"e1":"13:00","s1":"18:00","e2":"19:00","s2":"22:30"},{"d":2,"e1":"13:00","s1":"18:00","e2":"19:00","s2":"22:30"},{"d":3,"e1":"13:00","s1":"18:00","e2":"19:00","s2":"22:30"},{"d":4,"e1":"13:00","s1":"18:00","e2":"19:00","s2":"22:30"},{"d":5,"e1":"13:00","s1":"18:00","e2":"19:30","s2":"22:30"}]},{"id":"tarde2","turno":"Tarde","nome":"Tarde 2 · entrada 13:00","dias":[{"d":1,"e1":"13:00","s1":"18:00","e2":"19:00","s2":"22:30"},{"d":2,"e1":"13:00","s1":"18:00","e2":"19:00","s2":"22:30"},{"d":3,"e1":"13:00","s1":"18:00","e2":"19:00","s2":"22:30"},{"d":4,"e1":"13:00","s1":"18:00","e2":"19:00","s2":"22:30"},{"d":5,"e1":"13:00","s1":"18:00","e2":"19:00","s2":"22:00"}]},{"id":"tarde3","turno":"Tarde","nome":"Tarde 3 · entrada 14:00","dias":[{"d":1,"e1":"14:00","s1":"18:00","e2":"19:00","s2":"23:30"},{"d":2,"e1":"14:00","s1":"18:00","e2":"19:00","s2":"23:30"},{"d":3,"e1":"14:00","s1":"18:00","e2":"19:00","s2":"23:30"},{"d":4,"e1":"14:00","s1":"18:00","e2":"19:00","s2":"23:30"},{"d":5,"e1":"14:00","s1":"18:00","e2":"19:30","s2":"23:30"}]},{"id":"tarde4","turno":"Tarde","nome":"Tarde 4 · entrada 14:00","dias":[{"d":1,"e1":"14:00","s1":"18:00","e2":"19:00","s2":"23:30"},{"d":2,"e1":"14:00","s1":"18:00","e2":"19:00","s2":"23:30"},{"d":3,"e1":"14:00","s1":"18:00","e2":"19:00","s2":"23:30"},{"d":4,"e1":"14:00","s1":"18:00","e2":"19:00","s2":"23:30"},{"d":5,"e1":"14:00","s1":"18:00","e2":"19:30","s2":"23:30"}]},{"id":"tarde5","turno":"Tarde","nome":"Tarde 5 · entrada 17:00","dias":[{"d":1,"e1":"17:00","s1":"22:00","e2":"23:00","s2":"02:30"},{"d":2,"e1":"17:00","s1":"22:00","e2":"23:00","s2":"02:30"},{"d":3,"e1":"17:00","s1":"22:00","e2":"23:00","s2":"02:30"},{"d":4,"e1":"17:00","s1":"22:00","e2":"23:00","s2":"02:30"},{"d":5,"e1":"17:00","s1":"22:00","e2":"23:30","s2":"02:30"}]},{"id":"noite1","turno":"Noite","nome":"Noite 1 · entrada 18:00","dias":[{"d":1,"e1":"18:00","s1":"22:00","e2":"23:30","s2":"04:00"},{"d":2,"e1":"18:00","s1":"22:00","e2":"23:30","s2":"04:00"},{"d":3,"e1":"18:00","s1":"22:00","e2":"23:30","s2":"04:00"},{"d":4,"e1":"18:00","s1":"22:00","e2":"23:30","s2":"04:00"},{"d":5,"e1":"18:00","s1":"22:00","e2":"23:00","s2":"03:00"}]},{"id":"noite2","turno":"Noite","nome":"Noite 2 · entrada 19:00","dias":[{"d":1,"e1":"19:00","s1":"22:00","e2":"23:30","s2":"05:00"},{"d":2,"e1":"19:00","s1":"22:00","e2":"23:30","s2":"05:00"},{"d":3,"e1":"19:00","s1":"22:00","e2":"23:30","s2":"05:00"},{"d":4,"e1":"19:00","s1":"22:00","e2":"23:30","s2":"05:00"},{"d":5,"e1":"19:00","s1":"22:00","e2":"23:00","s2":"04:00"}]},{"id":"noite3","turno":"Noite","nome":"Noite 3 · entrada 19:30","dias":[{"d":1,"e1":"19:30","s1":"00:00","e2":"02:00","s2":"06:00"},{"d":2,"e1":"19:30","s1":"00:00","e2":"02:00","s2":"06:00"},{"d":3,"e1":"19:30","s1":"00:00","e2":"02:00","s2":"06:00"},{"d":4,"e1":"19:30","s1":"00:00","e2":"02:00","s2":"06:00"},{"d":5,"e1":"19:30","s1":"00:00","e2":"02:00","s2":"05:30"}]},{"id":"noite4","turno":"Noite","nome":"Noite 4 · entrada 20:00","dias":[{"d":1,"e1":"20:00","s1":"00:00","e2":"02:00","s2":"06:30"},{"d":2,"e1":"20:00","s1":"00:00","e2":"02:00","s2":"06:30"},{"d":3,"e1":"20:00","s1":"00:00","e2":"02:00","s2":"06:30"},{"d":4,"e1":"20:00","s1":"00:00","e2":"02:00","s2":"06:30"},{"d":5,"e1":"20:00","s1":"00:00","e2":"02:00","s2":"06:00"}]},{"id":"noite5","turno":"Noite","nome":"Noite 5 · entrada 20:30","dias":[{"d":1,"e1":"20:30","s1":"00:00","e2":"01:00","s2":"06:00"},{"d":2,"e1":"20:30","s1":"00:00","e2":"01:00","s2":"06:00"},{"d":3,"e1":"20:30","s1":"00:00","e2":"01:00","s2":"06:00"},{"d":4,"e1":"20:30","s1":"00:00","e2":"01:00","s2":"06:00"},{"d":5,"e1":"20:30","s1":"00:00","e2":"01:00","s2":"05:30"}]},{"id":"noite6","turno":"Noite","nome":"Noite 6 · entrada 21:00","dias":[{"d":1,"e1":"21:00","s1":"00:00","e2":"02:00","s2":"07:30"},{"d":2,"e1":"21:00","s1":"00:00","e2":"02:00","s2":"07:30"},{"d":3,"e1":"21:00","s1":"00:00","e2":"02:00","s2":"07:30"},{"d":4,"e1":"21:00","s1":"00:00","e2":"02:00","s2":"07:30"},{"d":5,"e1":"21:00","s1":"00:00","e2":"02:00","s2":"07:00"}]}];
+
+const e42Esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const e42Min = t => { if (!t) return null; const [h, m] = String(t).split(':').map(Number); return h * 60 + m; };
+const e42Bloco = (a, b) => { const x = e42Min(a), y = e42Min(b); return (x === null || y === null) ? 0 : ((y - x + 1440) % 1440); };
+const e42Fmt = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+const e42DiaMin = d => e42Bloco(d.e1, d.s1) + e42Bloco(d.e2, d.s2);
+const e42Total = dias => dias.reduce((t, d) => t + e42DiaMin(d), 0);
+function e42Valida(dias) {
+  const total = e42Total(dias), n = dias.length, maxDia = Math.max(0, ...dias.map(e42DiaMin));
+  return { total, n, maxDia, fecha42: total === E42_SEMANA_MIN, seisDias: n > E42_MAX_DIAS, acima824: maxDia > E42_DIA_MAX_SEM_ACORDO,
+           ok: total === E42_SEMANA_MIN && n >= 1 && n <= E42_MAX_DIAS };
+}
+function e42Texto(dias) {
+  const nome = { 1: 'Seg', 2: 'Ter', 3: 'Qua', 4: 'Qui', 5: 'Sex', 6: 'Sáb', 0: 'Dom' };
+  const hor = d => [d.e1 && d.s1 ? d.e1 + '–' + d.s1 : '', d.e2 && d.s2 ? d.e2 + '–' + d.s2 : ''].filter(Boolean).join(' / ');
+  const ds = [...dias].sort((a, b) => E42_ORDEM_DIA.indexOf(a.d) - E42_ORDEM_DIA.indexOf(b.d)), grupos = [];
+  ds.forEach(d => { const h = hor(d), g = grupos.find(x => x.h === h); g ? g.dias.push(d.d) : grupos.push({ h, dias: [d.d] }); });
+  const fmtDias = arr => {
+    const idx = arr.map(x => E42_ORDEM_DIA.indexOf(x)), partes = []; let ini = 0;
+    for (let i = 1; i <= idx.length; i++) if (i === idx.length || idx[i] !== idx[i - 1] + 1) {
+      partes.push(idx[i - 1] - idx[ini] >= 2 ? nome[E42_ORDEM_DIA[idx[ini]]] + ' a ' + nome[E42_ORDEM_DIA[idx[i - 1]]] : idx.slice(ini, i).map(k => nome[E42_ORDEM_DIA[k]]).join(', '));
+      ini = i;
+    }
+    return partes.join(', ');
+  };
+  return grupos.map(g => fmtDias(g.dias) + ': ' + g.h).join(' · ');
+}
+function e42SemanaHTML(dias) {
+  return '<div class="je-semana">' + E42_DIAS.map(([n, d]) => { const x = dias.find(y => y.d === d); return '<div class="je-dia ' + (x ? 't' : '') + '">' + n + '<small>' + (x ? e42Fmt(e42DiaMin(x)) : 'folga') + '</small></div>'; }).join('') + '</div>';
+}
+function e42TurnoDe(e1) { const h = Math.floor((e42Min(e1) || 0) / 60); return h >= 4 && h < 12 ? 'Diurno' : h >= 12 && h < 18 ? 'Tarde' : 'Noite'; }
+async function e42Json(no) { const r = await fetch(FB_URL + '/' + no + '.json'); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
+
+// ── formulário de horários (usado pelo admin e pelo gestor em "Outra escala") ──
+// cf = { 1:{on,e1,s1,e2,s2}, ..., 0:{...} }
+function e42FormPadrao() { const cf = {}; E42_DIAS.forEach(([n, d]) => cf[d] = { on: d >= 1 && d <= 5, e1: '08:00', s1: '12:00', e2: '13:00', s2: '17:24' }); return cf; }
+function e42CfParaDias(cf) { return E42_ORDEM_DIA.filter(d => cf[d].on).map(d => ({ d, e1: cf[d].e1 || '', s1: cf[d].s1 || '', e2: cf[d].e2 || '', s2: cf[d].s2 || '' })); }
+function e42DiasParaCf(dias) { const cf = {}; E42_DIAS.forEach(([n, d]) => { const x = (dias || []).find(y => y.d === d); cf[d] = x ? { on: true, e1: x.e1 || '', s1: x.s1 || '', e2: x.e2 || '', s2: x.s2 || '' } : { on: false, e1: '08:00', s1: '12:00', e2: '13:00', s2: '17:24' }; }); return cf; }
+function e42FormHTML(pfx, cf) {
+  return '<div class="e42-cab4"><div></div><div><span>Entrada</span><span>Saída</span><span>Volta</span><span>Saída</span></div></div><div class="je-linhas">' +
+    E42_DIAS.map(([n, d]) => { const c = cf[d];
+      return '<div class="je-lin ' + (c.on ? '' : 'off') + '"><div class="d"><input type="checkbox" data-' + pfx + '-on="' + d + '" ' + (c.on ? 'checked' : '') + '>' + n + '</div><div class="h">' +
+        ['e1', 's1', 'e2', 's2'].map(k => '<input class="je-in" type="time" data-' + pfx + '-k="' + k + '" data-' + pfx + '-d="' + d + '" value="' + c[k] + '">').join('') + '</div></div>'; }).join('') + '</div>' +
+    '<div class="je-total no" id="' + pfx + '-total"><div><small>Carga semanal</small><div class="v" id="' + pfx + '-v">0:00</div></div><small id="' + pfx + '-msg"></small></div><div class="je-nota" id="' + pfx + '-nota"></div>';
+}
+// liga os eventos; aoMudar(valida) é chamado a cada alteração (sem redesenhar o formulário — assim o cursor não se perde)
+function e42FormLigar(root, pfx, cf, aoMudar) {
+  const atualiza = () => {
+    const v = e42Valida(e42CfParaDias(cf));
+    root.querySelector('#' + pfx + '-v').textContent = e42Fmt(v.total);
+    root.querySelector('#' + pfx + '-total').className = 'je-total ' + (v.fecha42 ? 'ok' : 'no');
+    root.querySelector('#' + pfx + '-msg').textContent = v.fecha42 ? '✓ fecha 42:00' : (v.total < E42_SEMANA_MIN ? 'faltam ' + e42Fmt(E42_SEMANA_MIN - v.total) : 'passa ' + e42Fmt(v.total - E42_SEMANA_MIN));
+    const nota = root.querySelector('#' + pfx + '-nota');
+    if (v.seisDias) { nota.style.display = 'block'; nota.className = 'je-nota bloq'; nota.textContent = '⛔ ' + v.n + ' dias de trabalho: mais de 5 dias (6x1) só vale com acordo coletivo — não dá para salvar. Fale com o Setor Pessoal.'; }
+    else if (v.acima824) { nota.style.display = 'block'; nota.className = 'je-nota aviso'; nota.textContent = '⚠ Há dia com mais de 8h24: confirme com o Setor Pessoal se a empresa tem acordo coletivo para isso.'; }
+    else nota.style.display = 'none';
+    aoMudar(v);
+  };
+  root.querySelectorAll('[data-' + pfx + '-on]').forEach(c => c.onchange = () => { cf[c.getAttribute('data-' + pfx + '-on')].on = c.checked; c.closest('.je-lin').classList.toggle('off', !c.checked); atualiza(); });
+  root.querySelectorAll('[data-' + pfx + '-k]').forEach(i => i.oninput = () => { cf[i.getAttribute('data-' + pfx + '-d')][i.getAttribute('data-' + pfx + '-k')] = i.value; atualiza(); });
+  atualiza();
+}
+
+// ═════════════ ADMIN — Cadastros → Escalas 42h ═════════════
+let E42_OPCOES = {};      // id -> opção
+let E42_ED = null;        // { id|null, nome, turno, empresa, cf }
+async function e42CadRender() {
+  const el = document.getElementById('e42-cad-lista'); if (!el) return;
+  if (!cadEhAdmin()) { el.innerHTML = '<span style="color:var(--text-dim)">Só o admin cadastra escalas.</span>'; return; }
+  el.innerHTML = '<span style="font-size:13px;color:var(--text-dim)">Carregando...</span>';
+  try { E42_OPCOES = (await e42Json(E42_NODE)) || {}; } catch (e) { el.innerHTML = '<span style="color:var(--red)">Erro ao carregar (' + e.message + ')</span>'; return; }
+  const lista = e42ListaOrdenada(Object.values(E42_OPCOES));
+  const faltam = E42_MODELOS.filter(m => !E42_OPCOES[m.id]).length;
+  document.getElementById('e42-cad-modelos').style.display = faltam ? '' : 'none';
+  document.getElementById('e42-cad-modelos').textContent = '⬇ Carregar os ' + faltam + ' modelos da planilha';
+  el.innerHTML = lista.length ? '<table class="val-table"><thead><tr><th>Turno</th><th>Escala</th><th>Horários</th><th>Carga</th><th>Empresa</th><th>Situação</th><th></th></tr></thead><tbody>' +
+    lista.map(o => { const dias = o.dias || [], v = e42Valida(dias);
+      return '<tr><td>' + e42Esc(o.turno || '') + '</td><td><b>' + e42Esc(o.nome) + '</b></td><td style="font-size:12px">' + e42Esc(e42Texto(dias)) + '</td>' +
+        '<td>' + e42Fmt(v.total) + (v.fecha42 ? '' : ' <span style="color:var(--red)">⚠</span>') + '</td><td>' + e42Esc(o.empresa || 'AMBAS') + '</td>' +
+        '<td>' + (o.ativo === false ? '<span style="color:var(--text-dim)">Desativada</span>' : '<span style="color:var(--green)">Ativa</span>') + '</td>' +
+        '<td style="white-space:nowrap"><button class="btn-ghost" style="font-size:12px" onclick="e42CadEditar(\'' + e42Esc(o.id) + '\')">Editar</button> ' +
+        '<button class="btn-ghost" style="font-size:12px" onclick="e42CadAtivar(\'' + e42Esc(o.id) + '\')">' + (o.ativo === false ? 'Ativar' : 'Desativar') + '</button> ' +
+        '<button class="btn-ghost" style="font-size:12px" onclick="e42CadExcluir(\'' + e42Esc(o.id) + '\')">Excluir</button></td></tr>'; }).join('') + '</tbody></table>'
+    : '<span style="font-size:13px;color:var(--text-dim)">Nenhuma escala cadastrada ainda. Use “Carregar os modelos da planilha” ou “+ Nova escala”.</span>';
+}
+function e42ListaOrdenada(arr) {
+  const ordemT = { Diurno: 0, Tarde: 1, Noite: 2 };
+  return arr.slice().sort((a, b) => ((ordemT[a.turno] ?? 9) - (ordemT[b.turno] ?? 9)) || String(a.dias && a.dias[0] ? a.dias[0].e1 : '').localeCompare(String(b.dias && b.dias[0] ? b.dias[0].e1 : '')) || String(a.nome).localeCompare(String(b.nome)));
+}
+function e42CadNova() { e42CadAbrirForm({ id: null, nome: '', turno: 'Diurno', empresa: 'AMBAS', cf: e42FormPadrao() }); }
+function e42CadEditar(id) { const o = E42_OPCOES[id]; if (!o) return; e42CadAbrirForm({ id, nome: o.nome, turno: o.turno || 'Diurno', empresa: o.empresa || 'AMBAS', cf: e42DiasParaCf(o.dias) }); }
+function e42CadAbrirForm(ed) {
+  E42_ED = ed;
+  const card = document.getElementById('e42-cad-form'); card.style.display = 'block';
+  document.getElementById('e42-cad-titulo').textContent = ed.id ? 'Editar escala' : 'Nova escala';
+  document.getElementById('e42-cad-nome').value = ed.nome;
+  document.getElementById('e42-cad-turno').value = ed.turno;
+  document.getElementById('e42-cad-empresa').value = ed.empresa;
+  const box = document.getElementById('e42-cad-horarios'); box.innerHTML = e42FormHTML('adm', ed.cf);
+  e42FormLigar(box, 'adm', ed.cf, v => { document.getElementById('e42-cad-salvar').disabled = !v.ok; });
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function e42CadFecharForm() { E42_ED = null; document.getElementById('e42-cad-form').style.display = 'none'; }
+async function e42CadSalvar() {
+  if (!cadEhAdmin() || !E42_ED) return;
+  const nome = document.getElementById('e42-cad-nome').value.trim();
+  if (!nome) { showToast('Dê um nome para a escala.', 'error'); return; }
+  const dias = e42CfParaDias(E42_ED.cf), v = e42Valida(dias);
+  if (!v.ok) { showToast(v.seisDias ? 'Mais de 5 dias de trabalho não pode.' : 'A carga semanal precisa fechar 42:00.', 'error'); return; }
+  const id = E42_ED.id || ('e' + Date.now().toString(36));
+  const ant = E42_OPCOES[id] || {};
+  const o = { id, nome, turno: document.getElementById('e42-cad-turno').value, empresa: document.getElementById('e42-cad-empresa').value, dias,
+              minutos_semana: v.total, ativo: ant.ativo !== false, atualizado_por: currentUser.nome, atualizado_em: new Date().toISOString() };
+  try { await cadPut(E42_NODE + '/' + id, o); showToast('✅ Escala salva.', 'success'); e42CadFecharForm(); e42CadRender(); }
+  catch (e) { showToast('Erro ao salvar (' + e.message + ').', 'error'); }
+}
+async function e42CadAtivar(id) {
+  const o = E42_OPCOES[id]; if (!o || !cadEhAdmin()) return;
+  try { await cadPut(E42_NODE + '/' + id, { ...o, ativo: o.ativo === false, atualizado_por: currentUser.nome, atualizado_em: new Date().toISOString() }); } catch (e) { showToast('Erro (' + e.message + ').', 'error'); }
+  e42CadRender();
+}
+async function e42CadExcluir(id) {
+  if (!cadEhAdmin() || !confirm('Excluir esta escala? Pedidos já enviados não são afetados (guardam uma cópia).')) return;
+  try { await cadPut(E42_NODE + '/' + id, null); } catch (e) { showToast('Erro (' + e.message + ').', 'error'); }
+  e42CadRender();
+}
+async function e42CadCarregarModelos() {
+  if (!cadEhAdmin()) return;
+  const novos = E42_MODELOS.filter(m => !E42_OPCOES[m.id]);
+  if (!novos.length || !confirm('Cadastrar ' + novos.length + ' escalas da planilha “MODELOS JORNADAS ESCALA 42H”? Você pode editar, desativar ou excluir depois.')) return;
+  const agora = new Date().toISOString();
+  try {
+    for (const m of novos) await cadPut(E42_NODE + '/' + m.id, { ...m, minutos_semana: e42Total(m.dias), empresa: 'AMBAS', ativo: true, atualizado_por: currentUser.nome, atualizado_em: agora });
+    showToast('✅ ' + novos.length + ' escalas cadastradas.', 'success');
+  } catch (e) { showToast('Erro ao cadastrar (' + e.message + ').', 'error'); }
+  e42CadRender();
+}
+
+// ═════════════ GESTOR — Jornadas → Nova escala de 42h ═════════════
+const JE = { estados: {}, opcoes: {}, pedidos: {}, st: null, enviando: false };
+const JE_MANTER = 'MANTER';
+function jeAtual() { return JE.st; }
+function jeMarcaGrupo(g) { return g.emps.map(c => JE.st.emps[c]); }
+async function jeIniciar() {
+  const box = document.getElementById('je-box'); if (!box) return;
+  const filial = document.getElementById('jor-filial').value;
+  if (!filial) { box.innerHTML = '<div class="je-vazio">Sem jornadas mapeadas para esta filial.</div>'; return; }
+  box.innerHTML = '<div class="je-vazio">Carregando…</div>';
+  try { JE.opcoes = (await e42Json(E42_NODE)) || {}; JE.pedidos = (await e42Json('solicitacoes_jornada')) || {}; }
+  catch (e) { box.innerHTML = '<div class="je-vazio" style="color:var(--red)">Não foi possível carregar as escalas (' + e42Esc(e.message) + ').</div>'; return; }
+  // empregados que já têm pedido de escala 42h enviado (não cancelado) saem da lista de pendentes
+  const ja = new Set();
+  Object.values(JE.pedidos).forEach(p => { if (p && p.tipo === 'escala_42h' && p.status !== 'cancelada') (p.empregados || []).forEach(e => ja.add(e.codigo)); });
+  const funcs = getFuncionariosPermitidos().filter(f => f.filial === filial).sort((a, b) => a.nome.localeCompare(b.nome));
+  const pend = funcs.filter(f => !ja.has(f.codigo)), jaN = funcs.length - pend.length;
+  const chave = filial + '|' + currentEmpresa;
+  let st = JE.estados[chave];
+  const mesmaLista = st && st.codigos.join() === pend.map(f => f.codigo).join();
+  if (!mesmaLista) {
+    st = { chave, filial, empresa: currentEmpresa, jaN, total: funcs.length, emps: {}, codigos: pend.map(f => f.codigo), grupos: [], asg: {}, sel: {}, ativo: null,
+           aberto: new Set(), custom: [], nPers: 0, cf: e42FormPadrao(), data: '2026-12-16', obs: '' };
+    const gmap = {};
+    pend.forEach(f => {
+      const g = JORNADA_FUNC[f.codigo], j = g && jorBuscar(filial, g, f.empresa), gid = g || '__sem__';
+      st.emps[f.codigo] = { codigo: f.codigo, nome: f.nome, setor: f.setor || '', grupo: gid, jornada_atual: g || '', jornada_atual_horario: j ? jorHorarioTexto(j) : '' };
+      st.sel[f.codigo] = true;
+      if (!gmap[gid]) gmap[gid] = { id: gid, titulo: j ? jorHorarioTexto(j) : 'Jornada não cadastrada', sub: j ? 'Cód. Fortes ' + g + ' · ' + (j.semana || '') + '/semana' : 'Sem jornada mapeada no Fortes',
+                                   turno: j && j.linhas[0] && j.linhas[0].e1 ? e42TurnoDe(j.linhas[0].e1) : '', emps: [] };
+      gmap[gid].emps.push(f.codigo);
+    });
+    st.grupos = Object.values(gmap).sort((a, b) => b.emps.length - a.emps.length);
+    JE.estados[chave] = st;
+  } else st.jaN = jaN;
+  JE.st = st;
+  jeRender();
+}
+function jePendentes(gid) { const st = JE.st; return st.grupos.find(g => g.id === gid).emps.filter(c => !st.asg[c]); }
+function jeMarcados() { const st = JE.st; return st.ativo ? jePendentes(st.ativo).filter(c => st.sel[c]) : []; }
+function jeNomeEscala(id) { const st = JE.st; if (id === JE_MANTER) return 'Manter a escala atual'; const o = JE.opcoes[id] || st.custom.find(c => c.id === id); return o ? o.nome : id; }
+function jeOpcoesDaEmpresa() { return e42ListaOrdenada(Object.values(JE.opcoes).filter(o => o && o.ativo !== false && (!o.empresa || o.empresa === 'AMBAS' || o.empresa === JE.st.empresa))); }
+
+function jeRender() {
+  const st = JE.st, box = document.getElementById('je-box');
+  if (!st.codigos.length) {
+    box.innerHTML = '<div class="je-ok">✓ ' + (st.jaN ? 'Todos os ' + st.jaN + ' empregados desta filial já têm pedido de nova escala enviado.' : 'Não há empregados seus nesta filial/empresa.') + ' Acompanhe em “Solicitações de mudança”, mais abaixo.</div>';
+    return;
+  }
+  const feitos = st.codigos.filter(c => st.asg[c]).length, tot = st.codigos.length, ok = feitos === tot;
+  const gAtivo = st.ativo && st.grupos.find(g => g.id === st.ativo);
+  const esq = st.grupos.map(g => {
+    const n = g.emps.length, f = g.emps.filter(c => st.asg[c]).length;
+    const tag = f === n ? '<span class="je-tag ok">✓ completo</span>' : f ? '<span class="je-tag falta">faltam ' + (n - f) + '</span>' : '<span class="je-tag">' + n + ' empregado' + (n > 1 ? 's' : '') + '</span>';
+    return '<div class="je-esc ' + (st.ativo === g.id ? 'on' : '') + '" data-je-g="' + e42Esc(g.id) + '"><div class="je-tit"><div class="je-t1">' + e42Esc(g.titulo) + '</div><div class="je-t2">' + n + ' empregados · ' + e42Esc(g.sub) + '</div></div>' + tag + '<span class="je-seta">▶</span></div>';
+  }).join('');
+  box.innerHTML =
+    '<div class="je-lead">Defina a nova escala de cada empregado da sua equipe, uma escala atual por vez. Vale a partir de <b>16/12/2026</b>.' + (st.jaN ? ' <span style="color:var(--text-dim)">(' + st.jaN + ' empregado' + (st.jaN > 1 ? 's' : '') + ' já com pedido enviado)</span>' : '') + '</div>' +
+    '<details class="je-ajuda"><summary>Como funciona ▾</summary><div><b>1.</b> Clique em uma escala atual, à esquerda.<br><b>2.</b> À direita, abra a nova escala e confira quem vai para ela.<br><b>3.</b> Toque em <b>Aplicar</b>. Repita com as outras escalas atuais. Só depois que todos tiverem escala o botão <b>Enviar</b> libera.</div></details>' +
+    '<div class="je-cols"><div><div class="je-h">Escala atual</div><div class="je-sub">Clique em uma para escolher a nova escala dela</div>' + esq + '</div>' +
+    '<div id="je-dircol" class="' + (gAtivo ? 'on' : '') + '">' + (gAtivo ? jeDireitaHTML(gAtivo) : '') + '</div></div>' +
+    '<div class="je-rod"><div class="in"><div class="je-prog"><div class="tx">' + (ok ? '<b>Todos os ' + tot + ' empregados</b> têm escala definida. Pode enviar.' : '<b>' + feitos + ' de ' + tot + '</b> empregados com escala — faltam ' + (tot - feitos)) + '</div><div class="je-barra ' + (ok ? 'cheia' : '') + '"><i style="width:' + (feitos / tot * 100) + '%"></i></div></div>' +
+    '<button class="je-btn env" id="je-enviar" ' + (ok ? '' : 'disabled') + '>Enviar solicitação</button></div>' +
+    '<details class="je-det"><summary>Data e observação ▾</summary><div class="campos"><div><label>Vale a partir de</label><input class="je-in" type="date" id="je-data" value="' + e42Esc(st.data) + '"></div><div><label>Observação (opcional)</label><input class="je-in" type="text" id="je-obs" maxlength="300" placeholder="Ex.: equipe da tarde com folga rotativa" value="' + e42Esc(st.obs) + '"></div></div></details></div>';
+  jeLigar();
+}
+function jeDireitaHTML(g) {
+  const st = JE.st, pend = jePendentes(g.id), marc = jeMarcados();
+  const lista = jeOpcoesDaEmpresa(), mesmoTurno = lista.filter(o => g.turno && o.turno === g.turno), outros = lista.filter(o => !(g.turno && o.turno === g.turno));
+  const aberto = id => st.aberto.has(id);
+  const cartao = o => {
+    const on = aberto(o.id), n = st.codigos.filter(c => st.asg[c] === o.id).length;
+    return '<div class="je-cartao ' + (on ? 'on' : '') + '"><div class="je-cab" data-je-d="' + e42Esc(o.id) + '"><div class="je-tit"><div class="je-t1">' + e42Esc(o.nome) + '</div><div class="je-t2">' + e42Esc(e42Texto(o.dias)) + '</div></div>' +
+      (n ? '<span class="je-tag">' + n + '</span>' : '') + '<span class="je-tag n42">42h</span><span class="je-seta2">▶</span></div>' +
+      '<div class="je-corpo">' + e42SemanaHTML(o.dias) + jeListaEmp(g) + jeBtnAplicar(o.id) + jeJaNela(o.id) + '</div></div>';
+  };
+  const manterOn = aberto(JE_MANTER), custOn = aberto('custom'), outrosOn = aberto('__outros__');
+  return '<div class="je-h">Nova escala (42h)</div><div class="je-sub">Para os ' + pend.length + ' empregados de <b style="color:var(--text)">' + e42Esc(g.titulo) + '</b> que ainda não têm escala</div>' +
+    (lista.length ? '' : '<div class="je-vazio">O Setor Pessoal ainda não cadastrou escalas sugeridas. Use “Outra escala”.</div>') +
+    (mesmoTurno.length ? '<div class="je-sec">Sugeridas para este turno (' + g.turno.toLowerCase() + ')</div>' + mesmoTurno.map(cartao).join('') : '') +
+    (outros.length ? '<div class="je-sec abre" data-je-d="__outros__"><span>' + (mesmoTurno.length ? 'Outros turnos' : 'Escalas sugeridas') + ' (' + outros.length + ')</span><span class="je-seta2" style="' + (outrosOn ? 'transform:rotate(90deg)' : '') + '">▶</span></div>' + (outrosOn || !mesmoTurno.length ? outros.map(cartao).join('') : '') : '') +
+    st.custom.map(c => cartao({ id: c.id, nome: c.nome, dias: c.dias })).join('') +
+    '<div class="je-sec">Outras opções</div>' +
+    '<div class="je-cartao ' + (custOn ? 'on' : '') + '"><div class="je-cab" data-je-d="custom"><div class="je-tit"><div class="je-t1">Outra escala</div><div class="je-t2">Monte os horários — só salva se fechar 42:00 por semana</div></div><span class="je-seta2">▶</span></div><div class="je-corpo" id="je-custom">' + (custOn ? jeListaEmp(g) + e42FormHTML('ges', st.cf) + '<button class="je-btn pri" id="je-cap"></button>' : '') + '</div></div>' +
+    '<div class="je-cartao ' + (manterOn ? 'on' : '') + '"><div class="je-cab" data-je-d="' + JE_MANTER + '"><div class="je-tit"><div class="je-t1">Manter a escala atual</div><div class="je-t2">Para quem não vai mudar (por exemplo, já trabalha 40h ou menos)</div></div><span class="je-seta2">▶</span></div><div class="je-corpo">' + jeListaEmp(g) + jeBtnAplicar(JE_MANTER, 'Manter a escala atual de') + jeJaNela(JE_MANTER) + '</div></div>';
+}
+function jeListaEmp(g) {
+  const st = JE.st, p = jePendentes(g.id), m = jeMarcados();
+  if (!p.length) return '<div class="je-vazio">Todos desta escala atual já têm escala definida.</div>';
+  return '<div class="je-rot"><span>Quem vai para esta escala (' + m.length + ' de ' + p.length + ')</span><button class="je-link" data-je-todos="1">' + (m.length === p.length ? 'Desmarcar todos' : 'Marcar todos') + '</button></div>' +
+    p.map(c => { const e = st.emps[c]; return '<div class="je-emp"><input type="checkbox" data-je-e="' + e42Esc(c) + '" ' + (st.sel[c] ? 'checked' : '') + '><span class="nm">' + e42Esc(e.nome) + '</span><span class="cd">' + e42Esc(c) + '</span></div>'; }).join('');
+}
+function jeBtnAplicar(id, verbo) { const n = jeMarcados().length; return '<button class="je-btn pri" data-je-ap="' + e42Esc(id) + '" ' + (n ? '' : 'disabled') + '>' + (verbo || 'Aplicar a') + ' ' + n + ' empregado' + (n === 1 ? '' : 's') + '</button>'; }
+function jeJaNela(id) {
+  const st = JE.st, l = st.codigos.filter(c => st.asg[c] === id);
+  return l.length ? '<div class="je-rot"><span>Já nesta opção (' + l.length + ')</span></div>' + l.map(c => '<div class="je-emp"><span class="nm">' + e42Esc(st.emps[c].nome) + '</span><button class="je-x" data-je-rm="' + e42Esc(c) + '" title="Tirar desta opção">✕</button></div>').join('') : '';
+}
+function jeLigar() {
+  const st = JE.st, box = document.getElementById('je-box');
+  box.querySelectorAll('[data-je-g]').forEach(c => c.onclick = () => { const id = c.getAttribute('data-je-g'); st.ativo = st.ativo === id ? null : id; st.aberto.clear(); if (st.ativo) jePendentes(st.ativo).forEach(x => st.sel[x] = true); jeRender();
+    if (st.ativo && window.innerWidth <= 900) { const d = document.getElementById('je-dircol'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });   // celular: a direita fica embaixo, então rola até ela
+  box.querySelectorAll('[data-je-d]').forEach(c => c.onclick = () => { const id = c.getAttribute('data-je-d'); st.aberto.has(id) ? st.aberto.delete(id) : st.aberto.add(id); jeRender(); });
+  box.querySelectorAll('[data-je-e]').forEach(c => c.onchange = () => { st.sel[c.getAttribute('data-je-e')] = c.checked; jeRender(); });
+  box.querySelectorAll('[data-je-todos]').forEach(b => b.onclick = () => { const p = jePendentes(st.ativo), t = jeMarcados().length !== p.length; p.forEach(c => st.sel[c] = t); jeRender(); });
+  box.querySelectorAll('[data-je-ap]').forEach(b => b.onclick = () => jeAplicar(b.getAttribute('data-je-ap')));
+  box.querySelectorAll('[data-je-rm]').forEach(b => b.onclick = () => { const c = b.getAttribute('data-je-rm'); delete st.asg[c]; st.sel[c] = true; jeRender(); });
+  const dt = document.getElementById('je-data'), ob = document.getElementById('je-obs');
+  if (dt) dt.onchange = () => { st.data = dt.value; }; if (ob) ob.oninput = () => { st.obs = ob.value; };
+  const env = document.getElementById('je-enviar'); if (env) env.onclick = jeEnviar;
+  const cu = document.getElementById('je-custom');
+  if (cu && st.aberto.has('custom')) e42FormLigar(cu, 'ges', st.cf, v => {
+    const b = document.getElementById('je-cap'), n = jeMarcados().length; if (!b) return;
+    b.disabled = !(v.ok && n);
+    b.textContent = !v.fecha42 ? 'Ajuste os horários até fechar 42:00' : v.seisDias ? 'Mais de 5 dias de trabalho não pode' : n ? 'Salvar e aplicar a ' + n + ' empregado' + (n === 1 ? '' : 's') : 'Marque quem vai para esta escala';
+    b.onclick = () => jeSalvarCustom(v);
+  });
+}
+function jeAplicar(id) {
+  const st = JE.st; jeMarcados().forEach(c => { st.asg[c] = id; st.sel[c] = false; });
+  st.aberto.clear();
+  jePendentes(st.ativo).forEach(c => st.sel[c] = true);   // quem ficou de fora volta marcado, pronto para receber outra escala
+  if (!jePendentes(st.ativo).length) { st.ativo = null; showToast('✓ Escala concluída — escolha a próxima', 'success'); }
+  jeRender();
+}
+function jeSalvarCustom(v) {
+  const st = JE.st; if (!v.ok) return;
+  st.nPers++; const id = 'p' + st.nPers, dias = e42CfParaDias(st.cf);
+  st.custom.push({ id, nome: 'Personalizada ' + st.nPers, turno: '', dias, minutos_semana: v.total, origem: 'personalizada' });
+  jeAplicar(id);
+}
+async function jeEnviar() {
+  const st = JE.st; if (JE.enviando || !st) return;
+  if (st.codigos.some(c => !st.asg[c])) { showToast('Ainda há empregados sem escala.', 'error'); return; }
+  st.data = (document.getElementById('je-data') || {}).value || st.data; st.obs = (document.getElementById('je-obs') || {}).value || '';
+  if (!st.data) { showToast('Informe a data de início.', 'error'); return; }
+  const usadas = {}, cont = {};
+  st.codigos.forEach(c => { const id = st.asg[c]; cont[id] = (cont[id] || 0) + 1; if (id === JE_MANTER || usadas[id]) return;
+    const o = JE.opcoes[id] || st.custom.find(x => x.id === id);
+    usadas[id] = { nome: o.nome, turno: o.turno || '', texto: e42Texto(o.dias), dias: o.dias, minutos_semana: e42Total(o.dias), origem: o.origem || 'sugerida' }; });
+  const resumo = Object.entries(cont).map(([id, n]) => '• ' + jeNomeEscala(id) + ': ' + n + ' empregado' + (n > 1 ? 's' : '')).join('\n');
+  if (!confirm('Enviar a solicitação ao Setor Pessoal?\n\n' + resumo + '\n\nVale a partir de ' + fmtData(st.data) + '.')) return;
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  const sol = { id, tipo: 'escala_42h', filial: st.filial, empresa: st.empresa, data_inicio: st.data, motivo: 'Adequação à jornada de 42h (EC 141/2026)', observacao: st.obs.trim(),
+    escalas: usadas, empregados: st.codigos.map(c => { const e = st.emps[c]; return { codigo: c, nome: e.nome, setor: e.setor, jornada_atual: e.jornada_atual, jornada_atual_horario: e.jornada_atual_horario, escala_id: st.asg[c] }; }),
+    solicitante: currentUser.nome, solicitante_cpf: currentUser.cpf, criado_em: new Date().toISOString(), status: 'pendente', email_enviado: false };
+  JE.enviando = true; const btn = document.getElementById('je-enviar'); if (btn) btn.disabled = true;
+  try {
+    const res = await fetch(FB_URL + '/' + JOR_NODE + '/' + id + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(sol) });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    showToast('✅ Solicitação enviada. O Setor Pessoal recebe por e-mail na próxima rodada do robô.', 'success');
+    delete JE.estados[st.chave];
+    await jeIniciar(); jorRenderSolicitacoes();
+  } catch (e) { showToast('Erro ao enviar a solicitação — tente de novo. (' + e.message + ')', 'error'); if (btn) btn.disabled = false; }
+  finally { JE.enviando = false; }
+}
+// linha do pedido novo na lista "Solicitações de mudança"
+function jorLinhaEscala42(s, isAdmin) {
+  const emps = s.empregados || [], escalas = s.escalas || {}, cont = {};
+  emps.forEach(e => cont[e.escala_id] = (cont[e.escala_id] || 0) + 1);
+  const det = Object.entries(cont).map(([id, n]) => {
+    const nomes = emps.filter(e => e.escala_id === id).map(e => jorEsc(e.nome)).join(', ');
+    const tit = id === JE_MANTER ? 'Manter a escala atual' : jorEsc((escalas[id] || {}).nome || id);
+    return '<details style="margin:2px 0"><summary style="cursor:pointer;font-size:12px"><b>' + tit + '</b> · ' + n + '</summary><div style="font-size:11.5px;color:var(--text-muted);padding:4px 0 4px 14px">' + (id === JE_MANTER ? '' : jorEsc((escalas[id] || {}).texto || '') + '<br>') + nomes + '</div></details>';
+  }).join('');
+  const st = s.status === 'concluida' ? '<span style="color:var(--green)">✓ Feito no Fortes</span>' : s.status === 'cancelada' ? '<span style="color:var(--text-dim)">Cancelada</span>'
+    : s.email_enviado ? '<span style="color:var(--accent)">E-mail enviado ao RH</span>' : '<span style="color:var(--yellow)">Aguardando envio</span>';
+  return '<tr><td style="font-size:12px">' + jorEsc(fmtDataHora(s.criado_em)) + '</td><td><b>Escala 42h</b><br><span style="font-size:11px;color:var(--text-dim)">' + emps.length + ' empregados · ' + jorEsc((s.filial || '').replace('FILIAL - ', '')) + '</span></td>' +
+    '<td>' + det + '</td><td>' + jorEsc(fmtData(s.data_inicio)) + '</td><td style="font-size:12px">' + jorEsc(s.observacao || s.motivo || '') + '</td>' + (isAdmin ? '<td style="font-size:12px">' + jorEsc(s.solicitante) + '</td>' : '') +
+    '<td style="font-size:12px">' + st + '</td>' + (isAdmin ? '<td style="white-space:nowrap">' + (s.status === 'pendente' ? '<button class="btn-ghost" style="font-size:12px" onclick="jorAdminAcao(\'' + jorEsc(s.id) + '\',\'concluir\')">✓ Feito no Fortes</button> ' +
+      (s.email_enviado ? '<button class="btn-ghost" style="font-size:12px" onclick="jorAdminAcao(\'' + jorEsc(s.id) + '\',\'reenviar\')">Reenviar e-mail</button> ' : '') +
+      '<button class="btn-ghost" style="font-size:12px" onclick="jorAdminAcao(\'' + jorEsc(s.id) + '\',\'cancelar\')">Cancelar</button>' : '') + '</td>' : '') + '</tr>';
+}
+
 function initJornadas() {
   const sel = document.getElementById('jor-filial');
   const nf = s => (s||'').toUpperCase().replace('FILIAL - ','').trim();
@@ -4859,6 +5273,7 @@ function initJornadas() {
   jorFecharForm();
   renderJornadas();
   jorRenderSolicitacoes();
+  jeIniciar();
 }
 function renderJornadas() {
   const filial = document.getElementById('jor-filial').value;
@@ -5089,13 +5504,14 @@ async function cadSalvar() {
 }
 // ── Sub-abas ──
 function cadSub(s) {
-  ['logins','funcs','ho','bk'].forEach(x => {
+  ['logins','funcs','ho','bk','esc'].forEach(x => {
     document.getElementById('cad-pane-' + x).style.display = x === s ? '' : 'none';
     document.getElementById('cad-sub-' + x).classList.toggle('active', x === s);
   });
   if (s === 'funcs') fcRender();
   if (s === 'ho') hoCadRender();
   if (s === 'bk') bkInfo();
+  if (s === 'esc') e42CadRender();
 }
 
 // ─────────────────────────────────────────────
