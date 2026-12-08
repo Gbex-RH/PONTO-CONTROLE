@@ -1,0 +1,8 @@
+# Configuração da Netlify para o site ponto-rh (PONTO-001). Só declara onde ficam as funções do servidor.
+# O site continua sendo servido da raiz do repositório, como antes.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[build.environment]
+  NODE_VERSION = "20"
