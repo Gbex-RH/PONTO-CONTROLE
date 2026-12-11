@@ -6,3 +6,9 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# v106 (11/12/2026): o Fechamento virou aba do app; o endereço antigo leva para o app.
+[[redirects]]
+  from = "/fechamento/*"
+  to = "/"
+  status = 302
