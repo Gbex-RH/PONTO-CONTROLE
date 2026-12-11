@@ -963,10 +963,1723 @@
     #tab-validacao .vf-bt-det { min-height: 36px; }
   }
   @media (max-width: 440px) { #tab-validacao .vf-contexto > .vf-campo { flex-basis: 100%; } }
+  /* ── v106: aba Fechamento (antes página separada) — estilos só desta aba, #tab-fechamento ── */
+  #tab-fechamento [hidden] { display: none !important; }
+  #tab-fechamento .fx-mudo { color: var(--text-muted); font-size: 12px; margin: 0; }
+  #tab-fechamento .fx-intro { font-size: 13px; margin-bottom: 18px; max-width: 900px; line-height: 1.55; }
+  #tab-fechamento .fx-contexto { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 6px; }
+  #tab-fechamento .fx-campo { display: grid; gap: 6px; color: var(--text-muted); font-size: 12px; font-weight: 500; min-width: 0; }
+  #tab-fechamento .fx-campo-l { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 12px; }
+  #tab-fechamento .fx-emp { display: inline-flex; align-items: baseline; gap: 6px; min-height: 37px; padding: 8px 0; color: var(--text); font-size: 14px; }
+  #tab-fechamento .fx-emp small { color: var(--text-dim); font-size: 11px; }
+  #tab-fechamento .fx select, #tab-fechamento .fx input[type="text"], #tab-fechamento .fx input[type="search"], #tab-fechamento .fx input[type="number"] {
+    background: var(--surface2); border: 1px solid var(--border2); color: var(--text); padding: 8px 10px; border-radius: var(--radius-sm);
+    min-height: 37px; max-width: 100%; font-size: 13px; min-width: 0; font-family: var(--font); }
+  #tab-fechamento .fx select:focus, #tab-fechamento .fx input:focus { outline: none; border-color: var(--accent); }
+  #tab-fechamento .fx input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; }
+  #tab-fechamento #fx-filial { width: 330px; }
+  #tab-fechamento .fx-ign input { width: 220px; }
+  #tab-fechamento #fx-sal { width: 120px; }
+  #tab-fechamento #fx-busca, #tab-fechamento #fx-sim-busca { width: 260px; }
+  #tab-fechamento .fx-check { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text); cursor: pointer; min-height: 37px; }
+  #tab-fechamento .fx-ok { color: var(--green); font-size: 12px; min-height: 16px; margin-top: 6px; overflow-wrap: anywhere; }
+  #tab-fechamento .fx-ok.fx-erro { color: var(--red); }
+  #tab-fechamento .fx-arquivos { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 14px 0 12px; }
+  #tab-fechamento .fx-arq { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+  #tab-fechamento .fx-arq-tit { font: 600 13px var(--font-heading); color: var(--text); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  #tab-fechamento .fx-obrig, #tab-fechamento .fx-reco { font: 500 10px var(--font); text-transform: uppercase; letter-spacing: .05em; padding: 2px 7px; border-radius: 10px; }
+  #tab-fechamento .fx-obrig { color: var(--accent); background: var(--accent-dim); }
+  #tab-fechamento .fx-reco { color: var(--text-muted); background: var(--surface3); }
+  #tab-fechamento .fx-escolher { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 37px; width: fit-content; max-width: 100%; padding: 7px 13px;
+    border: 1px dashed var(--border2); border-radius: var(--radius-sm); color: var(--text); font-size: 13px; cursor: pointer; background: var(--surface); }
+  #tab-fechamento .fx-escolher:hover, #tab-fechamento .fx-escolher:focus-within { border-color: var(--accent); color: var(--accent); }
+  #tab-fechamento .fx-escolher input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+  #tab-fechamento .fx-escolher-p { padding: 6px 11px; font-size: 12px; }
+  #tab-fechamento .fx-app { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; color: var(--text-muted); padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 12px; }
+  #tab-fechamento .fx-app i { color: var(--accent); font-size: 15px; margin-top: 1px; }
+  #tab-fechamento .fx-aviso { display: block; background: var(--accent-dim); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 13px; margin-bottom: 12px; font-size: 12px; color: var(--text); line-height: 1.55; white-space: pre-line; }
+  #tab-fechamento .fx-aviso-erro { background: var(--red-dim); border-color: var(--red); }
+  #tab-fechamento .fx-acao { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  #tab-fechamento .fx-status { font-size: 13px; color: var(--text-muted); white-space: pre-line; }
+  #tab-fechamento .fx-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; border: 1px solid var(--border2); border-radius: var(--radius-sm);
+    padding: 7px 12px; color: var(--text); background: var(--surface2); font-size: 13px; font-family: var(--font); cursor: pointer; }
+  #tab-fechamento .fx-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  #tab-fechamento .fx-btn:disabled { opacity: .45; cursor: default; }
+  #tab-fechamento .fx-btn-pri { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  #tab-fechamento .fx-btn-pri:hover:not(:disabled) { color: var(--on-accent); filter: brightness(1.07); }
+  #tab-fechamento .fx-btn-ok { background: var(--green); border-color: var(--green); color: var(--on-green); font-weight: 600; }
+  #tab-fechamento .fx-btn-ok:hover:not(:disabled) { color: var(--on-green); filter: brightness(1.07); }
+  #tab-fechamento .fx-btn[aria-busy="true"] { opacity: .75; cursor: progress; }
+  #tab-fechamento .fx-barra { display: flex; gap: 10px; align-items: center; margin: 12px 0; flex-wrap: wrap; }
+  #tab-fechamento .fx-esp { flex: 1; }
+  #tab-fechamento .fx-sec > summary { cursor: pointer; font: 600 14px var(--font-heading); color: var(--text); min-height: 30px; display: flex; align-items: center; }
+  #tab-fechamento .fx-legenda { color: var(--text-muted); font-size: 12px; margin-bottom: 8px; }
+  #tab-fechamento .fx-b-o { color: var(--text); } #tab-fechamento .fx-b-i { color: var(--accent); } #tab-fechamento .fx-b-p { color: var(--text-dim); } #tab-fechamento .fx-b-x { color: var(--red); }
+  #tab-fechamento .fx-resumo { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 6px; }
+  #tab-fechamento .fx-resumo button { text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; min-width: 170px;
+    color: var(--text-muted); font-size: 12px; font-family: var(--font); cursor: pointer; border-left-width: 4px; }
+  #tab-fechamento .fx-resumo button b { display: block; font: 600 22px var(--font-heading); color: var(--text); font-variant-numeric: tabular-nums; }
+  #tab-fechamento .fx-resumo button[aria-pressed="true"] { background: var(--accent-dim); border-color: var(--accent); color: var(--text); }
+  #tab-fechamento .fx-resumo .g1 { border-left-color: var(--green); } #tab-fechamento .fx-resumo .g2 { border-left-color: var(--yellow); }
+  #tab-fechamento .fx-resumo .g3 { border-left-color: var(--red); } #tab-fechamento .fx-resumo .g4 { border-left-color: var(--text-dim); } #tab-fechamento .fx-resumo .g5 { border-left-color: var(--accent); }
+  #tab-fechamento .fx-rolagem { max-height: 560px; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+  #tab-fechamento .fx-itens { max-height: none; margin-top: 4px; }
+  #tab-fechamento .fx-tab { border-collapse: collapse; width: 100%; font-size: 12px; }
+  #tab-fechamento .fx-tab th { text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; font-weight: 500; color: var(--text-muted); padding: 9px 8px;
+    border-bottom: 1px solid var(--border); background: var(--surface2); position: sticky; top: 0; z-index: 1; }
+  #tab-fechamento .fx-tab td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text); overflow-wrap: anywhere; }
+  #tab-fechamento .fx-tab td small { color: var(--text-muted); }
+  #tab-fechamento .fx-tab tr:hover td { background: var(--surface2); }
+  #tab-fechamento .fx-tab td.fx-mono { font-family: Consolas, 'Cascadia Mono', monospace; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #tab-fechamento .fx-tab tr.c1 td:first-child { box-shadow: inset 4px 0 0 var(--green); }
+  #tab-fechamento .fx-tab tr.c2 td:first-child { box-shadow: inset 4px 0 0 var(--yellow); }
+  #tab-fechamento .fx-tab tr.c3 td:first-child { box-shadow: inset 4px 0 0 var(--red); }
+  #tab-fechamento .fx-tab tr.c4 td:first-child { box-shadow: inset 4px 0 0 var(--text-dim); }
+  #tab-fechamento .fx-tab tr.c5 td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
+  #tab-fechamento .fx-tab td.fx-c { text-align: center; }
+  #tab-fechamento .fx-gestor { color: var(--text-muted); font-size: 11px; margin-top: 3px; }
+  #tab-fechamento .fx-falta { color: var(--red); font-weight: 600; }
+  #tab-fechamento .fx-conf { margin-top: 14px; }
+  @media (max-width: 768px) {
+    #tab-fechamento #fx-filial, #tab-fechamento .fx-ign, #tab-fechamento .fx-ign input, #tab-fechamento #fx-busca, #tab-fechamento #fx-sim-busca { width: 100%; }
+    #tab-fechamento .fx-contexto > * { flex: 1 1 100%; }
+    #tab-fechamento .fx select, #tab-fechamento .fx input[type="text"], #tab-fechamento .fx input[type="search"], #tab-fechamento .fx input[type="number"] { font-size: 16px; }
+    #tab-fechamento .fx-barra .fx-btn { flex: 1 1 auto; }
+    #tab-fechamento .fx-esp { display: none; }
+    #tab-fechamento .fx-resumo button { flex: 1 1 140px; min-width: 0; }
+  }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js"></script>
+<script>
+/* ══ Fechamento do ponto — módulos da ferramenta (v106). GERADO por v106_partes/montar_modulos.js a partir de
+ *    AUTOMATIZAR PONTO/ferramenta/*.js — não editar aqui: editar a fonte e montar de novo. ══ */
+
+/* ── motor.js ── */
+/* Motor de conferência do ponto — independente do app (pode ser integrado depois).
+ * Regras aprendidas no fechamento de REC set/2026 (ver memória "regras-cruzamento-ponto").
+ * Funciona no navegador (window.Motor) e no Node (module.exports) para testes.
+ */
+(function (root) {
+  'use strict';
+
+  // ───────────────────────── utilitários ─────────────────────────
+  const RE_DIA = /^(\d{2})-(SEG|TER|QUA|QUI|SEX|SAB|DOM)$/;
+  const RE_HORA = /^\d{2}:\d{2}$/;
+  const SLOTS = ['E.1', 'S.1', 'E.2', 'S.2', 'E.3', 'S.3', 'E.4', 'S.4'];
+  const HEADER_MAP = {
+    'E.1': 'E.1', 'S.1': 'S.1', 'E.2': 'E.2', 'S.2': 'S.2', 'E.3': 'E.3', 'S.3': 'S.3', 'E.4': 'E.4', 'S.4': 'S.4',
+    'H.Extra': 'hExtra', 'AT/SA': 'atSa', 'Abono': 'abono', 'Ad.Not': 'adNot',
+    'Prev.': 'prev', 'Prev': 'prev', 'Trab.': 'trab', 'Trab': 'trab', 'Detalhe': 'detalhe'
+  };
+  const COLS_PADRAO = [
+    { key: 'E.1', x: 80 }, { key: 'S.1', x: 106 }, { key: 'E.2', x: 131 }, { key: 'S.2', x: 157 },
+    { key: 'E.3', x: 182 }, { key: 'S.3', x: 208 }, { key: 'E.4', x: 233 }, { key: 'S.4', x: 259 },
+    { key: 'hExtra', x: 293 }, { key: 'atSa', x: 332 }, { key: 'abono', x: 363 },
+    { key: 'adNot', x: 390 }, { key: 'prev', x: 416 }, { key: 'trab', x: 442 }, { key: 'detalhe', x: 511 }
+  ];
+  const hm = s => { const m = String(s || '').match(/^(\d{1,3}):(\d{2})/); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+  const fmt = v => { if (v === null || v === undefined) return ''; v = ((v % 1440) + 1440) % 1440; return String(Math.floor(v / 60)).padStart(2, '0') + ':' + String(v % 60).padStart(2, '0'); };
+  const dur = v => (v < 0 ? '-' : '') + Math.floor(Math.abs(v) / 60) + 'h' + String(Math.abs(v) % 60).padStart(2, '0');
+  const dd = n => String(n).padStart(2, '0');
+  const semCodigo = c => String(c || '').replace(/^GBLOG_/, '');
+
+  // Regra de intervalo do Breno: até 6h nenhum; >6h 30 min; >8h 1h.
+  // Tolerância de 10 min SÓ no limite das 6h (Breno, 13/11/2026): até 6h10 não precisa de intervalo. Acima de 8h continua 1h.
+  const TOL_6H = 370;
+  const intervalo = carga => carga > 480 ? 60 : carga > TOL_6H ? 30 : 0;
+
+  // ───────────────────────── leitura do espelho (pdf) ─────────────────────────
+  // pages = [[{str,x,y,w}]] (coordenadas do pdf.js: y cresce para cima)
+  function agruparLinhas(items) {
+    const rows = {};
+    for (const it of items) {
+      const s = (it.str || '').trim(); if (!s) continue;
+      const y = Math.round(it.y / 3) * 3;
+      (rows[y] = rows[y] || []).push({ x: it.x, w: it.w || 0, s });
+    }
+    return Object.keys(rows).map(Number).sort((a, b) => b - a).map(y => rows[y].sort((a, b) => a.x - b.x));
+  }
+  function calibrar(linhas) {
+    for (const l of linhas) {
+      const t = l.map(c => c.s).join(' ');
+      if (!/H\.Extra/.test(t) || !/Trab/.test(t)) continue;
+      const cols = l.filter(c => HEADER_MAP[c.s]).map(c => ({ key: HEADER_MAP[c.s], x: c.x + c.w / 2 }));
+      if (cols.length >= 10) return cols.sort((a, b) => a.x - b.x);
+    }
+    return null;
+  }
+  const colunaDe = (c, cols) => cols.reduce((b, k) => Math.abs(c.x + c.w / 2 - k.x) < Math.abs(c.x + c.w / 2 - b.x) ? k : b).key;
+
+  function lerEspelho(pages) {
+    const emps = {}; let cur = null, cols = null;
+    for (const items of pages) {
+      const linhas = agruparLinhas(items);
+      cols = calibrar(linhas) || cols;
+      const uso = cols || COLS_PADRAO;
+      for (const l of linhas) {
+        const t = l.map(c => c.s).join(' ');
+        const me = t.match(/Empregado:\s*(\d+)\s*-\s*(.+?)\s*Per[ií]odo:\s*(\d{2})\/(\d{2})\/(\d{4})/);
+        if (me) {
+          cur = emps[me[1]] = emps[me[1]] || { codigo: me[1], nome: me[2].trim(), mes: +me[4], ano: +me[5], dias: {}, prevSem: {}, tot: {} };
+          continue;
+        }
+        if (!cur) continue;
+        const reTot = /(Trabalhadas|Adicionais Noturnos|Horas Extras\((?:50|70|75|100|Total)%?\)|Atrasos e SA)\s*:\s*(\d{1,4}:\d{2})/g;
+        let mt; while ((mt = reTot.exec(t))) cur.tot[mt[1]] = hm(mt[2]);
+        const mc = t.match(/Cargo:\s*(.+?)\s+Admiss/); if (mc && !cur.cargo) cur.cargo = mc[1].trim();
+        const mp = t.match(/PIS:\s*([\d.]+)/); if (mp && !cur.pis) cur.pis = mp[1].replace(/\./g, '');
+        const mr = t.match(/Rescis[ãa]o:\s*(\d{2}\/\d{2}\/\d{4})/); if (mr) cur.rescisao = mr[1];
+        const md = l[0] && l[0].s.match(RE_DIA);
+        if (md) {
+          const d = { num: +md[1], sem: md[2], b: {}, vazios: [], det: [] };
+          for (const c of l.slice(1)) {
+            const ehValor = RE_HORA.test(c.s) || /^\d{1,3}:\d{2}(\(\d+%\))?$/.test(c.s) || /^-+$/.test(c.s);
+            const col = ehValor ? colunaDe(c, uso) : 'detalhe';
+            if (/^[ES]\.\d/.test(col)) { if (RE_HORA.test(c.s)) d.b[col] = c.s; else d.vazios.push(col); }
+            else if (col === 'detalhe') d.det.push(c.s);
+            else d[col] = c.s;
+          }
+          d.det = d.det.join(' ').toUpperCase();
+          d.bat = SLOTS.filter(s => d.b[s]).map(s => hm(d.b[s]));
+          d.txt = SLOTS.map(s => d.b[s] || (d.vazios.includes(s) ? '-----' : '')).join(' ').trim();
+          cur.dias[d.num] = d;
+          continue;
+        }
+        const mj = l[0] && l[0].s.match(/^(SEG|TER|QUA|QUI|SEX|SAB|DOM):$/);
+        if (mj) cur.prevSem[mj[1]] = l.slice(1).filter(c => RE_HORA.test(c.s) && /^[ES]\.\d/.test(colunaDe(c, uso))).map(c => c.s);
+      }
+    }
+    return emps;
+  }
+
+  // ───────────────────────── outras fontes ─────────────────────────
+  // Relatório "Ponto para Controle Diário / Batida Inexistente" — linhas de texto.
+  function lerBatidaInexistente(texto) {
+    const out = []; let cod = null, ref = null;
+    for (const l of texto.split(/\r?\n/)) {
+      let m = l.match(/^(\d{6})\s+.+?\s(\d{2})\/(\d{2})\/\d{4}\s+\S{3}\s+(\d{2}\/\d{2})\/\d{4}\s+(\d{2}:\d{2})/);
+      if (m) { cod = m[1]; ref = +m[2]; out.push({ cod, dia: ref, data: m[4], hora: m[5] }); continue; }
+      m = l.match(/^(\d{2})\/\d{2}\/\d{4}\s+\S{3}\s+(\d{2}\/\d{2})\/\d{4}\s+(\d{2}:\d{2})/);
+      if (m && cod) { ref = +m[1]; out.push({ cod, dia: ref, data: m[2], hora: m[3] }); continue; }
+      m = l.match(/^(\d{2}\/\d{2})\/\d{4}\s+(\d{2}:\d{2})\s+-+/);
+      if (m && cod) out.push({ cod, dia: ref, data: m[1], hora: m[2] });
+    }
+    return out;
+  }
+  // Validação do app (Excel): {aba: [[cabeçalho...], [linha...]]}
+  function lerValidacao(abas) {
+    const regs = [];
+    for (const [aba, rows] of Object.entries(abas)) {
+      const h = rows[0] || [];
+      const ix = n => h.findIndex(x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().startsWith(n));
+      const iD = ix('data'), iC = ix('cod'), iN = ix('nome'), iH = ix('horario'), iO = ix('observ'), iG = ix('gestor'), iS = ix('status');
+      for (const r of rows.slice(1)) {
+        if (!r || !r[iD]) continue;
+        const data = String(r[iD]); const hora = String(r[iH] || '');
+        regs.push({
+          tipo: aba.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase(), dia: +data.slice(0, 2),
+          mes: +data.slice(3, 5) || null, ano: +data.slice(6, 10) || null,
+          cod: semCodigo(r[iC]), nome: r[iN] || '', hora: RE_HORA.test(hora) ? hora : null,
+          obs: r[iO] || '', gestor: r[iG] || '', status: r[iS] || ''
+        });
+      }
+    }
+    return regs;
+  }
+  // AFDT curto de importação (23 caracteres: PIS + DDMMAAAA + HHMM)
+  function lerAFDT(texto, origem) {
+    return texto.split(/\r?\n/).map(l => l.trim()).filter(l => /^\d{23}$/.test(l))
+      .map(l => ({ pis: l.slice(0, 11), dia: +l.slice(11, 13), mes: +l.slice(13, 15), ano: +l.slice(15, 19), hora: l.slice(19, 21) + ':' + l.slice(21, 23), origem }));
+  }
+  // Só vale o que é do mês do espelho: resposta ou batida de outro mês era aplicada no mesmo "dia" do mês errado.
+  function filtrarMes(lista, espelho) {
+    const ref = Object.values(espelho || {})[0];
+    if (!ref || !ref.mes) return lista;
+    return lista.filter(x => !x.mes || (x.mes === ref.mes && (!x.ano || x.ano === ref.ano)));
+  }
+  const pis11 = s => String(s || '').replace(/\D/g, '').slice(-11).padStart(11, '0');
+
+  // ───────────────────────── análise ─────────────────────────
+  const CAT = {
+    IMPORTAR: '1. Importar (arquivo)',
+    VOCE: '2. Você corrige no Fortes',
+    GESTOR: '3. Cobrar do gestor',
+    INFO: '4. Conferido — sem ação'
+  };
+
+  function analisar({ espelho, inexistente = [], validacao = [], afdt = [], ignorar = [] }) {
+    const itens = [];
+    validacao = filtrarMes(validacao, espelho); afdt = filtrarMes(afdt, espelho);
+    const add = (cat, cod, dia, tipo, acao, extra = {}) => {
+      const e = espelho[cod] || {}; const d = (e.dias || {})[dia] || {};
+      itens.push({ cat, cod, nome: e.nome || extra.nome || '', dia, sem: d.sem || '', espelho: d.txt || '', det: d.det || '',
+        prev: d.prev || '', trab: d.trab || '', tipo, acao, gestor: extra.gestor || '', ...extra });
+    };
+    const ign = new Set(ignorar);
+    // Lançamento do gestor que não veio no Excel (ex.: Excel exportado só com "não exportados") é reconstruído do AFDT do app:
+    // é a mesma informação. Sem isso as regras de saída antecipada, dia deslocado e batida em afastamento ficavam caladas.
+    const p2c = {}; for (const [c, e] of Object.entries(espelho)) if (e.pis) p2c[pis11(e.pis)] = c;
+    const jaTem = new Set(validacao.filter(r => /^LANC/.test(r.tipo) && r.hora).map(r => r.cod + '|' + r.dia + '|' + r.hora));
+    let reconstruidos = 0;
+    for (const a of afdt) {
+      if (a.origem === 'HO') continue;
+      const c = p2c[pis11(a.pis)], k = c + '|' + a.dia + '|' + a.hora;
+      if (!c || jaTem.has(k)) continue;
+      jaTem.add(k); reconstruidos++;
+      validacao = validacao.concat([{ tipo: 'LANCAMENTO', dia: a.dia, mes: a.mes, ano: a.ano, cod: c, nome: espelho[c].nome, hora: a.hora, obs: '', gestor: '', status: 'Confirmado', doAfdt: true }]);
+    }
+    const resp = {};
+    for (const r of validacao) (resp[r.cod + '|' + r.dia] = resp[r.cod + '|' + r.dia] || []).push(r);
+    const txtResp = (cod, dia) => (resp[cod + '|' + dia] || []).map(r => `${r.tipo.toLowerCase()}${r.hora ? ' ' + r.hora : ''}${r.obs ? ': ' + r.obs : ''}`).join(' | ');
+    const pis2cod = {}; for (const [c, e] of Object.entries(espelho)) if (e.pis) pis2cod[pis11(e.pis)] = c;
+    const noAfdt = new Set(afdt.map(a => (pis2cod[pis11(a.pis)] || a.pis) + '|' + a.dia + '|' + a.hora));
+    const tratado = new Set();               // dias já classificados (evita duplicar)
+    const marca = (c, d) => tratado.add(c + '|' + d);
+
+    // turno noturno: batida de madrugada do dia D pertence ao turno iniciado em D-1
+    const noturnoAnterior = (e, dia, h, extra = []) => {
+      const ant = (e.dias[dia - 1] || {}).bat || [];
+      const hoje = (e.dias[dia] || {}).bat || [];
+      const dAnt = e.dias[dia - 1], psAnt = dAnt ? (e.prevSem[dAnt.sem] || []).map(hm) : [];
+      // Madrugada (até 06:00) depois de jornada que começa à noite (a partir de 17:00, já que quem tem jornada 18:00 entra 17:4x):
+      // é a saída do turno de ontem, mesmo que HOJE já tenha a entrada das 17:4x (FOR out/2026: gestor informou 04:00 do turno do dia 22
+      // com data 23; a ferramenta jogava no dia 23 e cobrava de novo o gestor).
+      const cedo = h <= 360, lim = cedo ? 1020 : 1080;
+      const comecouNoite = (ant[0] !== undefined && ant[0] >= lim) || (psAnt[0] !== undefined && psAnt[0] >= lim) || (!ant.length && extra.some(b => b >= 1080));
+      return h < 720 && comecouNoite && (cedo || !hoje.some(b => b >= 720 && b < 1080));
+    };
+    const AFAST = /F[ÉE]RIAS|LICEN|AFAST/;
+    // Desligamento informado pelo gestor no app: do dia informado em diante os dias não são pendência (falta a rescisão no Fortes)
+    const desl = {};
+    for (const r of validacao) if (r.tipo === 'DESLIGAMENTO') desl[r.cod] = Math.min(desl[r.cod] || 99, r.dia);
+    for (const [cod, dia] of Object.entries(desl)) {
+      if (!espelho[cod] || ign.has(cod)) continue;
+      add(CAT.VOCE, cod, dia, 'Desligamento informado pelo gestor', `Desligado em ${dd(dia)}. Cadastrar a rescisão no Fortes; os dias a partir daí não são pendência.`, { gestor: txtResp(cod, dia) });
+      for (const k of Object.keys(espelho[cod].dias)) if (+k >= dia) marca(cod, +k);
+    }
+    const cargaDoDia = (e, sem) => {
+      const ps = (e.prevSem[sem] || []).map(hm);
+      let c = 0; for (let i = 0; i + 1 < ps.length; i += 2) c += (ps[i + 1] - ps[i] + 1440) % 1440;
+      return { ps, c };
+    };
+
+    // 0) dias trabalhados fora do horário cadastrado (regra do Breno: muitos dias = troca de jornada; poucos = escala)
+    const escalaDeslocada = (e, d, ini) => {
+      const { c } = cargaDoDia(e, d.sem);
+      if (!c) return null;
+      const itv = intervalo(c), meio = Math.floor(c / 2);
+      return itv ? [ini, ini + meio, ini + meio + itv, ini + c + itv] : [ini, ini + c];
+    };
+    const reaisDoDia = (e, d) => {                         // batidas sem as pré-assinaladas do intervalo
+      const ps = (e.prevSem[d.sem] || []).map(hm), pre = new Set(ps.slice(1, -1));
+      // inclui as entradas/saídas que o gestor informou (ainda não importadas no espelho cru)
+      const lanc = (resp[e.codigo + '|' + d.num] || []).filter(x => x.hora && /^LANC/.test(x.tipo)).map(x => hm(x.hora));
+      return [...new Set([...d.bat.filter(b => !pre.has(b)), ...lanc])].sort((x, y) => x - y);
+    };
+    for (const [cod, e] of Object.entries(espelho)) {
+      if (ign.has(cod)) continue;
+      const trabalhados = Object.values(e.dias).filter(d => d.bat.length);
+      const noturnos = [], tarde = [], tardeTodos = [];
+      for (const d of trabalhados) {
+        if (/FERIADO|LICEN|F[ÉE]RIAS|AFAST/.test(d.det)) continue;
+        const ps = (e.prevSem[d.sem] || []).map(hm); if (ps.length < 2) continue;
+        const reais = reaisDoDia(e, d); if (!reais.length) continue;
+        // batida antes das 05:00 no começo da linha, com turno batido à tarde/noite na véspera = saída do turno de ontem
+        // (passou da meia-noite); a entrada de hoje é a batida seguinte
+        const vesp = (e.dias[d.num - 1] || {}).bat || [];
+        const sobraDeOntem = reais.length > 1 && reais[0] < 300 && vesp.some(t => t >= 720);
+        const primeira = sobraDeOntem ? reais[1] : reais[0];
+        // turno da noite = batida à noite (18h–24h) seguida de batida de madrugada (0h–4h); com jornada diurna cadastrada
+        // (a ordem é a da linha do espelho — ordem do turno; "reais" está em ordem de relógio e a madrugada nunca vinha "depois" da noite)
+        const iNoite = d.bat.findIndex(t => t >= 1080);
+        const noite = iNoite >= 0 ? d.bat[iNoite] : undefined, madrugada = iNoite >= 0 && d.bat.slice(iNoite + 1).some(t => t <= 240);
+        if (ps[0] < 720 && noite !== undefined && madrugada) { d._ini = noite; noturnos.push(d); }
+        else if (primeira >= ps[1] && primeira < 1080 && ps[0] < ps[1] - 120
+          // se o gestor informou uma entrada de manhã (ainda não importada), o dia não foi deslocado: é só batida faltando
+          && !(resp[cod + '|' + d.num] || []).some(x => x.hora && hm(x.hora) < ps[1])
+          // para a regra do "mês todo" contam também os dias em que a 1ª batida cai perto da saída/volta do almoço:
+          // num dia isolado isso é entrada esquecida, mas quase todo dia é jornada cadastrada errada (caso REC set/2026:
+          // jornada 07:00–16:20, entrando ~13:00 o mês inteiro — antes viravam 12 "batida faltando" para o gestor)
+          && (tardeTodos.push(d), d._iniTarde = primeira, true)
+          // 1ª batida no horário da saída ou da volta do almoço (±45 min) = entrada esquecida, não dia deslocado (José caso FOR 01/09)
+          // (vale só sem confirmação do gestor: se ele informou um horário da tarde perto da 1ª batida, o dia foi mesmo deslocado — caso FOR 04/09)
+          && !(ps.length >= 4 && (Math.abs(primeira - ps[1]) <= 45 || Math.abs(primeira - ps[2]) <= 45)
+               && !(resp[cod + '|' + d.num] || []).some(x => x.hora && hm(x.hora) >= ps[1] && Math.abs(hm(x.hora) - primeira) <= 60))) { d._ini = primeira; tarde.push(d); }   // entrou depois da 1a saída prevista
+      }
+      if (noturnos.length && noturnos.length >= Math.max(5, 0.7 * trabalhados.length)) {
+        add(CAT.VOCE, cod, noturnos[0].num, 'Turno da noite o mês todo', `Entrou à noite em ${noturnos.length} de ${trabalhados.length} dias trabalhados, mas a jornada cadastrada é diurna. Trocar a jornada para noturna no Fortes Pessoal e reprocessar. As batidas informadas pelo gestor para ele NÃO entram no AFDT (eram respostas a pendências da jornada errada): conferir o que sobrar depois da troca.`, { trocaJornada: 'noturno' });
+        for (const n of Object.keys(e.dias)) marca(cod, +n);
+        ign.add(cod); continue;
+      }
+      // à tarde praticamente o mês todo = horário cadastrado errado → trocar a jornada, não criar escala dia a dia (Ana caso FOR set/2026)
+      if (tardeTodos.length && tardeTodos.length >= Math.max(5, 0.7 * trabalhados.length)) {
+        add(CAT.VOCE, cod, tardeTodos[0].num, 'Horário da tarde o mês todo', `Entrou à tarde em ${tardeTodos.length} de ${trabalhados.length} dias trabalhados (ex.: ${fmt(tardeTodos[0]._iniTarde)}), mas a jornada cadastrada começa ${fmt(hm((e.prevSem[tardeTodos[0].sem] || [])[0]))}. Trocar a jornada no Fortes Pessoal e reprocessar; depois processar de novo na ferramenta.`, { trocaJornada: 'tarde' });
+        for (const d of tardeTodos) marca(cod, d.num);
+        tarde.length = 0;
+      }
+      // Jornada cadastrada errada o mês todo, em QUALQUER turno (FOR out/2026: caso e caso entram ~15h numa jornada
+      // 18h–04h; caso tem jornada da tarde e trabalha à noite). A entrada real fica 2h ou mais longe da jornada em 70% dos dias:
+      // trocar a jornada no Fortes Pessoal — enquanto isso, as pendências que o Fortes gera são falsas.
+      {
+        const desv = []; let dias = 0;
+        for (const d of trabalhados) {
+          if (/FERIADO|LICEN|F[ÉE]RIAS|AFAST/.test(d.det)) continue;
+          const ps = (e.prevSem[d.sem] || []).map(hm); if (ps.length < 2 || ps[0] < 720) continue;   // só jornada que começa à tarde/noite (as diurnas têm regras próprias abaixo)
+          const pre = new Set(ps.slice(1, -1)), r0 = d.bat.filter(t => !pre.has(t))[0]; if (r0 === undefined) continue;
+          let dv = r0 - ps[0]; while (dv > 720) dv -= 1440; while (dv < -720) dv += 1440;
+          dias++; desv.push(dv);
+        }
+        const longe = desv.filter(x => Math.abs(x) >= 120).length;
+        const ord0 = desv.slice().sort((a, b) => a - b), med0 = ord0[Math.floor(ord0.length / 2)];
+        const juntos = desv.filter(x => Math.abs(x - med0) <= 90).length;   // desvio parecido todo dia (motorista de viagem varia muito: não conta)
+        if (dias >= 8 && longe >= 0.8 * dias && Math.abs(med0) >= 120 && juntos >= 0.7 * dias) {
+          const ord = ord0, med = med0;
+          const d0 = trabalhados.find(d => (e.prevSem[d.sem] || []).length >= 2);
+          add(CAT.VOCE, cod, d0 ? d0.num : 0, 'Jornada cadastrada diferente da real o mês todo', `A entrada real fica a ${dur(Math.abs(med))} ${med < 0 ? 'antes' : 'depois'} da jornada cadastrada em ${longe} de ${dias} dias (jornada começa ${fmt((e.prevSem[(d0 || {}).sem] || [])[0] === undefined ? 0 : hm(e.prevSem[d0.sem][0]))}). Trocar a jornada no Fortes Pessoal e reprocessar; as pendências do Fortes deste empregado são falsas até lá.`, { trocaJornada: 'tarde' });
+          for (const n of Object.keys(e.dias)) marca(cod, +n);
+          ign.add(cod); continue;
+        }
+      }
+      for (const d of [...noturnos, ...tarde]) {
+        const g = txtResp(cod, d.num), noite = noturnos.includes(d);
+        let ini = d._ini;
+        let reais = reaisDoDia(e, d).filter(t => !noite || t >= ini || t <= 360);
+        // batida original prevalece: entrada informada pelo gestor até 1h antes de uma batida original → vale a original
+        const doGestor = new Set((resp[cod + '|' + d.num] || []).filter(x => x.hora).map(x => hm(x.hora)));
+        const descGestor = [];
+        if (doGestor.has(reais[0]) && reais[1] !== undefined && !doGestor.has(reais[1]) && reais[1] - reais[0] <= 60) {
+          descGestor.push(reais[0]); reais = reais.slice(1); ini = reais[0];
+        }
+        const tipo = noite ? 'Trabalhou à noite (jornada diurna)' : 'Dia deslocado (entrou à tarde)';
+        const respTipos = (resp[cod + '|' + d.num] || []).map(r => r.tipo);
+        // com uma batida só não dá para saber o dia; e se o gestor disse falta/folga, a resposta contradiz o ponto
+        // entrada faltando no espelho e sem confirmação de que entrou à tarde (lançamento do gestor à tarde ou abono da manhã) → perguntar
+        const confirmado = (resp[cod + '|' + d.num] || []).some(x => x.hora && hm(x.hora) >= ini - 60 && hm(x.hora) <= ini + 60) || /ABON|DECLARA/.test(d.det);
+        if (!noite && d.vazios.includes('E.1') && !confirmado) { add(CAT.GESTOR, cod, d.num, 'Entrada faltando', `Primeira batida às ${fmt(ini)}. Esqueceu de bater a entrada (qual horário?) ou entrou à tarde?`, { gestor: g }); marca(cod, d.num); continue; }
+        if (reais.length < 2) { add(CAT.GESTOR, cod, d.num, tipo, `Só há a batida ${fmt(ini)}. Qual foi o horário de entrada e de saída neste dia?`, { gestor: g }); marca(cod, d.num); continue; }
+        if (respTipos.some(t => t === 'FALTA' || t === 'FOLGA')) { add(CAT.GESTOR, cod, d.num, tipo, `O gestor informou ${respTipos.join('/').toLowerCase()}, mas há batidas (${reais.map(fmt).join(', ')}). Confirmar com o gestor o horário real antes de criar escala.`, { gestor: g }); marca(cod, d.num); continue; }
+        const { c } = cargaDoDia(e, d.sem);
+        const fimReal = reais[reais.length - 1];
+        // dia real de até 6h (regra de intervalo: até 6h não tem intervalo) = escala da carga prevista em 2 batidas;
+        // as batidas que sobram no meio são desconsideradas. Acima de 6h, escala de 4 batidas com o intervalo da regra.
+        const duas = reais.length < 4 && ((fimReal - ini + 1440) % 1440) <= 360;
+        const bat = duas ? [ini, ini + c] : escalaDeslocada(e, d, ini);
+        if (!bat || !c) continue;
+        const sobra = [...descGestor, ...(duas ? reais.filter(t => t !== ini && t !== fimReal) : [])];
+        const fimEsc = bat[bat.length - 1];
+        const limite = fimEsc >= 1440 ? Math.ceil((fimEsc % 1440 + 40) / 60) * 60 : null;
+        add(CAT.IMPORTAR, cod, d.num, tipo,
+          `Escala do mês: ${bat.map(fmt).join(' / ')}${limite !== null ? ', Limite ' + fmt(limite) : ''} (carga ${dur(c)}${duas ? ' em 2 batidas, sem intervalo real no dia' : ''}, entrada ${fmt(ini)}${duas ? ', saída ' + fmt(fimReal) : ''}). Desconsiderar as pré-assinaladas do dia${sobra.length ? ' e a(s) batida(s) ' + sobra.map(fmt).join(', ') + ' (informada pelo gestor ou sobrando no par)' : ''}.${duas ? '' : ' Marcar o intervalo depois.'}`,
+          { gestor: g, escala: { tipo: 'X', bat, limite }, desc: sobra, limpaPre: true });
+        marca(cod, d.num);
+      }
+    }
+
+    // 0a) dia inteiro trabalhado MAIS CEDO que a jornada (espelho da regra "entrou à tarde"): entrada e saída pelo menos 2h antes
+    // do previsto, dia fechado. O Fortes paga como extra tudo o que cai fora da janela da jornada — precisa de escala no dia
+    // (GBLOG REC 27/10/2026: jornada 13:00–22:00, trabalhou 08:00–12:00/14:00–18:00 → 4h de HE indevida).
+    for (const [cod, e] of Object.entries(espelho)) {
+      if (ign.has(cod)) continue;
+      const cedo = [];
+      for (const d of Object.values(e.dias)) {
+        if (tratado.has(cod + '|' + d.num) || /FERIADO/.test(d.det) || AFAST.test(d.det)) continue;
+        const ps = (e.prevSem[d.sem] || []).map(hm); if (ps.length < 2 || ps[0] >= ps[ps.length - 1]) continue;       // só jornada que não vira o dia
+        // só com 4 batidas reais/informadas (dia completo com intervalo próprio). Com 2 batidas o Fortes encaixa as pré-assinaladas
+        // e apura certo — em REC out/2026 o Breno deixou como está (entrou 05:42, saiu 14:57 numa jornada 08–18).
+        const reais = reaisDoDia(e, d); if (reais.length !== 4) continue;
+        const fimPrev = ps[ps.length - 1];
+        if (reais[0] <= ps[0] - 120 && reais[reais.length - 1] <= fimPrev - 120 && reais[0] >= 240) cedo.push({ d, reais });
+      }
+      if (!cedo.length) continue;
+      const trabalhados = Object.values(e.dias).filter(d => d.bat.length).length;
+      if (cedo.length >= Math.max(5, 0.7 * trabalhados)) {
+        add(CAT.VOCE, cod, cedo[0].d.num, 'Horário mais cedo o mês todo', `Trabalhou mais cedo que a jornada em ${cedo.length} dias (ex.: ${fmt(cedo[0].reais[0])}; a jornada começa ${fmt(hm((e.prevSem[cedo[0].d.sem] || [])[0]))}). Trocar a jornada no Fortes Pessoal e reprocessar.`, { trocaJornada: 'tarde' });
+        for (const x of cedo) marca(cod, x.d.num);
+        continue;
+      }
+      for (const { d, reais } of cedo) {
+        const { c } = cargaDoDia(e, d.sem); if (!c) continue;
+        // 4 batidas: E1, S1, E2 reais e S2 = E2 + (previsto − 1º bloco); 2 batidas: carga prevista a partir da entrada
+        let bat;
+        if (reais.length === 4 && reais[1] - reais[0] < c) bat = [reais[0], reais[1], reais[2], reais[2] + (c - (reais[1] - reais[0]))];
+        else bat = escalaDeslocada(e, d, reais[0]);
+        add(CAT.IMPORTAR, cod, d.num, 'Dia deslocado (trabalhou mais cedo)', `Trabalhou ${reais.map(fmt).join(' ')}, mas a jornada do dia é ${(e.prevSem[d.sem] || []).join(' / ')}. Escala do mês: ${bat.map(fmt).join(' / ')} (carga ${dur(c)}) — sem ela o Fortes paga como extra o que cai fora da jornada. Marcar S1/E2 como intervalo.`,
+          { gestor: txtResp(cod, d.num), escala: { tipo: 'X', bat }, limpaPre: true });
+        marca(cod, d.num);
+      }
+    }
+
+    // 0b) batida do app (gestor ou home office) em dia de férias/licença/afastamento: é excluída do ponto
+    const afdtDia = {};
+    for (const a of afdt) { const c = p2c[pis11(a.pis)]; if (c && !ign.has(c)) (afdtDia[c + '|' + a.dia] = afdtDia[c + '|' + a.dia] || []).push(a); }
+    for (const [k, as] of Object.entries(afdtDia)) {
+      const [cod, ds] = k.split('|'), dia = +ds, d = (espelho[cod].dias || {})[dia];
+      if (!d || !AFAST.test(d.det)) continue;
+      const hs = [...new Set(as.map(a => a.hora))].sort();
+      add(CAT.VOCE, cod, dia, 'Batida em dia de afastamento', `Fora do AFDT: ${hs.join(', ')} (${as.some(a => a.origem === 'HO') ? 'batida no app' : 'informada pelo gestor'}). O dia é ${d.det.toLowerCase()} — batida em férias/licença é excluída do ponto.`, { gestor: txtResp(cod, dia), naoInserir: hs.map(hm) });
+      marca(cod, dia);
+    }
+
+    // 0c) home office: duas batidas no app a até 15 min uma da outra = duplicada (caso REC 15/10/2026: 12:00 e 12:10)
+    for (const [k, as] of Object.entries(afdtDia)) {
+      const [cod, ds] = k.split('|'), dia = +ds; if (tratado.has(k)) continue;
+      const ho = [...new Set(as.filter(a => a.origem === 'HO').map(a => hm(a.hora)))].sort((x, y) => x - y);
+      for (let i = 1; i < ho.length; i++) if (ho[i] - ho[i - 1] <= 15) {
+        const sai = (i === ho.length - 1 || (i - 1) % 2 === 1) ? ho[i - 1] : ho[i];   // fim do dia ou saída: fica a mais tarde; entrada: fica a mais cedo (FOR out/2026: 17:56 e 18:01 → fica 18:01)
+        add(CAT.VOCE, cod, dia, 'Batida duplicada (home office)', `Bateu ${fmt(ho[i - 1])} e ${fmt(ho[i])} no app. Fora do AFDT: ${fmt(sai)} (fica o maior trabalhado).`, { naoInserir: [sai] });
+        break;
+      }
+    }
+
+    // 1) respostas do gestor
+    for (const r of validacao) {
+      const e = espelho[r.cod]; if (!e || ign.has(r.cod) || tratado.has(r.cod + "|" + r.dia)) continue;
+      const d = e.dias[r.dia] || { bat: [], det: '' };
+      const g = txtResp(r.cod, r.dia);
+      const temTurno = d.bat.length >= 2;
+      if (r.tipo === 'FOLGA') {
+        if (temTurno) add(CAT.INFO, r.cod, r.dia, 'Folga informada, mas há turno batido', 'Gestor errou — vale a batida. Não lançar folga.', { gestor: g });
+        else if (d.bat.length === 1) add(CAT.GESTOR, r.cod, r.dia, 'Folga informada com 1 batida original', 'Batida original sem saída. Foi folga (desconsiderar a batida) ou trabalhou (qual a saída)? Motorista: conferir tráfego.', { gestor: g });
+        else if (/FOLGA/.test(d.det) || AFAST.test(d.det)) continue;
+        else add(CAT.IMPORTAR, r.cod, r.dia, 'Folga', 'Escala do mês: F', { gestor: g, escala: { tipo: 'F' } });
+        marca(r.cod, r.dia);
+      } else if (r.tipo === 'FALTA') {
+        if (temTurno) add(CAT.INFO, r.cod, r.dia, 'Falta informada, mas há turno batido', 'Gestor errou — não é falta.', { gestor: g });
+        marca(r.cod, r.dia);                 // falta sem batida: o Fortes apura sozinho
+      } else if (r.tipo === 'ATESTADO') {
+        if (/LICEN|AFAST/.test(d.det)) { if (temTurno) add(CAT.VOCE, r.cod, r.dia, 'Atestado com turno batido', 'Conferir se o atestado foi após o expediente.', { gestor: g }); }
+        else add(CAT.VOCE, r.cod, r.dia, 'Atestado não cadastrado', 'Cadastrar no Fortes Pessoal (conferir e-mail).', { gestor: g });
+        marca(r.cod, r.dia);
+      } else if (r.tipo === 'CURSO') {
+        if (!d.bat.length && /FALTA \[FOLHA\]|^FALTA$/.test(d.det)) add(CAT.VOCE, r.cod, r.dia, 'Aprendiz em curso', 'Lançar a justificativa no Fortes (falta abonada — aula de aprendizagem).', { gestor: g });
+        else if (temTurno) add(CAT.INFO, r.cod, r.dia, 'Curso informado, mas há turno batido', 'Gestor errou — vale a batida.', { gestor: g });
+        marca(r.cod, r.dia);
+      }
+    }
+
+    // 2) batidas informadas pelo gestor (lançamentos)
+    for (const r of validacao.filter(x => x.tipo.startsWith('LANCAMENTO') && x.hora)) {
+      const e = espelho[r.cod]; if (!e || ign.has(r.cod)) continue;
+      const d = e.dias[r.dia] || { bat: [], det: '' };
+      const h = hm(r.hora); const g = txtResp(r.cod, r.dia);
+      if (AFAST.test(d.det)) {
+        // já apontado no 0b quando a batida está no AFDT; aqui só o lançamento que não está no AFDT
+        if (!noAfdt.has(r.cod + '|' + r.dia + '|' + r.hora)) add(CAT.VOCE, r.cod, r.dia, 'Batida informada em dia de afastamento', `Não inserir ${r.hora} (o dia é ${d.det.toLowerCase()}).`, { gestor: g, naoInserir: [h] });
+        marca(r.cod, r.dia); continue;
+      }
+      const psDia = (e.prevSem[d.sem] || []).map(hm);
+      // (resposta repetida — duas linhas iguais no Excel — conta uma vez só: FOR out/2026, caso 02/10, 18:10 duplicada)
+      const lancsDia = (resp[r.cod + '|' + r.dia] || []).filter(x => x.hora && /^LANC/.test(x.tipo)).filter((x, i, a) => a.findIndex(y => y.hora === x.hora) === i);
+      // Saída depois da meia-noite de um turno que começou à tarde: o gestor informa a batida com a data do dia seguinte
+      // (caso REC 02/10/2026 00:00 → turno de 01/10). Precisa de escala com Limite para o Fortes puxar a batida.
+      if (h < 300 && !noturnoAnterior(e, r.dia, h) && !tratado.has(r.cod + '|' + (r.dia - 1))) {
+        const da = e.dias[r.dia - 1];
+        const psA = da ? (e.prevSem[da.sem] || []).map(hm) : [], preA = new Set(psA.slice(1, -1));
+        const reaisA = da ? da.bat.filter(x => !preA.has(x)) : [];
+        if (psA.length >= 2 && psA[0] < 1080 && reaisA.length % 2 === 1 && (reaisA[reaisA.length - 1] >= 720 || psA[psA.length - 1] >= 1200) && !AFAST.test(da.det) && !/FERIADO/.test(da.det)) {
+          const limite = Math.ceil((h + 30) / 60) * 60;
+          add(CAT.IMPORTAR, r.cod, r.dia - 1, 'Saída depois da meia-noite', `${r.hora} (informada com data ${dd(r.dia)}) é a saída do turno de ${dd(r.dia - 1)}. Escala do mês no dia ${dd(r.dia - 1)}: ${psA.map(fmt).join(' / ')} com Limite ${fmt(limite)}, para o Fortes puxar a batida para o turno.`, { gestor: txtResp(r.cod, r.dia - 1) || g, escala: { tipo: 'X', bat: psA, limite } });
+          marca(r.cod, r.dia - 1); continue;
+        }
+      }
+      // Batida do gestor SOBRANDO: o relógio já fechou o dia, ou há mais respostas do que casas vazias no espelho.
+      // A batida original prevalece: não entra no AFDT (caso/caso REC 01 e 02/10/2026).
+      if (d.bat.length >= 2 && h >= 300 && !noturnoAnterior(e, r.dia, h) && !d.bat.some(b => Math.abs(b - h) <= 15) && !/FERIADO/.test(d.det)) {
+        // (GBLOG REC 02/10/2026: espelho "14:00 20:05" com 14:00 pré-assinalada — a entrada 13:00 do gestor era descartada)
+        const reaisG = d.bat.filter(x => !psDia.slice(1, -1).includes(x));
+        const fechado = reaisG.length >= 2 && reaisG.length % 2 === 0 && !d.vazios.length && !/AUS/.test(d.det);
+        let sobra = fechado;
+        if (!fechado && d.vazios.length && lancsDia.length > d.vazios.length && !lancsDia.some(x => hm(x.hora) < 300)) {
+          // cada casa vazia fica com a resposta mais próxima do horário previsto dela; o que sobrar não entra
+          const usados = new Set();
+          for (const s of d.vazios) {
+            const alvo = psDia[SLOTS.indexOf(s)]; if (alvo === undefined) continue;
+            const livre = lancsDia.filter(x => !usados.has(x)).sort((x, y) => Math.abs(hm(x.hora) - alvo) - Math.abs(hm(y.hora) - alvo))[0];
+            if (livre) usados.add(livre);
+          }
+          sobra = usados.size === d.vazios.length && !usados.has(r);
+        }
+        if (sobra) {
+          add(CAT.VOCE, r.cod, r.dia, 'Batida do gestor sobrando', `Não importar ${r.hora} (informada pelo gestor): ${fechado ? 'o relógio já fechou o dia' : 'as casas vazias do dia já foram preenchidas por outra resposta'} — a batida original prevalece.`, { gestor: g, naoInserir: [h] });
+          continue;
+        }
+      }
+      const naEsp = d.bat.some(b => Math.abs(b - h) <= 5);
+      const naoAfdt = r.status === 'Confirmado' && !noAfdt.has(r.cod + '|' + r.dia + '|' + r.hora) && !naEsp;
+      if (naoAfdt && !tratado.has(r.cod + '|' + r.dia)) add(CAT.IMPORTAR, r.cod, r.dia, 'Batida informada fora do AFDT', `Incluir ${r.hora} no AFDT.`, { gestor: g, afdt: r.hora });
+      if (r.status !== 'Confirmado') add(CAT.VOCE, r.cod, r.dia, 'Lançamento ainda Pendente', `Confirmar ${r.hora} na Validação.`, { gestor: g });
+      // entrada informada bem depois do previsto e sem batidas antes = dia deslocado → escala
+      if (tratado.has(r.cod + '|' + r.dia)) continue;          // dia já resolvido pela análise do espelho
+      const { ps, c } = cargaDoDia(e, d.sem);
+      const lanc = (resp[r.cod + '|' + r.dia] || []).filter(x => x.hora).map(x => hm(x.hora));
+      if (ps.length > 1 && ps[0] < ps[1] && h === Math.min(...lanc) && h >= ps[1] && !d.bat.some(b => b < h - 5) && !noturnoAnterior(e, r.dia, h) && !/FERIADO/.test(d.det)) {
+        const itv = intervalo(c), meio = Math.floor(c / 2);
+        const bat = itv ? [h, h + meio, h + meio + itv, h + c + itv] : [h, h + c];
+        add(CAT.IMPORTAR, r.cod, r.dia, 'Dia deslocado (entrada tarde)', `Escala do mês: ${bat.map(fmt).join(' / ')} (carga ${dur(c)}). Marcar intervalo depois.`, { gestor: g, escala: { tipo: 'X', bat } });
+        marca(r.cod, r.dia);
+        continue;
+      }
+      // saída informada pelo gestor ("horário final da jornada") bem antes da saída prevista → saída antecipada:
+      // escala com a CARGA PREVISTA em só 2 batidas + desconsiderar pré-assinaladas/batidas depois da saída.
+      const alvo = noturnoAnterior(e, r.dia, h, lanc.filter(x => x >= 1080)) ? r.dia - 1 : r.dia;
+      const da = e.dias[alvo] || { bat: [], sem: d.sem };
+      const pa = cargaDoDia(e, da.sem);
+      // Saída REAL ocupando a casa da volta do intervalo: o empregado saiu até 1h depois da volta prevista e o Fortes pôs a batida
+      // em E.2, deixando S.2 vazia (GBLOG REC out/2026: "21:30 00:00 02:17 -----", gestor 01:20 · "13:09 19:00 20:49 -----", gestor 20:40).
+      // Vale a batida do relógio; falta só a volta pré-assinalada, que entra pelo AFDT. A batida do gestor não entra.
+      if (pa.ps.length >= 4 && (da.vazios || []).length === 1 && (da.bat || []).length === 3 && !tratado.has(r.cod + '|' + alvo) && !/FERIADO|LICEN|F[ÉE]RIAS/.test(da.det || '')) {
+        const ini0 = pa.ps[0], rl = t => (t < ini0 - 360 ? t + 1440 : t);
+        const pre0 = new Set(pa.ps.slice(1, -1)), rs = da.bat.filter(t => !pre0.has(t)), X = rs[1], volta = pa.ps[2];
+        if (rs.length === 2 && da.bat[1] === pa.ps[1] && rl(X) > rl(volta) && rl(X) - rl(volta) <= 60 && rl(h) <= rl(X) + 15 && rl(h) > rl(pa.ps[1])) {
+          add(CAT.IMPORTAR, r.cod, alvo, 'Saída real na casa da volta do intervalo', `A saída é a batida do relógio ${fmt(X)} (o gestor informou ${r.hora}, que não entra — a batida original prevalece). Falta só a volta do intervalo: AFDT ${fmt(volta)}. O dia fica ${[da.bat[0], da.bat[1], volta, X].map(fmt).join(' ')}.`,
+            { gestor: g, afdt: [fmt(volta)], naoInserirDia: [[r.dia, [h]], [alvo, [h]]] });
+          marca(r.cod, alvo); continue;
+        }
+      }
+      if (pa.ps.length >= 2 && !/FERIADO|LICEN|F[ÉE]RIAS/.test(da.det || '')) {
+        const ini = pa.ps[0], rel = t => (t < ini - 360 ? t + 1440 : t);      // linha do tempo do turno
+        const fimPrev = rel(pa.ps[pa.ps.length - 1]) < rel(ini) ? rel(pa.ps[pa.ps.length - 1]) + 1440 : rel(pa.ps[pa.ps.length - 1]);
+        const hr = rel(h);
+        const real = (da.bat || []).map(rel).filter(t => t > hr + 5);
+        const preAss = new Set(pa.ps.slice(1, -1).map(rel));
+        const soPre = real.every(t => preAss.has(t));
+        if (hr === Math.max(...lanc.map(rel)) && hr > rel(ini) && fimPrev - hr > 60 && soPre && (real.length || (preAss.has(hr) && (da.bat || []).some(t => rel(t) === hr) && (da.vazios || []).length > 0))) {
+          const bat = [ini, ini + pa.c];
+          const limite = (ini + pa.c) % 1440 < ini ? Math.ceil(((ini + pa.c) % 1440 + 40) / 60) * 60 : null;
+          // Batida ORIGINAL prevalece (Breno, 13/11/2026): se o relógio já tem uma batida até 1h30 antes da saída informada,
+          // a saída é a do relógio e a do gestor não entra (sábado 10/10/2026 à noite: relógio 23:58/00:03, gestor 00:20/01:00).
+          const orig = (da.bat || []).filter(t => !preAss.has(rel(t)) && rel(t) < hr && hr - rel(t) <= 90 && rel(t) > rel(ini) + 60).pop();
+          const txtEsc = `Escala do mês: ${bat.map(fmt).join(' / ')} (carga ${dur(pa.c)} em 2 batidas${limite !== null ? ', Limite ' + fmt(limite) : ''})`;
+          if (orig !== undefined) {
+            const pres = (da.bat || []).filter(t => preAss.has(rel(t)));
+            add(CAT.IMPORTAR, r.cod, alvo, 'Saída antecipada informada', `${txtEsc}. A saída é a batida do relógio ${fmt(orig)}; a informada pelo gestor (${r.hora}) NÃO entra no AFDT — a batida original prevalece.${pres.length ? ' Desconsiderar a(s) pré-assinalada(s) ' + pres.map(fmt).join(', ') + '.' : ''}`,
+              { gestor: g, escala: { tipo: 'X', bat, limite }, desc: pres, limpaPre: true, naoInserirDia: [[r.dia, [h]], [alvo, [h]]] });
+          } else {
+            const descs = (da.bat || []).filter(t => rel(t) > rel((da.bat || [])[0]) && rel(t) !== hr);
+            add(CAT.IMPORTAR, r.cod, alvo, 'Saída antecipada informada', `${txtEsc}. Com escala de 2 batidas, ficam só a entrada e a saída ${r.hora}: desconsiderar ${descs.map(fmt).join(', ')}.`, { gestor: g, escala: { tipo: 'X', bat, limite }, desc: descs, limpaPre: true });
+          }
+          marca(r.cod, alvo);
+        }
+      }
+    }
+
+    // 2b) respostas em texto livre (depois dos lançamentos, para não duplicar)
+    for (const r of validacao.filter(x => x.tipo === 'OUTRO')) {
+      const e = espelho[r.cod]; if (!e || ign.has(r.cod) || tratado.has(r.cod + '|' + r.dia)) continue;
+      const d = e.dias[r.dia] || { bat: [], det: '', sem: '' };
+      const g = txtResp(r.cod, r.dia), o = String(r.obs).toLowerCase();
+      const fechado = d.bat.length >= 2 && d.bat.length % 2 === 0 && !/AUS/.test(d.det);
+      if (/feriado/.test(o)) continue;
+      const confirma = [['f[ée]rias', 'F[ÉE]RIAS'], ['folga', 'FOLGA'], ['licen|atestad', 'LICEN|ATEST|AFAST'], ['feriado', 'FERIADO']].some(([t, dz]) => new RegExp(t).test(o) && new RegExp(dz).test(d.det));
+      if (confirma) { marca(r.cod, r.dia); continue; }   // texto do gestor só confirma o que o espelho já mostra
+      // dia sem batida que o Fortes já mostra justificado (falta abonada, folga, acompanhamento…): nada a fazer
+      if (!d.bat.length && d.det && !/FALTA \[FOLHA\]|^FALTA$|AUS[ÊE]NCIA/.test(d.det)) {
+        add(CAT.INFO, r.cod, r.dia, 'Resposta só confirma o Fortes', `O Fortes já mostra "${d.det}". Nada a fazer.`, { gestor: g });
+        marca(r.cod, r.dia); continue;
+      }
+      if (fechado && !/noite|noturn|hospital|doente|n[ãa]o trabalhou/.test(o)) { marca(r.cod, r.dia); continue; }  // texto só confirma o horário
+      // suspensão fica no ponto como FALTA (Breno, 16/11/2026): nada a fazer — só conferir se sobrou batida no dia
+      if (/suspens/.test(o)) { add(d.bat.length ? CAT.VOCE : CAT.INFO, r.cod, r.dia, 'Suspensão informada', d.bat.length ? 'Suspensão fica como falta, mas há batida no dia: desconsiderar a batida.' : 'Suspensão fica no ponto como falta. Nada a fazer.', { gestor: g }); marca(r.cod, r.dia); continue; }
+      let acao = 'Ler a observação e decidir.', extra = { gestor: g };
+      if (/curso/.test(o) || (!d.bat.length && /aprendiz/.test(o))) acao = 'Aprendiz em curso: lançar a justificativa no Fortes (falta abonada — aula de aprendizagem).';
+      else if (/noite|noturn/.test(o)) acao = 'Mudou de turno: se for o mês todo, trocar a jornada (Fortes Pessoal); se poucos dias, escala.';
+      else if (/tr[áa]fego|viagem|carreteiro/.test(o)) acao = 'Motorista de viagem: conferir horário na planilha do tráfego.';
+      else if (/hospital|doente|n[ãa]o trabalhou/.test(o)) acao = 'Sem atestado = falta. Conferir e-mail de atestados.';
+      else if (/[úu]ltima batida|largada/.test(o)) {
+        const { ps, c } = cargaDoDia(e, d.sem);
+        if (ps.length) {
+          const bat = [ps[0], ps[0] + c];
+          acao = `Saída antecipada: escala do mês ${bat.map(fmt).join(' / ')} (carga prevista em 2 batidas) e desconsiderar a pré-assinalada da tarde.`;
+          extra.escala = { tipo: 'X', bat }; extra.limpaPre = true;
+          add(CAT.IMPORTAR, r.cod, r.dia, 'Saída antecipada informada', acao, extra); marca(r.cod, r.dia); continue;
+        }
+      }
+      add(CAT.VOCE, r.cod, r.dia, 'Resposta em texto livre', acao, extra);
+      marca(r.cod, r.dia);
+    }
+
+    // 3) problemas do espelho
+    for (const [cod, e] of Object.entries(espelho)) {
+      if (ign.has(cod)) continue;
+      for (const [k, d] of Object.entries(e.dias)) {
+        const dia = +k, b = d.bat, g = txtResp(cod, dia), fer = /FERIADO/.test(d.det);
+        if (/F[ÉE]RIAS/.test(d.det) && b.length && !tratado.has(cod + '|' + dia)) {
+          add(CAT.VOCE, cod, dia, 'Batida em dia de férias', `Desconsiderar ${b.map(fmt).join(', ')}: batida em dia de férias é excluída do ponto.`, { gestor: g, desc: b.slice() });
+          marca(cod, dia); continue;
+        }
+        if (tratado.has(cod + '|' + dia)) continue;
+        // batida duplicada (≤15 min): desconsiderar a que dá menos prejuízo (entrada: fica a mais cedo; saída: fica a mais tarde)
+        const lancDia = new Set((resp[cod + '|' + dia] || []).filter(x => x.hora).map(x => hm(x.hora)));
+        const psJ = (e.prevSem[d.sem] || []).map(hm);
+        const trabDe = r => { let t = 0; for (let k = 0; k + 1 < r.length; k += 2) t += (r[k + 1] - r[k] + 1440) % 1440; return t; };
+        // batida a mais num dia ímpar: sai a que deixa o intervalo mais parecido com o da jornada; empate → maior trabalhado
+        const aMais = arr => {
+          const alvo = psJ.length >= 4 ? [psJ[1], psJ[2]] : null;
+          const dist = (x, y) => Math.min(Math.abs(x - y), 1440 - Math.abs(x - y));
+          let melhor = null, mt = -1, md = Infinity; const cands = [];
+          for (let i = 0; i < arr.length; i++) {
+            const r = arr.filter((_, j) => j !== i), t = trabDe(r);
+            const dv = alvo && r.length >= 4 ? dist(r[1], alvo[0]) + dist(r[2], alvo[1]) : 0;
+            cands.push({ sai: arr[i], t, dv });
+            if (dv < md - 5 || (Math.abs(dv - md) <= 5 && t > mt)) { md = dv; mt = t; melhor = arr[i]; }
+          }
+          // "Menor prejuízo" = maior trabalhado — mas se isso cria 2h ou mais de extra e existe opção que fecha o dia perto do
+          // previsto, a batida estranha é a outra (caso REC 02/10/2026: 07:35 12:06 14:13 17:43 22:00 → sai 22:00, não 17:43).
+          const prevD = hm(d.prev) || 0; let aviso = '';
+          if (prevD) {
+            const alt = cands.filter(c => Math.abs(c.dv - md) <= 5 && Math.abs(c.t - prevD) <= 60).sort((x, y) => y.t - x.t)[0];
+            if (alt && mt - alt.t >= 120) { aviso = ` Mantê-la deixaria o dia com ${dur(mt)} trabalhadas (${dur(mt - prevD)} de extra); sem ela o dia fecha em ${dur(alt.t)}.`; melhor = alt.sai; mt = alt.t; }
+          }
+          return { sai: melhor, trab: mt, aviso };
+        };
+        const preJ0 = new Set(psJ.slice(1, -1)), ehPre = x => preJ0.has(x) && !lancDia.has(x);
+        for (let i = 1; i < b.length; i++) {
+          const dif = (b[i] - b[i - 1] + 1440) % 1440;
+          // Pré-assinalada colada na ENTRADA ou na SAÍDA real do dia não é duplicada (José caso 03/10 e caso 13/10/2026:
+          // a saída real veio logo depois da volta pré-assinalada). Já uma batida real no MEIO do dia colada na pré-assinalada
+          // é intervalo de poucos minutos (bateu só a ida ou só a volta): sai a real, para valer o intervalo pré-assinalado (casos FOR set/2026).
+          const umaPre = ehPre(b[i]) !== ehPre(b[i - 1]), iReal = ehPre(b[i]) ? i - 1 : i;
+          if (dif <= 15 && !(ehPre(b[i]) && ehPre(b[i - 1])) && !(umaPre && (iReal === 0 || iReal === b.length - 1))) {
+            // candidatas: uma das duas batidas coladas (se uma veio do gestor, é ela). Se o dia ficar ímpar, sai mais uma.
+            // Antes a escolha era pela posição (par/ímpar), o que podia deixar o dia com batida faltando (caso 19/09: 07:09 12:02 12:18 12:20).
+            let cands = [i, i - 1];
+            if (lancDia.has(b[i])) cands = [i]; else if (lancDia.has(b[i - 1])) cands = [i - 1]; else if (umaPre) cands = [iReal];
+            let best = null;
+            for (const c of cands) {
+              const resto = b.filter((_, j) => j !== c); let descs = [b[c]], t, impar = false;
+              // sem as pré-assinaladas (o Fortes refaz o intervalo sozinho depois que a duplicada sai)
+              const preJ = new Set(psJ.slice(1, -1)), reaisR = resto.filter(x => !preJ.has(x) || lancDia.has(x));
+              if (reaisR.length % 2 === 0) t = trabDe(resto.length % 2 ? reaisR : resto);
+              // sobrou ímpar: só sai mais uma se há MAIS batidas do que a jornada prevê (batida a mais); senão é batida faltando
+              else if (reaisR.length >= 3 && reaisR.length > psJ.length && !d.vazios.length) { const m = aMais(reaisR); descs.push(m.sai); t = m.trab; }
+              else { t = -1 + (c === i ? 0.5 : 0); impar = true; }
+              if (!best || t > best.t) best = { descs, t, impar };
+            }
+            const origem = x => lancDia.has(x) ? 'informada pelo gestor' : 'relógio';
+            add(CAT.VOCE, cod, dia, 'Batida duplicada', `Desconsiderar ${best.descs.map(x => fmt(x) + ' (' + origem(x) + ')').join(' e ')}${best.impar ? '. Depois disso o dia ainda fica com batida faltando — cobrar o gestor.' : ' — fica o maior trabalhado, com o dia fechado.'}`, { gestor: g, desc: best.descs });
+            marca(cod, dia); break;
+          }
+        }
+        if (tratado.has(cod + '|' + dia)) continue;
+        if (fer && b.length) {
+          if (b.length % 2) add(CAT.GESTOR, cod, dia, 'Feriado sem saída', 'Qual o horário de saída?', { gestor: g });
+          else if (b.length === 2) {
+            const t = (b[1] - b[0] + 1440) % 1440, itv = intervalo(t);
+            const ini = b[0], fim = b[0] + t; let s0 = 720;
+            if (s0 <= ini || s0 + itv >= fim) s0 = Math.floor((ini + fim - itv) / 2);       // 12:00 se couber; senão no meio do dia
+            if (itv) add(CAT.IMPORTAR, cod, dia, 'Feriado sem intervalo', `Trabalhou ${dur(t)} no feriado sem intervalo: AFDT ${fmt(s0)} e ${fmt(s0 + itv)}. Sem escala — a PREV do feriado fica zerada.`, { afdt: [fmt(s0), fmt(s0 + itv)] });
+          }
+          marca(cod, dia); continue;
+        }
+        const aus = /AUS[ÊE]NCIA/.test(d.det) || b.length % 2 === 1;
+        const diaInteiro = !b.length && /FALTA \[FOLHA\]/.test(d.det);
+        const ant = (e.dias[dia - 1] || {}).bat || [];
+        if (b.length === 1 && b[0] < 720 && ant[0] !== undefined && ant[0] >= 1080 && !d.vazios.length) {   // só se o turno anterior COMEÇOU à noite
+          // batida isolada de manhã depois do turno da noite = saída REAL tardia (caso caso 05/09/2026)
+          const da = e.dias[dia - 1] || {}, pa = cargaDoDia(e, da.sem || '');
+          const doGestor = (resp[cod + '|' + dia] || []).concat(resp[cod + '|' + (dia - 1)] || []).filter(x => x.hora && hm(x.hora) < b[0] && hm(x.hora) < 720).map(x => x.hora);
+          if (pa.ps.length >= 2) {
+            const limite = Math.ceil((b[0] + 30) / 60) * 60;
+            add(CAT.IMPORTAR, cod, dia - 1, 'Saída real depois do previsto (turno noturno)', `${fmt(b[0])} do dia ${dd(dia)} é a saída real do turno de ${dd(dia - 1)}. Escala do mês no dia ${dd(dia - 1)}: ${pa.ps.map(fmt).join(' / ')} com Limite ${fmt(limite)}${doGestor.length ? '; excluir a saída informada pelo gestor (' + doGestor.join(', ') + ')' : ''}. Marcar o intervalo depois.`, { gestor: g, escala: { tipo: 'X', bat: pa.ps, limite }, naoInserirDia: [[dia, doGestor.map(hm)], [dia - 1, doGestor.map(hm)]] });
+          } else add(CAT.VOCE, cod, dia, 'Batida isolada após turno noturno', `Conferir se ${fmt(b[0])} é a saída real do turno de ${dd(dia - 1)}.`, { gestor: g });
+          marca(cod, dia); continue;
+        }
+        // Turno da noite em dia sem jornada (sábado): linha começando depois da meia-noite com número ímpar de batidas
+        // é ENTRADA faltando, não batida a mais (caso REC 03/10/2026: 00:05 01:58 08:08).
+        const noturnoEmp = Object.values(e.prevSem).some(v => v.length && hm(v[0]) >= 1080);
+        if (b.length % 2 === 1 && b.length >= 3 && !d.vazios.length && b[0] < 360 && noturnoEmp && !psJ.length) {
+          add(CAT.GESTOR, cod, dia, 'Entrada faltando (turno da noite)', `As batidas ${b.map(fmt).join(', ')} são da madrugada/manhã seguinte: turno iniciado no dia ${dd(dia)} à noite, sem a batida de entrada. Qual foi o horário de entrada?`, { gestor: g });
+          marca(cod, dia); continue;
+        }
+        // (Dia de 2 batidas reais com o intervalo pré-assinalado no meio — ex.: sábado à noite 21:04 … 02:28 — fica como está:
+        //  em set/2026 o Breno manteve esses dias sem escala; o intervalo pré-assinalado vale.)
+        // 6 batidas ou mais num dia fechado, com jornada de 4: provável batida indevida (erro do relógio/app) — só sinaliza (FOR out/2026, caso 19 e 20/10)
+        if (b.length >= 6 && b.length % 2 === 0 && !d.vazios.length && psJ.length >= 2 && b.length > psJ.length && !fer && !/F[ÉE]RIAS|LICEN|AFAST/.test(d.det)) {
+          add(CAT.VOCE, cod, dia, 'Dia com batidas a mais que a jornada', `${b.length} batidas (${b.map(fmt).join(' ')}) para uma jornada de ${psJ.length}. Conferir se há batida indevida (erro do relógio/app) e desconsiderar. Nada foi alterado.`, { gestor: g });
+          marca(cod, dia); continue;
+        }
+        // Dia de jornada de 2 batidas (ou sem jornada, sábado) com 3 batidas e a do meio perto do meio-dia: ela é a SAÍDA para o intervalo
+        // (o empregado esqueceu de bater a volta). Não é "batida a mais": falta só a volta (FOR out/2026: 08:05 11:58 16:42 → entra só 13:00).
+        if (b.length === 3 && !d.vazios.length && psJ.length <= 2 && b[1] >= 660 && b[1] <= 810 && b[2] > b[1] && b[1] > b[0]) {
+          const tot = b[2] - b[0], itv = intervalo(tot);
+          if (itv) {
+            const e2 = Math.abs(b[1] - 720) <= 30 ? 720 + itv : b[1] + itv;
+            add(CAT.IMPORTAR, cod, dia, 'Volta do intervalo faltando (sábado)', `Bateu ${fmt(b[0])} ${fmt(b[1])} ${fmt(b[2])}: ${fmt(b[1])} é a saída para o intervalo e falta a volta. AFDT ${fmt(e2)} (intervalo de ${itv} min pela regra da TI).`, { gestor: g, afdt: [fmt(e2)] });
+            marca(cod, dia); continue;
+          }
+        }
+        if (b.length % 2 === 1 && !d.vazios.length && b.length >= 3) {
+          // fica a combinação cujo intervalo (S1/E2) mais se parece com o intervalo da jornada; empate → maior trabalhado
+          const am = aMais(b), melhor = am.sai;
+          add(CAT.VOCE, cod, dia, 'Batida a mais', am.aviso ? `Desconsiderar ${fmt(melhor)}.${am.aviso} Conferir a origem.` : `Desconsiderar ${fmt(melhor)} (a que dá menos prejuízo ao empregado; ver origem).`, { gestor: g, desc: [melhor] });
+          marca(cod, dia); continue;
+        }
+        // Dia com 4 batidas e sem ausência, mas o Fortes apurou HE e atraso juntos: um par muito curto (até 1h30) longe do
+        // intervalo da jornada é batida a mais (caso 09/09: 06:52 07:17 14:00 19:16 · caso 11/09: 05:45 06:39 12:20 17:01).
+        // Sai a batida do meio do par curto — mantém a entrada/saída e o maior trabalhado; o Fortes volta a pré-assinalar o intervalo.
+        if (b.length === 4 && !d.vazios.length && psJ.length >= 4 && psJ[0] < psJ[3] && (hm(d.hExtra) || 0) > 0 && (hm(d.atSa) || 0) > 0 && b[0] < b[1] && b[1] < b[2] && b[2] < b[3]) {
+          let sai = null;
+          if (b[1] - b[0] <= 90 && b[1] < psJ[1] - 120) sai = b[1];
+          else if (b[3] - b[2] <= 90 && b[2] > psJ[2] + 120) sai = b[2];
+          if (sai !== null) {
+            add(CAT.VOCE, cod, dia, 'Batida a mais (trecho curto)', `Desconsiderar ${fmt(sai)} (${lancDia.has(sai) ? 'informada pelo gestor' : 'relógio'}): o Fortes apurou HE ${d.hExtra} e atraso ${d.atSa} no mesmo dia por causa dela. Conferir a origem antes.`, { gestor: g, desc: [sai] });
+            marca(cod, dia); continue;
+          }
+        }
+        if (aus) {
+          const falta = d.vazios.join(', ') || 'batida';
+          add(g ? CAT.VOCE : CAT.GESTOR, cod, dia, 'Batida faltando', g ? `Gestor respondeu mas o dia não fechou (${falta}).` : `Falta ${falta}. Qual o horário?`, { gestor: g });
+          marca(cod, dia);
+        } else if (diaInteiro && !g) {
+          add(CAT.GESTOR, cod, dia, 'Dia inteiro sem batida', 'Folga, falta ou atestado?', {});
+          marca(cod, dia);
+        }
+      }
+    }
+
+    // 4) relatório Batida Inexistente: o que ainda não foi classificado
+    const porDia = {};
+    for (const x of inexistente) (porDia[x.cod + '|' + x.dia] = porDia[x.cod + '|' + x.dia] || []).push(x.data + ' ' + x.hora);
+    for (const [k, hs] of Object.entries(porDia)) {
+      const [cod, dia] = k.split('|'); if (ign.has(cod) || tratado.has(k)) continue;
+      const g = txtResp(cod, +dia);
+      if ((resp[k] || []).some(r => r.tipo === 'FALTA')) continue;     // falta confirmada
+      add(g ? CAT.VOCE : CAT.GESTOR, cod, +dia, 'Batida inexistente (Fortes)', `Previstas sem batida: ${hs.join(', ')}.`, { gestor: g });
+    }
+    itens.sort((a, b) => a.cat.localeCompare(b.cat) || a.cod.localeCompare(b.cod) || a.dia - b.dia);
+    itens.reconstruidos = reconstruidos;
+    return itens;
+  }
+
+  // ───────────────────────── geração de arquivos ─────────────────────────
+  // Uma escala só por mês: X (trabalho) e F (folga) juntos; folgas entram na linha de trabalho do empregado quando ele tem só uma.
+  function arquivoEscala(itens) {
+    const linhas = {}, folgas = {};
+    for (const it of itens.filter(i => i.escala)) {
+      if (it.escala.tipo === 'F') { (folgas[it.cod] = folgas[it.cod] || new Set()).add(it.dia); continue; }
+      const hs = it.escala.bat.map(fmt), lim = it.escala.limite ? fmt(it.escala.limite) : '';
+      const k = it.cod + '|' + hs.join(',') + '|' + lim;
+      (linhas[k] = linhas[k] || { cod: it.cod, hs, lim, dias: {} }).dias[it.escala.dia || it.dia] = 'X';
+    }
+    const porCod = {}; for (const l of Object.values(linhas)) (porCod[l.cod] = porCod[l.cod] || []).push(l);
+    for (const [cod, ds] of Object.entries(folgas)) {
+      if (porCod[cod] && porCod[cod].length === 1) ds.forEach(d => { if (!porCod[cod][0].dias[d]) porCod[cod][0].dias[d] = 'F'; });
+      else { const l = { cod, hs: [], lim: '', dias: {} }; ds.forEach(d => l.dias[d] = 'F'); linhas[cod + '|F'] = l; }
+    }
+    return Object.values(linhas).sort((a, b) => a.cod.localeCompare(b.cod)).map(l => {
+      const n = Math.max(...Object.keys(l.dias).map(Number));
+      const hs = [...l.hs, ...Array(8 - l.hs.length).fill('')];
+      return [l.cod, ...hs, l.lim, '', '', '', '', '', '', ...Array.from({ length: n }, (_, i) => l.dias[i + 1] || '')].join(';');
+    }).join(String.fromCharCode(13, 10)) + String.fromCharCode(13, 10);
+  }
+
+  const api = { TOL_6H, lerEspelho, lerBatidaInexistente, lerValidacao, lerAFDT, filtrarMes, pis11, analisar, arquivoEscala, CAT, hm, fmt, dur, intervalo };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Motor = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ── auditoria.js ── */
+/* Auditoria de cálculo do espelho (HE, AT/SA, Ad.Not, TRAB, faixas de HE).
+ * Regras: SKILL conferidor de ponto + decisões do fechamento REC set/2026.
+ * Depende do motor.js (Motor.hm/fmt/dur/CAT).
+ */
+(function (root) {
+  'use strict';
+  const M = typeof module !== 'undefined' && module.exports ? require('./motor.js') : root.Motor;
+  const { hm, fmt, dur, CAT } = M;
+
+  // Faixas de HE por filial. Chave = sigla escolhida na tela.
+  const FAIXAS_HE = {
+    REC: { ate2h: 50, exc: 70, excMot: 75 },
+    ARU: { ate2h: 50, exc: 100, excMot: 100 },
+    THE: { unica: 60 },
+    NAT: { unica: 50, domingo: 100 },
+    MOS: { unica: 50, domingo: 100 },
+    FOR: { unica: 50 }, SOB: { unica: 50 }, MCZ: { unica: 50 }, JPA: { unica: 50 }, SLU: { unica: 50 },
+    JUA: { unica: 50 }, PAR: { unica: 50 }, BAY: { unica: 50 }, MTZ: { unica: 50 },
+    OUTRA: { unica: 50 }
+  };
+  CAT.CALCULO = '5. Cálculo do Fortes';
+
+  // Ad.Not sem hora reduzida: 22:00–05:00 de relógio + prorrogação após 05:00.
+  // O Fortes só prorroga se a entrada foi até 22:00 (caso 04/09 e caso 25/09/2026).
+  function adNotEsperado(b, comoFortes = true) {
+    if (b.length < 2 || b.length % 2) return null;
+    const lin = []; let base = b[0];
+    for (let i = 0; i < b.length; i += 2) {
+      let a = b[i], f = b[i + 1];
+      while (a < base) a += 1440;
+      while (f < a) f += 1440;
+      lin.push([a, f]); base = f;
+    }
+    let ini = 1320, fim = 1740;
+    if (lin[0][0] < 300) { ini = -120; fim = 300; }
+    const podeProrrogar = !comoFortes || lin[0][0] <= 1320 || lin[0][0] < 300;
+    if (podeProrrogar && lin.some(([a, f]) => a < fim && f >= fim)) fim = Math.max(fim, lin[lin.length - 1][1]);
+    return lin.reduce((s, [a, f]) => s + Math.max(0, Math.min(f, fim) - Math.max(a, ini)), 0);
+  }
+
+  function auditar(espelho, { filial = 'REC', ignorar = [] } = {}) {
+    const faixa = FAIXAS_HE[filial] || FAIXAS_HE.OUTRA, ign = new Set(ignorar), itens = [];
+    const add = (cat, e, d, tipo, acao, extra = {}) => itens.push({
+      cat, cod: e.codigo, nome: e.nome, dia: d ? d.num : 0, sem: d ? d.sem : '',
+      espelho: d ? d.txt : '', det: d ? d.det : '', tipo, acao, gestor: '', ...extra
+    });
+    for (const e of Object.values(espelho)) {
+      if (ign.has(e.codigo)) continue;
+      const mot = /MOT/i.test(e.cargo || '');
+      const soma = { trab: 0, he: 0, at: 0, adn: 0 }, iniEmp = itens.length;
+      let exp50 = 0, expExc = 0, expUnica = 0;
+      for (const d of Object.values(e.dias)) {
+        const v = k => hm(d[k]) || 0;
+        const prev = v('prev'), trab = v('trab'), he = v('hExtra'), at = v('atSa'), ab = v('abono'), adn = v('adNot');
+        soma.trab += trab; soma.he += he; soma.at += at; soma.adn += adn;
+        const fer = /FERIADO/.test(d.det), b = d.bat, pct = String(d.hExtra || '').match(/\((\d+)%\)/);
+        const nums = `PREV ${d.prev || '-'} · TRAB ${d.trab || '-'} · HE ${d.hExtra || '-'} · AT ${d.atSa || '-'} · Ad.Not ${d.adNot || '-'}`;
+        // Dia com batida faltando (casa vazia "-----" ou AUSÊNCIA DE BATIDA): os números do Fortes são provisórios.
+        // Apontar "TRAB diferente" / "AT diferente do saldo" aí era alarme falso — a pendência do dia já está na lista.
+        if ((d.vazios && d.vazios.length) || /AUS[ÊE]NCIA DE BATIDA/.test(d.det)) {
+          if (he && (!pct || pct[1] !== '100')) { if (faixa.unica) expUnica += he; else { exp50 += Math.min(he, 120); expExc += Math.max(0, he - 120); } }
+          continue;
+        }
+
+        if (b.length >= 2 && b.length % 2 === 0) {
+          let calc = 0;
+          for (let i = 0; i < b.length; i += 2) calc += (b[i + 1] - b[i] + 1440) % 1440;
+          if (Math.abs(calc - trab) > 1) add(CAT.CALCULO, e, d, 'TRAB diferente das batidas', `Fortes ${dur(trab)} × batidas ${dur(calc)}. Reprocessar o dia.`, { nums });
+          const an = adNotEsperado(b, true), anLegal = adNotEsperado(b, false);
+          if (an !== null && Math.abs(an - adn) > 5) add(CAT.CALCULO, e, d, 'Adicional noturno diferente', `Esperado ${dur(an)}, Fortes ${dur(adn)}.`, { nums });
+          else if (anLegal !== null && anLegal - adn > 5) add(CAT.CALCULO, e, d, 'Adicional noturno sem prorrogação', `Entrada depois das 22:00: o Fortes não prorrogou. Com prorrogação seriam ${dur(anLegal)} (Fortes ${dur(adn)}). Decidir se corrige com escala (entrada 22:00).`, { nums });
+        }
+        if (fer) {
+          if (trab && !he) add(CAT.CALCULO, e, d, 'Feriado trabalhado sem HE', `Esperado HE 100% = ${dur(trab)}.`, { nums });
+          else if (he && (!pct || pct[1] !== '100')) add(CAT.CALCULO, e, d, 'Feriado com HE diferente de 100%', 'Conferir o cadastro do feriado e reprocessar.', { nums });
+          continue;
+        }
+        if (!trab && !prev) continue;
+        const x = trab - prev;
+        if (prev && trab) {
+          if (x > 10 && Math.abs(he - x) > 1) {
+            if (he > x && d.sem === 'SAB' && b.length === 4) {
+              // sábado: bloco fora da janela pago como HE cheia → escala que fecha a PREV (skill fortes-ponto-correcao-he-escala)
+              const s2 = b[2] + (prev - (b[1] - b[0]));
+              const escala = { tipo: 'X', bat: [b[0], b[1], b[2], s2] };
+              add(CAT.IMPORTAR, e, d, 'HE de sábado acima do saldo', `HE ${dur(he)}, correta ${dur(x)}. Escala do mês: ${escala.bat.map(fmt).join(' / ')} (fecha a PREV ${dur(prev)}). Marcar E1/S2 flexíveis e S1/E2 como intervalo.`, { nums, escala });
+            } else add(CAT.CALCULO, e, d, he > x ? 'HE paga a mais' : 'HE paga a menos', `Saldo ${dur(x)}, HE ${dur(he)}.`, { nums });
+          }
+          if (x < -10 && at && Math.abs(at - (-x)) > 1 && !(ab && Math.abs(at - ab) <= 1)) add(CAT.CALCULO, e, d, 'AT/SA diferente do saldo', `Saldo ${dur(x)}, AT ${dur(at)}.`, { nums });
+          if (he && at) add(CAT.CALCULO, e, d, 'HE e AT no mesmo dia', 'Indício de batida duplicada ou fora de ordem.', { nums });
+          const preA = new Set((e.prevSem[d.sem] || []).map(hm).slice(1, -1));   // pré-assinalada colada numa batida real não é duplicada
+          if (at >= 120 && b.some((t, i) => i && (t - b[i - 1] + 1440) % 1440 <= 15 && !preA.has(t) && !preA.has(b[i - 1]))) add(CAT.CALCULO, e, d, 'Atraso grande com batida duplicada', 'Provável batida duplicada — não é atraso real.', { nums });
+        }
+        if (he && (!pct || pct[1] !== '100')) {
+          if (faixa.unica) expUnica += he;
+          else { exp50 += Math.min(he, 120); expExc += Math.max(0, he - 120); }
+        }
+      }
+      const T = e.tot || {};
+      // Fortes sem NENHUMA hora extra apurada no mês e vários dias com saldo positivo: é um problema só (cadastro/apuração),
+      // não um erro por dia (caso e caso REC out/2026: 39 avisos iguais).
+      const menos = itens.slice(iniEmp).filter(i => i.tipo === 'HE paga a menos');
+      const naoApurou = menos.length >= 5 && !(T['Horas Extras(Total)'] > 0);
+      if (naoApurou) {
+        const tot = menos.reduce((s, i) => s + (hm(((i.acao.match(/Saldo (d+hd+)/) || [])[1] || '0h00').replace('h', ':')) || 0), 0);
+        for (let k = itens.length - 1; k >= iniEmp; k--) if (itens[k].tipo === 'HE paga a menos') itens.splice(k, 1);
+        add(CAT.CALCULO, e, null, 'Fortes não apurou HE no mês inteiro', `Nenhuma hora extra apurada em ${menos.length} dias com saldo positivo (≈ ${dur(tot)}). Conferir o cadastro (empregado novo? apuração desligada?) e reprocessar.`);
+      }
+      // calibração: soma dos dias × rodapé
+      for (const [k, s] of [['Trabalhadas', 'trab'], ['Horas Extras(Total)', 'he'], ['Atrasos e SA', 'at'], ['Adicionais Noturnos', 'adn']])
+        if (k in T && Math.abs(T[k] - soma[s]) > 2) add(CAT.CALCULO, e, null, 'Leitura do PDF não fecha', `${k}: soma dos dias ${dur(soma[s])} × rodapé ${dur(T[k])}. Não confiar nos apontamentos deste empregado.`);
+      // faixas de HE da filial
+      const h = p => T['Horas Extras(' + p + '%)'] || 0;
+      if (naoApurou) continue;
+      if (faixa.unica) {
+        if (Math.abs(h(faixa.unica) - expUnica) > 2) add(CAT.CALCULO, e, null, 'Faixa de HE errada', `Esperado ${faixa.unica}% = ${dur(expUnica)}; rodapé ${dur(h(faixa.unica))}.`);
+      } else {
+        const pe = mot ? faixa.excMot : faixa.exc;
+        if (Math.abs(h(50) - exp50) > 2 || Math.abs(h(pe) - expExc) > 2)
+          add(CAT.CALCULO, e, null, 'Faixa de HE errada', `Esperado 50% = ${dur(exp50)} e ${pe}% = ${dur(expExc)}${mot ? ' (motorista)' : ''}; rodapé 50% = ${dur(h(50))}, ${pe}% = ${dur(h(pe))}.`);
+      }
+    }
+    return itens;
+  }
+
+  const api = { auditar, adNotEsperado, FAIXAS_HE };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Auditoria = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ── motoristas.js ── */
+/* Motoristas — planilha de viagens do tráfego (.xlsb/.xlsx).
+ * Skill "motoristas-viagens": Movimento 1 (intervalos), Movimento 2 (AFDT), Movimento 3 (tempo de espera).
+ * Regra do Breno: batida original do relógio sempre prevalece; sem ela, usar a planilha (início/fim da viagem).
+ */
+(function (root) {
+  'use strict';
+  const M = typeof module !== 'undefined' && module.exports ? require('./motor.js') : root.Motor;
+  const { fmt, dur, CAT } = M;
+  const serial = v => (typeof v === 'number' ? v : null);
+  const dataDe = v => { const d = new Date(Math.round((v - 25569) * 86400000)); return { dia: d.getUTCDate(), mes: d.getUTCMonth() + 1, min: d.getUTCHours() * 60 + d.getUTCMinutes() }; };
+  const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().trim();
+
+  // rows = linhas da planilha (header na 1a linha), valores numéricos (serial do Excel) nas datas/tempos
+  function lerViagens(rows) {
+    const h = rows[0].map(norm);
+    const ix = t => h.findIndex(x => x.includes(t));
+    const iM = ix('MOTORISTA'), iI = ix('INICIO'), iF = ix('FINAL'), iR = ix('REINICIO');
+    const iC = ix('CARGA/DESCARGA'), iP = ix('POSTO FISCAL'), iD = ix('DESCANSO');
+    return rows.slice(1).filter(r => r && r[iM] && serial(r[iI])).map(r => ({
+      motorista: norm(r[iM]), ini: serial(r[iI]), fim: serial(r[iF]), reinicio: serial(r[iR]),
+      carga: (+r[iC] || 0) * 1440, posto: (+r[iP] || 0) * 1440, descanso: (+r[iD] || 0) * 1440
+    }));
+  }
+
+  // afdt = batidas do AFDT do app (gestores): usadas como entrada/saída quando o relógio não tem a batida
+  function analisarMotoristas(viagens, espelho, { mes, ano, ignorar = [], afdt = [] } = {}) {
+    const porNome = {}; for (const e of Object.values(espelho)) porNome[norm(e.nome)] = e;
+    const ign = new Set(ignorar), itens = [], porDia = {};
+    for (const v of viagens) {
+      const d = dataDe(v.ini); if (mes && d.mes !== mes) continue;
+      const k = v.motorista + '|' + d.dia;
+      const x = porDia[k] = porDia[k] || { motorista: v.motorista, dia: d.dia, carga: 0, posto: 0, descanso: 0, ultimoFim: null, primeiroIni: null };
+      x.carga += v.carga; x.posto += v.posto; x.descanso += v.descanso;
+      if (v.fim && (!x.ultimoFim || v.fim > x.ultimoFim)) x.ultimoFim = v.fim;
+      if (!x.primeiroIni || v.ini < x.primeiroIni) x.primeiroIni = v.ini;
+    }
+    // batidas informadas pelo gestor (AFDT do app), por empregado/dia
+    const p11 = M.pis11 || (s => String(s).slice(-11)), p2c = {}, lanc = {};
+    for (const e of Object.values(espelho)) if (e.pis) p2c[p11(e.pis)] = e.codigo;
+    for (const a of (M.filtrarMes ? M.filtrarMes(afdt, espelho) : afdt)) { const c = p2c[p11(a.pis)]; if (c && a.origem !== 'HO') (lanc[c + '|' + a.dia] = lanc[c + '|' + a.dia] || []).push(M.hm(a.hora)); }
+    const diasViagem = new Set();
+    const iniMin = x => dataDe(x.primeiroIni).min;
+    // fim da viagem na linha do tempo do dia da viagem (pode terminar no dia seguinte)
+    const fimMin = x => { if (!x.ultimoFim) return null; const f = dataDe(x.ultimoFim); return f.min + (f.dia !== x.dia ? 1440 : 0); };
+    // batidas reais do dia na ordem do turno, sem as pré-assinaladas (cada vez que o relógio "volta", virou o dia)
+    const reaisDe = (e, dd) => {
+      const ps = (e.prevSem[dd.sem] || []).map(M.hm), pre = new Set(ps.slice(1, -1));
+      let off = 0, ant = -1; const out = [];
+      for (const t of (dd.bat || []).filter(t => !pre.has(t))) { if (t < ant) off++; ant = t; out.push(t + 1440 * off); }
+      return out;
+    };
+    const espera = {};                               // Movimento 3
+    for (const x of Object.values(porDia)) {
+      const e = porNome[x.motorista];
+      const es = espera[x.motorista] = espera[x.motorista] || { nome: x.motorista, codigo: e ? e.codigo : '', carga: 0, posto: 0 };
+      if (!e || ign.has(e.codigo)) continue;
+      const dd = e.dias[x.dia] || { bat: [], det: '', vazios: [] }, k = e.codigo + '|' + x.dia;
+      if (/LICEN|F[ÉE]RIAS|AFAST|ATESTADO/.test(dd.det)) continue;
+      diasViagem.add(k);
+      es.carga += Math.min(x.carga, 120); es.posto += x.posto;
+      // dia sem nenhuma batida e sem resposta do gestor, mas com viagem na planilha
+      if (!(dd.bat || []).length && /FALTA/.test(dd.det) && !lanc[k]) {
+        itens.push(item(e, dd, CAT.GESTOR, 'Dia sem batida, mas com viagem', `O Fortes mostra falta, mas a planilha do tráfego tem viagem de ${fmt(iniMin(x))} a ${fimMin(x) !== null ? fmt(fimMin(x)) : '?'}. Confirmar com o gestor; se trabalhou, lançar a entrada e a saída (com intervalo).`));
+        continue;
+      }
+      // Movimento 1/2: intervalo total do dia > 2h (o sistema já lança 2h) → AFDT 12:00 e 12:00 + total
+      const total = Math.round(x.carga + x.posto + x.descanso);
+      if (total > 120) {
+        if (total > 24 * 60) { itens.push(item(e, dd, CAT.VOCE, 'Viagem com intervalo absurdo', `Total ${dur(total)} num dia: provável viagem de vários dias. Distribuir com o tráfego.`)); continue; }
+        // entrada e saída REAIS do dia: relógio (sem pré-assinaladas, na ordem do turno) + o que o gestor informou; por último a planilha.
+        // Antes: menor/maior horário do espelho, contando pré-assinaladas e sem tratar saída depois da meia-noite
+        // (caso 13/10/2026: entrada 06:07, saída 00:18 → intervalo saía 03:27–10:50, antes da entrada).
+        const reais = reaisDe(e, dd), gest = lanc[k] || [], vaz = dd.vazios || [];
+        const todos = reais.concat(gest.filter(t => !reais.some(r => Math.abs(r % 1440 - t) <= 15)));
+        let ent = todos.length ? Math.min(...todos) : null, sai = todos.length > 1 ? Math.max(...todos) : null;
+        if (vaz.includes('E.1') && !gest.some(t => t < (reais[0] === undefined ? 1440 : reais[0]))) ent = iniMin(x);
+        if ((sai === null || (vaz.length && !vaz.includes('E.1') && !gest.length)) && fimMin(x) !== null) sai = fimMin(x);
+        if (ent === null) ent = iniMin(x);
+        if (sai !== null && sai < ent) sai += 1440;
+        const txt = `Carga/descarga ${dur(Math.round(x.carga))} + posto ${dur(Math.round(x.posto))} + descanso ${dur(Math.round(x.descanso))} = ${dur(total)}`;
+        if (sai === null) { itens.push(item(e, dd, CAT.VOCE, 'Intervalo de viagem sem saída definida', `${txt}. Falta a saída do dia para posicionar o intervalo.`)); continue; }
+        const jorn = sai - ent, prev = M.hm(dd.prev) || 0;
+        const aviso = gest.length && Math.min(...gest) - iniMin(x) > 60 && vaz.includes('E.1') ? ` Atenção: o gestor informou entrada ${fmt(Math.min(...gest))}, mas a viagem começou ${fmt(iniMin(x))}.` : '';
+        // O intervalo de viagem entra INTEIRO, mesmo que o dia fique abaixo do previsto: é o correto para motorista de viagem
+        // (a planilha do tráfego sustenta; o tempo de espera é pago à parte no Movimento 3). Só não cabe se for maior que a jornada do dia.
+        if (jorn - total <= 0) {
+          itens.push(item(e, dd, CAT.VOCE, 'Intervalo de viagem maior que o dia', `${txt}. Entrada ${fmt(ent)}, saída ${fmt(sai)} (${dur(jorn)}): o intervalo não cabe no dia. Conferir com o tráfego.${aviso}`, { trafego: true }));
+          continue;
+        }
+        const abaixo = prev && jorn - total < prev - 10 ? ` O dia fica com ${dur(jorn - total)} trabalhadas (previsto ${dur(prev)}).` : '';
+        let s = 720, r = 720 + total;
+        if (s <= ent || r >= sai) { s = ent + Math.floor((jorn - total) / 2); r = s + total; }
+        itens.push(item(e, dd, CAT.IMPORTAR, 'Intervalo de viagem (tráfego)', `${txt}. AFDT: ${fmt(s)} e ${fmt(r)}. Marcar como intervalo.${abaixo}${aviso}`, { afdt: [fmt(s), fmt(r)], trafego: true }));
+      }
+    }
+    // batida faltando: sem resposta do gestor, vale a planilha (regra do Breno: batida original > gestor > planilha)
+    for (const e of Object.values(espelho)) {
+      if (!/MOT/i.test(e.cargo || '') || ign.has(e.codigo)) continue;
+      for (const d of Object.values(e.dias)) {
+        if (!(d.bat.length % 2) && !/AUS/.test(d.det)) continue;
+        const k = e.codigo + '|' + d.num;
+        if (lanc[k]) continue;                          // o gestor já respondeu: o fluxo normal trata o dia
+        const x = porDia[norm(e.nome) + '|' + d.num];
+        if (!x) { itens.push(item(e, d, CAT.VOCE, 'Motorista com batida faltando', 'Tráfego: sem viagem neste dia — perguntar ao gestor.')); continue; }
+        const vaz = d.vazios || [], ps = e.prevSem[d.sem] || [], ultima = 'S.' + Math.max(1, ps.length / 2);
+        if (vaz.length === 1 && vaz[0] === 'E.1') itens.push(item(e, d, CAT.IMPORTAR, 'Entrada pela planilha do tráfego', `Sem batida de entrada e sem resposta do gestor. Viagem iniciada às ${fmt(iniMin(x))} (planilha). AFDT ${fmt(iniMin(x))}.`, { afdt: [fmt(iniMin(x))], origemAfdt: 'tráfego' }));
+        // saída pela planilha só quando a viagem terminou no mesmo dia e depois da última batida real (viagem de mais de um dia: perguntar)
+        else if (vaz.length === 1 && vaz[0] === ultima && fimMin(x) !== null && fimMin(x) < 1440 && fimMin(x) > Math.max(0, ...reaisDe(e, d))) itens.push(item(e, d, CAT.IMPORTAR, 'Saída pela planilha do tráfego', `Sem batida de saída e sem resposta do gestor. Viagem encerrada às ${fmt(fimMin(x))} (planilha). AFDT ${fmt(fimMin(x))}.`, { afdt: [fmt(fimMin(x))], origemAfdt: 'tráfego' }));
+        else itens.push(item(e, d, CAT.VOCE, 'Motorista com batida faltando', `Tráfego: viagem de ${fmt(iniMin(x))} a ${fimMin(x) !== null ? fmt(fimMin(x)) : '?'} (diferença de horário é normal: descarga/liberação).`));
+      }
+    }
+    for (const es of Object.values(espera)) { es.carga = Math.round(es.carga); es.posto = Math.round(es.posto); }
+    return { itens, espera: Object.values(espera), diasViagem };
+  }
+
+  const item = (e, d, cat, tipo, acao, extra = {}) => ({ cat, cod: e.codigo, nome: e.nome, dia: d.num, sem: d.sem, espelho: d.txt || '', det: d.det || '', tipo, acao, gestor: '', ...extra });
+
+  const api = { lerViagens, analisarMotoristas };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Motoristas = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ── planilhas.js ── */
+/* Planilha do Movimento 3 (tempo de espera) no padrão do arquivo de agosto/2026
+ * (V:\Setorpessoal\Documentos Setor Pessoal\HORA EXTRA GBEX 2026\08 AGO\MOVIMENTO3_Tempo_Espera_REC_Agosto2026.xlsx).
+ * Usa ExcelJS (precisa de estilos; o SheetJS gratuito não grava cores).
+ */
+(function (root) {
+  'use strict';
+  const MESES = ['JANEIRO', 'FEVEREIRO', 'MARÇO', 'ABRIL', 'MAIO', 'JUNHO', 'JULHO', 'AGOSTO', 'SETEMBRO', 'OUTUBRO', 'NOVEMBRO', 'DEZEMBRO'];
+  const ABREV = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+  const hms = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}:00`;
+  const borda = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } };
+  const preencher = cor => ({ type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF' + cor } });
+
+  function cel(ws, ref, valor, { negrito = false, fundo = null, cor = '000000', alinhar = 'center', formato = null } = {}) {
+    const c = ws.getCell(ref);
+    c.value = valor; c.font = { bold: negrito, color: { argb: 'FF' + cor } };
+    c.alignment = { horizontal: alinhar, vertical: 'middle', wrapText: true }; c.border = borda;
+    if (fundo) c.fill = preencher(fundo);
+    if (formato) c.numFmt = formato;
+  }
+
+  // lista: [{codigo, nome}] na ordem desejada; espera: {NOME: {carga, posto}} em minutos
+  async function movimento3(ExcelJS, { filial, mes, ano, salario, lista, espera }) {
+    const wb = new ExcelJS.Workbook();
+    const tot = n => espera[n] || { carga: 0, posto: 0 };
+    const abas = [['1. Posto Fiscal', `POSTO FISCAL — ${filial} — ${MESES[mes - 1]} ${ano}`, 'TOTAL POSTO FISCAL', 'posto'],
+                  ['2. Carga Descarga', `CARGA/DESCARGA (limitado a 2h/dia) — ${filial} — ${MESES[mes - 1]} ${ano}`, 'TOTAL CARGA/DESCARGA', 'carga']];
+    for (const [nome, titulo, rot, k] of abas) {
+      const ws = wb.addWorksheet(nome);
+      ws.columns = [{ width: 35 }, { width: 22 }, { width: 5 }];
+      ws.mergeCells('A1:C1'); ws.mergeCells('A2:C2');
+      cel(ws, 'A1', titulo, { negrito: true, fundo: '1F4E79', cor: 'FFFFFF' });
+      cel(ws, 'A2', 'Guanabara Express Transporte de Cargas Ltda', { fundo: 'D6E4F0' });
+      cel(ws, 'A3', 'NOME', { negrito: true, fundo: '2E75B6', cor: 'FFFFFF' });
+      cel(ws, 'B3', rot, { negrito: true, fundo: '2E75B6', cor: 'FFFFFF' });
+      let soma = 0;
+      lista.forEach((p, i) => { const v = tot(p.nome)[k]; soma += v; cel(ws, 'A' + (4 + i), p.nome, { alinhar: 'left' }); cel(ws, 'B' + (4 + i), hms(v)); });
+      const r = 4 + lista.length;
+      cel(ws, 'A' + r, 'TOTAL', { negrito: true, fundo: 'DDEBF7', alinhar: 'left' }); cel(ws, 'B' + r, hms(soma), { negrito: true, fundo: 'DDEBF7' });
+    }
+    const ws = wb.addWorksheet('3. Resumo');
+    ws.columns = [12, 30, 14, 5, 5, 18, 5, 16, 5, 14, 5, 14].map(w => ({ width: w }));
+    ws.mergeCells('A1:L1'); cel(ws, 'A1', `TEMPO DE ESPERA - ${filial} - ${ABREV[mes - 1]}/${String(ano).slice(2)}`, { negrito: true });
+    const cab = [['A3', null, 'MATRÍCULA'], ['B3', 'B3:E3', 'NOME'], ['F3', 'F3:G3', 'TOTAL TEMPO\nREMUNERADO'], ['H3', 'H3:I3', 'SALÁRIO BASE'], ['J3', 'J3:K3', 'SALÁRIO HORA'], ['L3', null, 'TOTAL 30%']];
+    for (const [ref, rng, t] of cab) { if (rng) ws.mergeCells(rng); cel(ws, ref, t, { negrito: true, fundo: 'D9D9D9' }); }
+    let tm = 0, tv = 0;
+    lista.forEach((p, i) => {
+      const r = 4 + i, m = tot(p.nome).carga + tot(p.nome).posto, v = Math.round(m / 60 * salario / 220 * 0.3 * 100) / 100;
+      tm += m; tv += v;
+      for (const rng of [`B${r}:E${r}`, `F${r}:G${r}`, `H${r}:I${r}`, `J${r}:K${r}`]) ws.mergeCells(rng);
+      cel(ws, 'A' + r, +p.codigo || p.codigo, { negrito: true }); cel(ws, 'B' + r, p.nome, { negrito: true }); cel(ws, 'F' + r, hms(m));
+      cel(ws, 'H' + r, salario, { formato: '"R$" #,##0.00' }); cel(ws, 'J' + r, Math.round(salario / 220 * 100) / 100, { formato: '"R$" #,##0.00' });
+      cel(ws, 'L' + r, v, { formato: '"R$" #,##0.00' });
+    });
+    const r = 5 + lista.length;
+    for (const rng of [`B${r}:E${r}`, `F${r}:G${r}`, `H${r}:I${r}`, `J${r}:K${r}`]) ws.mergeCells(rng);
+    cel(ws, 'B' + r, 'TOTAL', { negrito: true }); cel(ws, 'F' + r, hms(tm), { negrito: true });
+    cel(ws, 'H' + r, '-', { negrito: true }); cel(ws, 'J' + r, '-', { negrito: true });
+    cel(ws, 'L' + r, Math.round(tv * 100) / 100, { negrito: true, formato: '"R$" #,##0.00' });
+    return { buffer: await wb.xlsx.writeBuffer(), nome: `MOVIMENTO3_Tempo_Espera_${filial}_${MESES[mes - 1][0] + MESES[mes - 1].slice(1).toLowerCase()}${ano}.xlsx`, totalMin: tm, totalR$: tv };
+  }
+
+  const api = { movimento3 };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Planilhas = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ── backup.js ── */
+/* Backup do Fortes Ponto (.zip com .bt) — leitura em fluxo (fflate), só o mês e as tabelas necessárias.
+ * Formato: texto latin-1; tabela "[NOME]", depois "[col:tipo;...]", depois registros com "|"; "@" = nulo.
+ * BTP = batidas (ORIGEM 1 relógio, 2 manual no Fortes, 6 importada AFDT); BTA = pré-assinaladas;
+ * DEF = folgas de escala; TDE = turnos de escala por dia.
+ */
+(function (root) {
+  'use strict';
+  const ORIGEM = { 1: 'relógio', 2: 'manual no Fortes', 6: 'importada (AFDT)' };
+  const TABELAS = new Set(['EPG', 'BTP', 'BTA', 'DEF', 'TDE']);
+
+  function novoLeitor(ym) {
+    const r = { batidas: {}, pre: {}, folgas: new Set(), escalas: {}, empregados: {} };
+    let tab = null, cab = null;
+    const hora = s => (s || '').padEnd(14, '0').slice(8, 10) + ':' + (s || '').padEnd(14, '0').slice(10, 12);
+    function linha(l) {
+      if (l[0] === '[' && l[l.length - 1] === ']' && l.indexOf(':') < 0) { tab = l.slice(1, -1); cab = null; return; }
+      if (!TABELAS.has(tab)) return;
+      if (!cab) { cab = l.slice(1, -1).split(';').map(c => c.split(':')[0].toUpperCase()); return; }   // GBLOG grava os nomes em caixa mista
+      const p = l.split('|'), v = {}; cab.forEach((c, i) => v[c] = p[i]);
+      if (tab === 'EPG') { r.empregados[v.CODIGO] = { pis: v.PIS, nome: v.NOME }; return; }
+      const data = v.DATAHORA || v.BTP_PREVISTA || v.DATA || '';
+      if (!data.startsWith(ym)) return;
+      const k = v.EPG_CODIGO + '|' + (+data.slice(6, 8));
+      if (tab === 'BTP') (r.batidas[k] = r.batidas[k] || []).push({ hora: hora(data), origem: ORIGEM[v.ORIGEM] || 'outra', desconsiderada: v.STATUS === '3' });
+      else if (tab === 'BTA') (r.pre[k] = r.pre[k] || []).push(hora(data));
+      else if (tab === 'DEF') r.folgas.add(k);
+      else if (tab === 'TDE') (r.escalas[k] = r.escalas[k] || []).push(hora(v.BTPINICIAL) + '-' + hora(v.BTPFINAL));
+    }
+    return { linha, resultado: r };
+  }
+
+  // Navegador: file = File do input; fflate = window.fflate
+  function lerBackupPonto(fflate, file, { mes, ano }, progresso) {
+    const ym = String(ano) + String(mes).padStart(2, '0');
+    const { linha, resultado } = novoLeitor(ym);
+    return new Promise((ok, erro) => {
+      let resto = '', lido = 0;
+      const dec = new TextDecoder('latin1');
+      const unzip = new fflate.Unzip(stream => {
+        if (!/\.bt$/i.test(stream.name)) return;
+        stream.ondata = (err, dado, fim) => {
+          if (err) return erro(err);
+          lido += dado.length; if (progresso) progresso(lido);
+          const txt = resto + dec.decode(dado, { stream: !fim });
+          const ls = txt.split(/\r?\n/); resto = fim ? '' : ls.pop();
+          for (const l of ls) if (l) linha(l);
+          if (fim) ok(resultado);
+        };
+        stream.start();
+      });
+      unzip.register(fflate.UnzipInflate);
+      const leitor = file.stream().getReader();
+      (function bombear() {
+        leitor.read().then(({ done, value }) => { if (done) { unzip.push(new Uint8Array(0), true); return; } unzip.push(value); bombear(); }).catch(erro);
+      })();
+    });
+  }
+
+  // Usa o backup para refinar os itens do motor (origem das batidas, folgas/escalas que já existem)
+  function enriquecer(itens, bk) {
+    if (!bk) return itens;
+    return itens.filter(it => {
+      const k = it.cod + '|' + it.dia;
+      if (it.escala && it.escala.tipo === 'F' && bk.folgas.has(k)) return false;              // folga já está no Fortes
+      if (it.escala && it.escala.tipo === 'X' && bk.escalas[k]) {
+        const fmt = v => String(Math.floor(((v % 1440) + 1440) % 1440 / 60)).padStart(2, '0') + ':' + String(((v % 1440) + 1440) % 1440 % 60).padStart(2, '0');
+        const sug = []; for (let i = 0; i + 1 < it.escala.bat.length; i += 2) sug.push(fmt(it.escala.bat[i]) + '-' + fmt(it.escala.bat[i + 1]));
+        if (sug.join(' / ') === bk.escalas[k].join(' / ')) { it.cat = '4. Conferido — sem ação'; it.acao = `Escala já importada no Fortes (${sug.join(' / ')}).`; delete it.escala; return true; }
+      }
+      if (it.escala && it.escala.tipo === 'X' && bk.escalas[k]) it.acao += ` ⚠ Já existe escala neste dia no Fortes (${bk.escalas[k].join(' / ')}): conferir antes de importar.`;
+      const bs = bk.batidas[k];
+      if (bs && /duplicada|a mais|isolada|deslocado|noite/i.test(it.tipo)) it.acao += ` Origem no Fortes: ${bs.map(b => b.hora + ' ' + b.origem).join(', ')}.`;
+      if (bk.pre[k] && /faltando|antecipada|duplicada/i.test(it.tipo)) it.acao += ` Pré-assinaladas: ${bk.pre[k].join(', ')}.`;
+      return true;
+    });
+  }
+
+  // Apoio de atestados (gerado pelo apoio_atestados.py): licenças do Fortes Pessoal + e-mails de atestado
+  // Apoio de atestados (gerado pelo apoio_atestados.py): só os E-MAILS de atestado.
+  // Não dá para garantir se o atestado foi cadastrado no Fortes Pessoal, então a ferramenta só avisa que o e-mail chegou.
+  function aplicarApoio(itens, apoio) {
+    if (!apoio) return itens;
+    const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
+    const mails = nome => { const p = norm(nome).split(/\s+/).slice(0, 2).join(' ');
+      return (apoio.emails || []).filter(m => norm(m.assunto + ' ' + m.anexos.join(' ')).includes(p)); };
+    for (const it of itens) {
+      if (!/Atestado|Dia inteiro sem batida|Entrada faltando|hospital|doente|falta/i.test(it.tipo + ' ' + it.acao)) continue;
+      const ms = mails(it.nome);
+      if (ms.length) it.acao += ` 📧 Chegou e-mail de atestado: ${ms.map(m => m.data.slice(0, 5) + ' "' + m.assunto + '"').join('; ')} — abrir o anexo e conferir as datas.`;
+    }
+    return itens;
+  }
+
+  const api = { novoLeitor, lerBackupPonto, enriquecer, aplicarApoio, ORIGEM };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Backup = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ── ti.js ── */
+/* Leitor de AFDT com sugestão de intervalos — réplica das regras do site da TI (http://10.85.0.22/Ponto_AFD/).
+ * Regras ("Ver Regras" do site, documentadas em Leitor_AFDT_Observacoes.md):
+ *  - Filtros: quantidade de batidas (par/ímpar/todas) e período de início (Manhã 04:00–12:00, Tarde 12:01–18:00, Noite 18:01–23:59).
+ *  - Sábado e domingo: se já tem S01 e E02, nada. Até 6h: nada. >6h e ≤8h: 30 min. >8h: 1h.
+ *    Tenta 12:00; se não couber, centraliza na jornada; sempre entre a 1ª e a última batida.
+ *  - Segunda a sexta: jornada que começa de Manhã e termina depois das 22:00 → janta 19:00–19:30
+ *    e inclusão de todas as batidas automáticas (pré-assinaladas) do dia.
+ *  - Exporta só as correções aprovadas; uma linha por horário (PIS 11 + DDMMAAAA + HHMM).
+ * AFDT do Fortes: registro 1 = cabeçalho (CNPJ, razão social, período, geração);
+ * registro 2 = marcação: NSR(9) tipo(1) data(8) hora(4) PIS(12) REP(17) marcação(3: E01,S01,D01…) fonte(1: O original, I incluída, P automática).
+ */
+(function (root) {
+  'use strict';
+  const SEM = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB'];
+  const FONTE = { O: 'original', I: 'incluída', P: 'automática' };
+  const fmt = v => String(Math.floor(v / 60) % 24).padStart(2, '0') + ':' + String(v % 60).padStart(2, '0');
+  const turno = m => (m >= 240 && m <= 720 ? 'Manhã' : m > 720 && m <= 1080 ? 'Tarde' : m > 1080 ? 'Noite' : '');
+
+  function lerAFDTCompleto(texto) {
+    const cab = {}, porPis = {};
+    for (const l of texto.split(/\r?\n/)) {
+      const tipo = l[9];
+      if (tipo === '1') {
+        cab.cnpj = l.slice(11, 25); cab.empresa = l.slice(37, 187).trim();
+        const r = l.slice(187).trim();
+        cab.ini = r.slice(0, 8); cab.fim = r.slice(8, 16); cab.geracao = r.slice(16, 28);
+      } else if (tipo === '2' && l.length >= 55) {
+        const marc = l.slice(51, 54);
+        if (marc[0] === 'D') continue;                               // desconsiderada no Fortes
+        const d = l.slice(10, 18), h = +l.slice(18, 20) * 60 + +l.slice(20, 22);
+        const pis = l.slice(22, 34).replace(/^0/, '');
+        const ts = Date.UTC(+d.slice(4), +d.slice(2, 4) - 1, +d.slice(0, 2)) / 60000 + h;
+        (porPis[pis] = porPis[pis] || []).push({ ts, h, data: d, fonte: l[54], marc });
+      }
+    }
+    // agrupa em jornadas pelo número da marcação do Fortes (turno da noite fica junto)
+    const jornadas = [];
+    for (const [pis, bs] of Object.entries(porPis)) {
+      bs.sort((a, b) => a.ts - b.ts);
+      let atual = null;
+      for (const b of bs) {
+        // o Fortes numera as marcações da jornada (E01, S01, E02…): cada E01 abre uma jornada nova
+        if (!atual || b.marc === 'E01' || b.ts - atual.bat[atual.bat.length - 1].ts > 960) { atual = { pis, bat: [] }; jornadas.push(atual); }
+        atual.bat.push(b);
+      }
+    }
+    for (const j of jornadas) {
+      const p = j.bat[0];
+      j.data = p.data; j.dia = +p.data.slice(0, 2); j.mes = +p.data.slice(2, 4); j.ano = +p.data.slice(4);
+      j.sem = SEM[new Date(Date.UTC(j.ano, j.mes - 1, j.dia)).getUTCDay()];
+      j.turno = turno(p.h);
+      j.trab = 0; for (let i = 0; i + 1 < j.bat.length; i += 2) j.trab += j.bat[i + 1].ts - j.bat[i].ts;
+      j.correcoes = sugerir(j);
+    }
+    jornadas.sort((a, b) => a.pis.localeCompare(b.pis) || a.bat[0].ts - b.bat[0].ts);
+    return { cab, jornadas };
+  }
+
+  function sugerir(j) {
+    const ini = j.bat[0].ts, fim = j.bat[j.bat.length - 1].ts, base = Date.UTC(j.ano, j.mes - 1, j.dia) / 60000;
+    if (j.sem === 'SAB' || j.sem === 'DOM') {
+      if (j.bat.length >= 4) return [];                                // já tem S01 e E02
+      const itv = j.trab > 480 ? 60 : j.trab > 360 ? 30 : 0;
+      if (!itv) return [];
+      let s = base + 720;
+      if (s <= ini || s + itv >= fim) s = Math.floor((ini + fim - itv) / 2);
+      return [s, s + itv].map(t => ({ h: fmt(t - base < 0 ? t - base + 1440 : t - base), ts: t, tipo: 'intervalo' }));
+    }
+    const ultima = fim - base;
+    if (j.turno === 'Manhã' && ultima > 1320) {
+      const auto = j.bat.filter(b => b.fonte === 'P').map(b => ({ h: fmt(b.h), ts: b.ts, tipo: 'automática' }));
+      return [...auto, { h: '19:00', ts: base + 1140, tipo: 'janta' }, { h: '19:30', ts: base + 1170, tipo: 'janta' }];
+    }
+    return [];
+  }
+
+  // Linhas do AFDT tratado (só as aprovadas)
+  function gerarTratado(jornadas) {
+    const out = [];
+    for (const j of jornadas.filter(x => x.aprovado && x.correcoes.length))
+      for (const c of j.correcoes) {
+        const d = new Date(c.ts * 60000);
+        out.push(j.pis.padStart(11, '0').slice(-11) + String(d.getUTCDate()).padStart(2, '0') + String(d.getUTCMonth() + 1).padStart(2, '0') + d.getUTCFullYear() + c.h.replace(':', ''));
+      }
+    return out.join('\r\n') + (out.length ? '\r\n' : '');
+  }
+  const nomeArquivo = (cab, filial) => `AFDT_TRATADO_${filial}_${cab.ini}_${cab.fim}.txt`;
+
+  const api = { lerAFDTCompleto, gerarTratado, nomeArquivo, FONTE };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.LeitorTI = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ── simulacao.js ── */
+/* Espelho simulado: aplica sobre o espelho CRU (sem correções) tudo o que a ferramenta e o app trazem
+ *  - batidas do AFDT do app (gestores e home office), menos as que não devem entrar;
+ *  - batidas aprovadas (AFDT complementar, intervalos de viagem, feriado, sábado/janta);
+ *  - batidas a desconsiderar; escalas (nova carga prevista) e folgas;
+ * e recalcula TRAB, saldo, HE e AT/SA como o Fortes deve calcular (tolerância de 10 min).
+ * Também gera os intervalos de sábado/domingo e janta (regras do site da TI) direto do espelho — sem o AFDT completo.
+ * O cálculo oficial continua sendo do Fortes: isto é a previsão, conferida depois com o espelho real.
+ */
+(function (root) {
+  'use strict';
+  const M = typeof module !== 'undefined' && module.exports ? require('./motor.js') : root.Motor;
+  const { hm, fmt, dur, CAT } = M;
+  const TOL = 10;
+
+  // início do turno do dia (jornada prevista; sem ela, a 1ª batida do espelho, que o Fortes já lista na ordem do turno)
+  const inicioTurno = (e, d) => { const ps = (e.prevSem[d.sem] || []).map(hm); return ps.length ? ps[0] : (d.bat[0] !== undefined ? d.bat[0] : 0); };
+  const rel = (t, base) => (t < base - 360 ? t + 1440 : t);
+
+  // Ordem das batidas dentro do turno:
+  //  - batidas do espelho: o Fortes já lista na ordem do turno → cada vez que o relógio "volta", virou o dia (off + 1);
+  //  - batida nova puxada do dia seguinte para o turno (madrugada): off = 1;
+  //  - batida nova no próprio dia: regra antiga (antes do início do turno − 6h = madrugada seguinte).
+  // Antes tudo usava só a jornada cadastrada como referência: num turno da noite com jornada diurna, a batida das 02:00–07:00
+  // ia para o COMEÇO do dia (pares trocados) e saía no AFDT com a data do dia anterior.
+  const comOffsets = bat => { let off = 0, ant = -1; return bat.map(t => { if (t < ant) off++; ant = t; return { t, origem: 'espelho', off, esp: true }; }); };
+
+  function simular({ espelho, itens = [], afdt = [], ignorar = [] }) {
+    afdt = M.filtrarMes ? M.filtrarMes(afdt, espelho) : afdt;
+    const p11 = M.pis11 || (s => String(s).slice(-11));
+    const ign = new Set(ignorar), pis2cod = {};
+    for (const [c, e] of Object.entries(espelho)) if (e.pis) pis2cod[p11(e.pis)] = c;
+    const aprov = itens.filter(i => i.ok !== false);
+    const chave = (c, d) => c + '|' + d, porDia = {};
+    for (const it of aprov) (porDia[chave(it.cod, it.dia)] = porDia[chave(it.cod, it.dia)] || []).push(it);
+    const naoInserir = new Set();
+    for (const it of aprov) {
+      for (const h of it.naoInserir || []) naoInserir.add(chave(it.cod, it.dia) + '|' + h);
+      for (const [d, hs] of it.naoInserirDia || []) for (const h of hs) naoInserir.add(chave(it.cod, d) + '|' + h);
+    }
+    // empregado em turno da noite o mês todo com jornada diurna (a jornada vai ser trocada): as batidas do gestor não entram
+    const trocaNoturno = new Set(aprov.filter(i => i.trocaJornada === 'noturno').map(i => i.cod));
+    const trocaTarde = new Set(aprov.filter(i => i.trocaJornada === 'tarde').map(i => i.cod));
+    // batidas novas (AFDT do app + aprovadas), por empregado e data de calendário
+    const novas = {};
+    const nova = (cod, dia, t, origem, fixo) => { (novas[cod] = novas[cod] || []).push({ dia, t, origem, fixo }); };
+    for (const a of afdt) { const cod = pis2cod[p11(a.pis)]; if (cod && !ign.has(cod) && !trocaNoturno.has(cod)) nova(cod, a.dia, hm(a.hora), a.origem === 'HO' ? 'home office' : 'gestor'); }
+    for (const it of aprov) for (const h of [].concat(it.afdt || [])) nova(it.cod, it.dia, hm(h), it.trafego ? 'viagem' : (it.origemAfdt || 'ferramenta'), true);
+
+    const out = {};
+    for (const [cod, e] of Object.entries(espelho)) {
+      if (ign.has(cod)) continue;
+      out[cod] = { codigo: cod, nome: e.nome, cargo: e.cargo, dias: {} };
+      const troca = trocaNoturno.has(cod);
+      // 1) batidas por dia: espelho + novas; batida de madrugada vai para o turno noturno do dia anterior
+      const porData = {};
+      for (const [k, d] of Object.entries(e.dias)) porData[k] = comOffsets(d.bat);
+      if (troca) {
+        // como vai ficar depois da troca de jornada: a batida da manhã (saída real) volta para o turno que começou na noite anterior;
+        // as pré-assinaladas da jornada diurna somem
+        for (const k of Object.keys(e.dias).map(Number).sort((x, y) => x - y)) {
+          const d = e.dias[k], pre = new Set((e.prevSem[d.sem] || []).map(hm).slice(1, -1));
+          let lst = porData[k].filter(b => !pre.has(b.t));
+          const iN = lst.findIndex(b => b.t >= 1080);
+          const lead = (iN < 0 ? lst : lst.slice(0, iN)).filter(b => b.t < 720 && b.off === 0);
+          const antTemNoite = (porData[k - 1] || []).some(b => b.t >= 1080 && b.off === 0);
+          if (lead.length && antTemNoite) {
+            lst = lst.filter(b => !lead.includes(b));
+            porData[k - 1].push(...lead.map(b => ({ ...b, off: 1, mov: true })));
+          }
+          let off = 0, ant = -1; for (const b of lst) { if (b.t < ant) off++; ant = b.t; b.off = off; }
+          porData[k] = lst;
+        }
+      }
+      const peso = n => (n.origem === 'gestor' ? 1 : 0) + (n.t < 720 ? 2 : 0);              // home office antes do gestor; madrugada por último
+      const ns = (novas[cod] || []).slice().sort((a, b) => peso(a) - peso(b));
+      for (const n of ns) {
+        let dia = n.dia, off = 0;
+        const ant = porData[dia - 1] || [], hoje = porData[dia] || [];
+        // turno da noite = o turno do dia anterior COMEÇOU à noite (1ª batida da linha do Fortes, ou jornada noturna)
+        const dAnt = e.dias[dia - 1], psAnt = dAnt ? (e.prevSem[dAnt.sem] || []).map(hm) : [];
+        // madrugada (até 06:00) após jornada que começa às 17:00 ou depois: saída do turno de ontem, mesmo com a entrada 17:4x de hoje
+        const cedo = n.t <= 360, lim = cedo ? 1020 : 1080;
+        const comecouNoite = (ant[0] && ant[0].t >= lim) || (psAnt[0] !== undefined && psAnt[0] >= lim);
+        if (!n.fixo && n.t < 720 && comecouNoite && (cedo || !hoje.some(b => b.t >= 720 && b.t < 1080))) { dia = dia - 1; off = 1; }
+        if (naoInserir.has(chave(cod, dia) + '|' + n.t) || naoInserir.has(chave(cod, n.dia) + '|' + n.t)) continue;
+        const lst = porData[dia] = porData[dia] || [];
+        const igual = lst.find(b => Math.abs(b.t - n.t) <= 1);
+        if (igual) { if (igual.origem === 'espelho') igual.origem = n.origem; continue; }       // confirma batida que o espelho já tinha (ex.: pré-assinalada usada como real)
+        // batida do gestor até 15 min de uma batida original: vale a original
+        if (n.origem === 'gestor' && lst.some(b => b.origem !== 'gestor' && Math.abs(b.t - n.t) <= 15)) continue;
+        // cal = dia de calendário da batida em relação ao dia do turno (0 = mesmo dia, 1 = dia seguinte). O AFDT sai com a data
+        // REAL da batida do app; antes a data era deduzida da ordem no turno e uma batida do gestor às 00:00 mudava de dia.
+        lst.push({ t: n.t, origem: n.origem, off, novo: true, cal: n.fixo ? undefined : n.dia - dia });
+      }
+      // 2) escala com Limite puxa as batidas da manhã seguinte para o turno (saída real depois do previsto)
+      for (const it of aprov.filter(i => i.cod === cod && i.escala && i.escala.limite)) {
+        const dia = it.escala.dia || it.dia, prox = porData[dia + 1] || [];
+        const puxar = prox.filter(b => !b.off && b.t <= it.escala.limite);
+        if (!puxar.length) continue;
+        porData[dia + 1] = prox.filter(b => !puxar.includes(b));
+        porData[dia] = (porData[dia] || []).concat(puxar.map(b => ({ ...b, off: 1, mov: true, cal: b.novo && b.cal !== undefined ? b.cal + 1 : b.cal })));
+        porData[dia + 1].mexido = true;
+      }
+      for (const [k, d] of Object.entries(e.dias)) {
+        const dia = +k, its = porDia[chave(cod, dia)] || [];
+        const ps = (e.prevSem[d.sem] || []).map(hm), preVals = ps.slice(1, -1);
+        const esc = its.find(i => i.escala);
+        const desc = new Set(its.flatMap(i => i.desc || []));
+        const base = inicioTurno(e, d);
+        const lista = porData[k] || [];
+        // (linha do espelho com as primeiras casas vazias — ex.: [----- 00:01 02:08 06:31] em jornada noturna — não mostra a virada: vale também a regra da jornada)
+        const rDe = b => (b.novo && !b.off) ? rel(b.t, base) : b.t + 1440 * Math.max(b.off || 0, !b.mov && b.t < base - 360 ? 1 : 0);
+        // dia em que NADA muda (sem batida nova, sem desconsiderar, sem escala): fica exatamente como o Fortes mostra.
+        // Antes a simulação tirava as pré-assinaladas e refazia o intervalo também nesses dias — um dia com batida faltando
+        // podia virar "ok" (e sumir das pendências) e um dia de licença com batidas mudava de trabalhado.
+        const tocado = troca || !!esc || desc.size > 0 || lista.mexido || lista.length !== d.bat.length || lista.some(b => b.origem !== 'espelho' || b.mov);
+        // 3) pré-assinaladas: o Fortes só preenche o intervalo previsto que as batidas reais não cobrem
+        const comEscala = esc && esc.escala.tipo === 'X';
+        // intervalo previsto do dia: o da escala (marcado como intervalo depois) ou o da jornada
+        const preDoDia = troca ? [] : comEscala ? esc.escala.bat.slice(1, -1) : preVals;
+        let bats;
+        if (!tocado) bats = lista.map(b => ({ ...b, r: rDe(b), pre: preVals.includes(b.t) }));
+        else {
+          const reais = lista.filter(b => !(b.origem === 'espelho' && !b.mov && preVals.includes(b.t)) && !desc.has(b.t)).map(b => ({ ...b, r: rDe(b) }));
+          bats = reais.slice();
+          // (vale também para home office só com batidas do app: em set/2026 o Fortes pré-assinalou o intervalo do caso em 01 e 25/09)
+          if (preDoDia.length && reais.length && reais.length < 4 && !/FERIADO|F[ÉE]RIAS|LICEN|AFAST/.test(d.det)) {
+            const R = reais.map(b => b.r).sort((a, b) => a - b), ini = R[0], fim = R[R.length - 1];
+            const rp = p => (p < ini ? p + 1440 : p);
+            const dentro = preDoDia.filter(p => rp(p) > ini && rp(p) < fim && !R.some(r => Math.abs(r - rp(p)) <= 15));
+            if (reais.length === 2) dentro.forEach(p => bats.push({ t: p, origem: 'automática', r: rp(p) }));
+            else if (reais.length === 3) {
+              const meio = R.slice(1, -1);
+              const p = dentro.slice().sort((a, b) => Math.min(...meio.map(m => Math.abs(m - rp(b)))) - Math.min(...meio.map(m => Math.abs(m - rp(a)))))[0];
+              if (p !== undefined) bats.push({ t: p, origem: 'automática', r: rp(p) });
+            }
+          }
+        }
+        bats.sort((a, b) => a.r - b.r);
+        // 4) prevista e cálculo
+        let prev = hm(d.prev) || 0, escTxt = '';
+        if (comEscala) { const eb = esc.escala.bat; prev = 0; for (let i = 0; i + 1 < eb.length; i += 2) prev += (eb[i + 1] - eb[i] + 1440) % 1440; escTxt = eb.map(fmt).join(' / '); }
+        else if (esc && esc.escala.tipo === 'F') { prev = 0; escTxt = 'FOLGA'; }
+        const fer = /FERIADO/.test(d.det); if (fer) prev = 0;
+        const par = bats.length % 2 === 0;
+        let trab = 0; if (par) for (let i = 0; i + 1 < bats.length; i += 2) trab += bats[i + 1].r - bats[i].r;
+        const afast = /F[ÉE]RIAS|LICEN|AFAST|ATEST/.test(d.det) && !bats.length;
+        let he = 0, at = 0, situacao = 'ok';
+        if (!par) situacao = 'batida faltando';
+        else if (!bats.length) situacao = afast ? 'afastamento' : (escTxt === 'FOLGA' || /FOLGA/.test(d.det) ? 'folga' : prev ? 'falta' : 'sem jornada');
+        else if (troca) situacao = 'trocar jornada';            // HE/atraso só depois da jornada nova
+        else { const x = trab - prev; if (fer || !prev) he = trab; else if (x > TOL) he = x; else if (x < -TOL) at = -x; }
+        let trabFinal = par ? trab : null;
+        if (!tocado && bats.length) {
+          // nada muda neste dia: valem os números e a situação do próprio Fortes
+          const falta = d.vazios.length > 0 || /AUS[ÊE]NCIA DE BATIDA/.test(d.det) || (!par && !/LICEN|AFAST|F[ÉE]RIAS|ATEST/.test(d.det));
+          situacao = falta ? 'batida faltando' : 'ok';
+          trabFinal = falta ? null : (hm(d.trab) || 0); he = falta ? 0 : (hm(d.hExtra) || 0); at = falta ? 0 : (hm(d.atSa) || 0);
+        }
+        if (trocaTarde.has(cod) && bats.length) { situacao = 'trocar jornada'; he = 0; at = 0; trabFinal = par ? trab : null; }
+        const antes = d.bat.map(fmt).join(' '), depois = bats.map(b => fmt(b.t)).join(' ');
+        out[cod].dias[dia] = {
+          num: dia, sem: d.sem, det: d.det, antes, depois, bats, escala: escTxt,
+          prevAntes: hm(d.prev) || 0, trabAntes: hm(d.trab) || 0, heAntes: hm(d.hExtra) || 0, atAntes: hm(d.atSa) || 0,
+          prev, trab: trabFinal, he, at, feriado: fer, situacao,
+          mudou: antes !== depois || !!escTxt || desc.size > 0
+        };
+      }
+    }
+    return out;
+  }
+
+  // Intervalos de sábado/domingo e janta — mesmas regras do site da TI, aplicadas ao dia já simulado
+  function intervalosTI(sim, { comTrafego = new Set(), semJanta = new Set() } = {}) {
+    const itens = [];
+    for (const e of Object.values(sim)) for (const d of Object.values(e.dias)) {
+      // feriado tem regra própria (motor: intervalo de feriado sem escala); dias sem cálculo ficam de fora
+      if (comTrafego.has(e.codigo + '|' + d.num) || d.trab === null || !d.bats.length || d.feriado || d.situacao === 'trocar jornada') continue;
+      const ini = d.bats[0].r, fim = d.bats[d.bats.length - 1].r, iniRelogio = d.bats[0].t;
+      const base = { cat: CAT.IMPORTAR, cod: e.codigo, nome: e.nome, dia: d.num, sem: d.sem, espelho: d.antes, det: d.det, gestor: '', origemAfdt: 'intervalo (regra TI)' };
+      if ((d.sem === 'SAB' || d.sem === 'DOM') && d.bats.length === 2) {
+        const itv = d.trab > 480 ? 60 : d.trab > (M.TOL_6H || 370) ? 30 : 0; if (!itv) continue;       // até 6h10 não precisa de intervalo
+        let s = 720; if (s <= ini || s + itv >= fim) s = Math.floor((ini + fim - itv) / 2);
+        const it = { ...base, tipo: 'Intervalo de sábado/domingo', acao: `Trabalhou ${dur(d.trab)} sem intervalo: AFDT ${fmt(s)} e ${fmt(s + itv)} (regra da TI: >6h10 30 min, >8h 1h).`, afdt: [fmt(s), fmt(s + itv)] };
+        // O Fortes espera as 2 batidas da jornada do sábado; com 4, ele reencaixa e calcula errado sempre que o 1º bloco
+        // (entrada → saída para o intervalo) é menor que o previsto — entrada depois do horário ou intervalo fora das 12:00.
+        // Solução (Breno, 13/11/2026): escala de 4 batidas com o MESMO total previsto: E1, S1, E2 reais e S2 = E2 + (Prev − 1º bloco).
+        // (out/2026: 5 de 41 sábados errados, todos com 1º bloco < previsto; nos outros 36 o cálculo saiu certo sem escala.)
+        const bloco1 = s - ini;
+        if (d.prev > 0 && bloco1 < d.prev) {
+          const bat = [ini, s, s + itv, s + itv + (d.prev - bloco1)];
+          it.escala = { tipo: 'X', bat };
+          it.acao += ` Escala do mês neste dia: ${bat.map(fmt).join(' / ')} (4 batidas, mesmo previsto de ${dur(d.prev)}) — sem ela o Fortes calcula errado. Marcar S1/E2 como intervalo.`;
+        }
+        itens.push(it);
+      } else if (d.sem !== 'SAB' && d.sem !== 'DOM' && !semJanta.has(e.codigo + '|' + d.num) && iniRelogio >= 240 && iniRelogio <= 720 && fim - ini + iniRelogio > 1320
+        // se a pessoa já parou por volta das 19h (19:00 ou 19:30 fora de um período trabalhado), a janta já existe:
+        // inserir 19:00/19:30 ali quebrava os pares do dia
+        && d.bats.some((b, i) => i % 2 === 0 && d.bats[i + 1] && b.r <= 1140 && d.bats[i + 1].r >= 1170)) {
+        const auto = d.bats.filter(b => b.origem === 'automática' || b.pre).map(b => fmt(b.t));
+        itens.push({ ...base, tipo: 'Janta (jornada até depois das 22h)', acao: `Começou de manhã e saiu ${fmt(fim)}: AFDT janta 19:00 e 19:30${auto.length ? ' + automáticas ' + auto.join(', ') : ''} (regra da TI).`, afdt: [...auto, '19:00', '19:30'] });
+      }
+    }
+    return itens;
+  }
+
+  // Conferência: espelho real novo × simulado
+  function conferir(sim, espelhoReal, { ignorar = [] } = {}) {
+    const ign = new Set(ignorar), difs = [];
+    for (const [cod, e] of Object.entries(espelhoReal)) {
+      if (ign.has(cod) || !sim[cod]) continue;
+      for (const [k, d] of Object.entries(e.dias)) {
+        const s = sim[cod].dias[k]; if (!s) continue;
+        const real = { bat: d.bat.map(fmt).join(' '), trab: hm(d.trab) || 0, he: hm(d.hExtra) || 0, at: hm(d.atSa) || 0 };
+        const p = [];
+        if (s.trab !== null && Math.abs(real.trab - s.trab) > 1) p.push(`TRAB ${dur(real.trab)} (esperado ${dur(s.trab)})`);
+        if (Math.abs(real.he - s.he) > 1) p.push(`HE ${dur(real.he)} (esperado ${dur(s.he)})`);
+        if (Math.abs(real.at - s.at) > 1) p.push(`AT ${dur(real.at)} (esperado ${dur(s.at)})`);
+        if (/AUS/.test(d.det) || d.bat.length % 2) p.push('ainda com batida faltando');
+        if (p.length) difs.push({ cat: CAT.VOCE, cod, nome: e.nome, dia: +k, sem: d.sem, espelho: real.bat, det: d.det, gestor: '',
+          tipo: 'Diferente do simulado', acao: `${p.join(' · ')}. Simulado: ${s.depois || '—'}${s.escala ? ' (escala ' + s.escala + ')' : ''}.` });
+      }
+    }
+    return difs;
+  }
+
+  // Pendências do espelho cru que a própria simulação resolve (batidas do AFDT do app, escalas, folgas) saem da lista;
+  // apontamentos de cálculo do Fortes em dias que vão mudar também saem (o Fortes vai recalcular).
+  function filtrarResolvidos(itens, sim) {
+    const PEND = /Batida faltando|Dia inteiro sem batida|Batida inexistente|Feriado sem saída|Motorista com batida faltando|^Entrada faltando/;
+    return itens.filter(it => {
+      const d = sim[it.cod] && sim[it.cod].dias[it.dia]; if (!d) return true;
+      if (PEND.test(it.tipo) && !it.escala && !it.afdt) {
+        if (d.situacao === 'batida faltando') {
+          // dia que era "sem batida" e passou a ter batidas do app em número ímpar (home office): dizer o que falta
+          if (/Dia inteiro/.test(it.tipo) && d.bats.length) {
+            it.tipo = 'Batida faltando (batidas do app)';
+            it.acao = `Com as batidas do app o dia fica com ${d.bats.length}: ${d.depois}. Falta uma batida — qual? (Se o gestor lançou uma entrada que já existia, ela foi descartada.)`;
+          }
+          return true;
+        }
+        if (/Dia inteiro/.test(it.tipo)) return !(d.bats.length || d.situacao === 'folga' || d.situacao === 'afastamento');
+        return false;
+      }
+      if (/^5/.test(it.cat) && d.mudou) return false;
+      return true;
+    });
+  }
+
+  const api = { simular, intervalosTI, conferir, filtrarResolvidos };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Simulacao = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ── fluxo.js ── */
+/* Fluxo completo do fechamento — a MESMA sequência para a tela (index.html) e para os testes no Node.
+ * Antes a sequência vivia só dentro do index.html e os testes tinham uma cópia: qualquer mudança podia deixar as duas diferentes.
+ */
+(function (root) {
+  'use strict';
+  const node = typeof module !== 'undefined' && module.exports;
+  const M = node ? require('./motor.js') : root.Motor;
+  const A = node ? require('./auditoria.js') : root.Auditoria;
+  const T = node ? require('./motoristas.js') : root.Motoristas;
+  const S = node ? require('./simulacao.js') : root.Simulacao;
+  const B = node ? require('./backup.js') : root.Backup;
+  const dd = n => String(n).padStart(2, '0');
+
+  // dados = { espelho, validacao, afdt, inexistente, viagens, backup, apoio } · opts = { filial, ignorar, mesRef:{mes,ano} }
+  function processar(dados, { filial = 'REC', ignorar = [], mesRef } = {}) {
+    const espelho = dados.espelho, validacao = dados.validacao || [], afdt = dados.afdt || [], avisos = [];
+    let lista = M.analisar({ espelho, inexistente: dados.inexistente || [], validacao, afdt, ignorar });
+    const reconstruidos = lista.reconstruidos || 0;
+    lista = lista.concat(A.auditar(espelho, { filial, ignorar }));
+    let motor3 = null;
+    if (dados.viagens) {
+      motor3 = T.analisarMotoristas(dados.viagens, espelho, { ...(mesRef || {}), ignorar, afdt });
+      const ja = new Set(lista.map(i => i.cod + '|' + i.dia + '|' + i.tipo));
+      const novos = motor3.itens.filter(i => !ja.has(i.cod + '|' + i.dia + '|' + i.tipo));
+      // "dia sem batida, mas com viagem" substitui a pergunta genérica "folga, falta ou atestado?"
+      const comViagem = new Set(novos.filter(i => /com viagem/.test(i.tipo)).map(i => i.cod + '|' + i.dia));
+      lista = lista.filter(i => !(comViagem.has(i.cod + '|' + i.dia) && /Dia inteiro sem batida/.test(i.tipo))).concat(novos);
+    }
+    lista = B.enriquecer(lista, dados.backup);
+    // espelho simulado (1ª passada) → intervalos de sábado/domingo e janta pelas regras da TI → simulação final
+    lista.forEach(i => i.ok = !/^4/.test(i.cat) || !!i.naoInserir);
+    const comTrafego = new Set(lista.filter(i => i.trafego).map(i => i.cod + '|' + i.dia));
+    const sim1 = S.simular({ espelho, itens: lista, afdt, ignorar });
+    // (a janta 19:00/19:30 vale também para motorista em dia de viagem: em set/2026 o Breno manteve — caso 25/09, caso 30/09)
+    lista = lista.concat(S.intervalosTI(sim1, { comTrafego }));
+    lista = S.filtrarResolvidos(lista, S.simular({ espelho, itens: lista, afdt, ignorar }));
+    // dia que continua com batida faltando DEPOIS de tudo aplicado e não tem nenhum item na lista (ex.: home office que bateu
+    // 3 vezes no app e o gestor lançou de novo a entrada): precisa aparecer para cobrar o gestor
+    {
+      const simF = S.simular({ espelho, itens: lista.filter(i => i.ok !== false), afdt, ignorar });
+      const comItem = new Set(lista.filter(i => /^[123]/.test(i.cat)).map(i => i.cod + '|' + i.dia));
+      const troca = new Set(lista.filter(i => i.trocaJornada).map(i => i.cod));       // quem vai trocar de jornada é reprocessado depois
+      for (const e of Object.values(simF)) for (const d of Object.values(e.dias)) {
+        if (d.situacao !== 'batida faltando' || comItem.has(e.codigo + '|' + d.num) || !d.mudou || troca.has(e.codigo)) continue;
+        const novas = d.bats.filter(b => b.origem !== 'espelho' && b.origem !== 'automática').map(b => M.fmt(b.t));
+        lista.push({ cat: M.CAT.GESTOR, cod: e.codigo, nome: e.nome, dia: d.num, sem: d.sem, espelho: d.antes, det: d.det, gestor: '',
+          tipo: 'Batida faltando (depois das batidas do app)', acao: `Com as batidas do app (${novas.join(', ')}) o dia fica com ${d.bats.length}: ${d.depois}. Falta uma batida — qual? (Resposta do gestor repetindo uma batida que já existia é descartada.)` });
+      }
+    }
+    lista = B.aplicarApoio(lista, dados.apoio, mesRef);
+    const ordem = Object.values(M.CAT);
+    lista.sort((a, b) => ordem.indexOf(a.cat) - ordem.indexOf(b.cat) || a.cod.localeCompare(b.cod) || a.dia - b.dia);
+    lista.forEach((it, i) => { it.id = i; it.ok = !/^4/.test(it.cat) || !!it.naoInserir; });
+
+    // ── avisos sobre os arquivos de entrada
+    const foraVal = validacao.length - M.filtrarMes(validacao, espelho).length, foraAfdt = afdt.length - M.filtrarMes(afdt, espelho).length;
+    if (foraVal || foraAfdt) avisos.push(`Ignorados por serem de outro mês: ${foraVal} resposta(s) e ${foraAfdt} batida(s) do AFDT.`);
+    if (reconstruidos) avisos.push(`${reconstruidos} lançamento(s) dos gestores não vieram no Excel e foram lidos do AFDT do app (exporte o Excel com "Exportado = Todos").`);
+    // home office sem AFDT: empregado com o mês praticamente todo "FALTA [FOLHA]" e nenhuma batida no AFDT carregado
+    const ign = new Set(ignorar), qtdAfdt = {}, semBatida = [];
+    for (const a of afdt) qtdAfdt[M.pis11(a.pis)] = (qtdAfdt[M.pis11(a.pis)] || 0) + 1;
+    for (const e of Object.values(espelho)) {
+      if (ign.has(e.codigo)) continue;
+      const dias = Object.values(e.dias), faltas = dias.filter(d => !d.bat.length && /FALTA \[FOLHA\]/.test(d.det)).length, trab = dias.filter(d => d.bat.length).length;
+      if (faltas >= 10 && trab <= 2 && ((e.pis && qtdAfdt[M.pis11(e.pis)]) || 0) < faltas) semBatida.push(e.nome.split(' ').slice(0, 2).join(' '));
+    }
+    if (semBatida.length) avisos.push(`Quase o mês inteiro sem batida no espelho e sem batidas suficientes no AFDT carregado: ${semBatida.join(', ')}. Se são de home office, faltou carregar o AFDT Home Office (selecione os dois arquivos juntos).`);
+    return { itens: lista, motor3, avisos };
+  }
+
+  // AFDT ÚNICO do mês: tudo o que está no espelho simulado e ainda não está no espelho do Fortes.
+  // A data é a de calendário da batida: a do próprio AFDT do app (b.cal) ou, nas batidas geradas pela ferramenta, a ordem no turno.
+  //
+  // VARIAÇÃO DE 1 A 5 MIN (12/2026, decisão do Breno): o gestor costuma informar a batida esquecida num horário redondo
+  // (07:00). Para o AFDT não sair com horários todos redondos, as batidas que o GESTOR informou e que são NOVAS no dia
+  // (e só as terminadas em :00/:15/:30/:45) variam de 1 a 5 min. Regras:
+  //  - nunca em batida do relógio, do app de home office, pré-assinalada, de viagem, de intervalo (regra TI) ou da ferramenta;
+  //  - só em dia que já está dentro da tolerância (sem HE e sem atraso): depois da variação |trabalhado − previsto| continua ≤ 10 min
+  //    (a tolerância do Fortes é POR DIA), ou seja, a variação nunca muda pagamento;
+  //  - a sequência continua crescente e o intervalo nunca fica menor que o original;
+  //  - determinística: o mesmo dia gera sempre o mesmo horário (não muda entre duas gerações do arquivo).
+  const TOL_DIA = 10;
+  const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  function variacoesDia(cod, d) {
+    const out = new Map(), bats = d.bats || [];
+    if (d.situacao !== 'ok' || d.trab == null || !d.prev || d.he || d.at || bats.length % 2) return out;
+    const cand = []; bats.forEach((b, i) => { if (b.origem === 'gestor' && b.novo && b.t % 15 === 0) cand.push(i); });
+    if (!cand.length) return out;
+    const chave = i => `${cod}|${d.num}|${M.fmt(bats[i].t)}`;
+    const mag = cand.map(i => 1 + hash(chave(i)) % 5), sinal = cand.map(i => (hash('s' + chave(i)) & 1) ? 1 : -1);
+    const itv0 = bats.length >= 4 ? bats[2].r - bats[1].r : null;
+    for (let k = 5; k >= 1; k--) {
+      const sh = new Map(); let net = 0;
+      cand.forEach((i, j) => { const s = sinal[j] * Math.min(mag[j], k); sh.set(i, s); net += (i % 2 === 0 ? -s : s); });   // entrada mais tarde = menos trabalho; saída mais tarde = mais
+      if (Math.abs(d.trab + net - d.prev) > TOL_DIA) continue;
+      const r = bats.map((b, i) => b.r + (sh.get(i) || 0));
+      if (r.some((x, i) => i && x <= r[i - 1])) continue;
+      if (cand.some(i => bats[i].t + sh.get(i) < 0 || bats[i].t + sh.get(i) > 1439)) continue;
+      if (itv0 !== null && r[2] - r[1] < itv0) continue;
+      sh.forEach((s, i) => out.set(bats[i], s));
+      return out;
+    }
+    return out;
+  }
+
+  // opts.variar (padrão: sim) · opts.registro: array que recebe {cod, nome, dia, informado, enviado} de cada batida variada
+  function linhasAFDT(sim, espelho, mesRef, opts) {
+    opts = opts || {};
+    const variar = opts.variar !== false;
+    const linhas = new Set(), ult = new Date(mesRef.ano, mesRef.mes, 0).getDate();
+    for (const e of Object.values(sim)) {
+      const pis = (espelho[e.codigo] || {}).pis; if (!pis) continue;
+      for (const d of Object.values(e.dias)) {
+        const vari = variar ? variacoesDia(e.codigo, d) : new Map();
+        for (const b of d.bats) {
+          if (b.origem === 'espelho' || b.origem === 'automática') continue;
+          let dia = d.num + (b.cal !== undefined ? b.cal : (b.r >= 1440 ? 1 : 0)), mes = mesRef.mes, ano = mesRef.ano;
+          if (dia > ult) { dia -= ult; mes++; if (mes > 12) { mes = 1; ano++; } }
+          const t = b.t + (vari.get(b) || 0);
+          if (vari.has(b) && opts.registro) opts.registro.push({ cod: e.codigo, nome: e.nome || (espelho[e.codigo] || {}).nome || '', dia: d.num, informado: M.fmt(b.t), enviado: M.fmt(t) });
+          linhas.add(M.pis11(pis) + dd(dia) + dd(mes) + ano + M.fmt(t).replace(':', ''));
+        }
+      }
+    }
+    return [...linhas];
+  }
+
+  const api = { processar, linhasAFDT };
+  if (node) module.exports = api; else root.Fluxo = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
 </head>
 <body>
 <script>try{document.body.dataset.tema=localStorage.getItem('pontoTema')==='light'?'light':'dark';}catch(e){document.body.dataset.tema='dark';}</script>
@@ -1011,7 +2724,7 @@
         <button class="empresa-btn gblog" id="btn-gblog" onclick="setEmpresa('GBLOG')">GBLOG</button>
       </div>
       <span class="topbar-user">Olá, <strong id="topbar-nome">—</strong></span>
-      <span class="versao-tag">v105</span>
+      <span class="versao-tag">v106</span>
       <button class="btn-ghost" id="btn-tema" onclick="alternarTema()" title="Alternar tema claro/escuro"><i class="ph ph-sun" id="icone-tema" aria-hidden="true"></i><span class="rot-curto" id="rotulo-tema">Claro</span></button>
       <button class="btn-ghost" onclick="trocarMinhaSenha()" title="Trocar minha senha" aria-label="Trocar minha senha"><i class="ph ph-key" aria-hidden="true"></i><span class="rot-curto">Senha</span></button>
       <button class="btn-ghost btn-sair" onclick="doLogout()"><i class="ph ph-sign-out" aria-hidden="true"></i>Sair</button>
@@ -1030,8 +2743,8 @@
     <button class="tab-btn hidden" id="tab-btn-jornadas" onclick="switchTab('jornadas')"><span class="tab-icon"><i class="ph ph-calendar-blank" aria-hidden="true"></i></span><span class="tab-label">Jornadas</span><span class="tab-tooltip">Jornadas</span></button>
     <button class="tab-btn hidden" id="tab-btn-cadastros" onclick="switchTab('cadastros')"><span class="tab-icon"><i class="ph ph-users" aria-hidden="true"></i></span><span class="tab-label">Cadastros</span><span class="tab-tooltip">Cadastros</span></button>
     <button class="tab-btn hidden" id="tab-btn-validacao" onclick="switchTab('validacao')"><span class="tab-icon"><i class="ph ph-seal-check" aria-hidden="true"></i></span><span class="tab-label">Validação &amp; AFDT</span><span class="tab-tooltip">Validação &amp; AFDT</span></button>
+    <button class="tab-btn hidden" id="tab-btn-fechamento" onclick="switchTab('fechamento')"><span class="tab-icon"><i class="ph ph-calculator" aria-hidden="true"></i></span><span class="tab-label">Fechamento</span><span class="tab-tooltip">Fechamento</span></button>
     <button class="tab-btn hidden" id="tab-btn-auditoria" onclick="switchTab('auditoria')"><span class="tab-icon"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></span><span class="tab-label">Auditoria</span><span class="tab-tooltip">Auditoria</span></button>
-    <button class="tab-btn hidden" id="tab-btn-fechamento" onclick="window.open('fechamento/', '_blank')"><span class="tab-icon"><i class="ph ph-calculator" aria-hidden="true"></i></span><span class="tab-label">Fechamento</span><span class="tab-tooltip">Fechamento</span></button>
     <button class="tab-btn hidden" id="tab-btn-robo" onclick="window.open('https://github.com/Gbex-RH/ponto-rh-automacao/actions/workflows/processar_ponto.yml', '_blank', 'noopener')"><span class="tab-icon"><i class="ph ph-robot" aria-hidden="true"></i></span><span class="tab-label">Rodar robô</span><span class="tab-tooltip">Rodar robô (abre o GitHub: Run workflow)</span></button>
     <button class="tab-btn hidden" id="tab-btn-relogio" onclick="switchTab('relogio')"><span class="tab-icon"><i class="ph ph-clock" aria-hidden="true"></i></span><span class="tab-label">Bater Ponto</span><span class="tab-tooltip">Bater Ponto</span></button>
     <button class="tab-btn hidden" id="tab-btn-batidas" onclick="switchTab('batidas')"><span class="tab-icon"><i class="ph ph-clipboard-text" aria-hidden="true"></i></span><span class="tab-label">Meus Lançamentos (HO)</span><span class="tab-tooltip">Meus Lançamentos (HO)</span></button>
@@ -1487,6 +3200,151 @@
         </div>
       </div>
 
+    </div>
+  </div>
+
+  <!-- ─── TAB: FECHAMENTO (v106 — antes era uma página separada em fechamento/) ─── -->
+  <div class="tab-content" id="tab-fechamento">
+    <div class="main fx" id="fx-raiz">
+
+      <div class="card">
+        <div class="card-title"><span class="dot"></span> Fechamento do mês</div>
+        <p class="fx-mudo fx-intro">Envie o espelho do Fortes com tudo como está, <b>antes</b> de importar ou corrigir qualquer coisa.
+          As respostas dos gestores e as batidas do home office são lidas do próprio app, na hora de processar. Os arquivos ficam só neste computador.</p>
+
+        <div class="fx-contexto">
+          <div class="fx-campo">Empresa
+            <span class="fx-emp"><b id="fx-empresa">GBEX</b> <small>(troque no topo)</small></span>
+          </div>
+          <label class="fx-campo" for="fx-filial">Filial (regra de hora extra) *
+            <select id="fx-filial">
+              <option value="">Escolha a filial…</option>
+              <option value="REC">REC — até 2h 50%, excedente 70% (motorista 75%)</option>
+              <option value="ARU">ARU — até 2h 50%, excedente 100%</option>
+              <option value="THE">THE — 60% fixo</option>
+              <option value="NAT">NAT — 50% (domingo 100%)</option>
+              <option value="MOS">MOS — 50% (domingo 100%)</option>
+              <option value="FOR">FOR — 50% fixo</option>
+              <option value="SOB">SOB — 50% fixo</option>
+              <option value="MCZ">MCZ — 50% fixo</option>
+              <option value="JPA">JPA — 50% fixo</option>
+              <option value="SLU">SLU — 50% fixo</option>
+              <option value="JUA">JUA — 50% fixo</option>
+              <option value="PAR">PAR — 50% fixo</option>
+              <option value="BAY">BAY — 50% fixo</option>
+              <option value="MTZ">MTZ — 50% fixo</option>
+              <option value="OUTRA">Outra — 50% fixo</option>
+            </select>
+          </label>
+          <label class="fx-campo fx-ign" for="fx-ign">Ignorar matrículas
+            <input type="text" id="fx-ign" placeholder="ex.: 001760, 001772" autocomplete="off">
+          </label>
+          <label class="fx-check"><input type="checkbox" id="fx-demit" checked> Desconsiderar demitidos (com rescisão no espelho)</label>
+        </div>
+        <div class="fx-ok" id="fx-ok-demit"></div>
+
+        <div class="fx-arquivos">
+          <div class="fx-arq">
+            <div class="fx-arq-tit">Espelho de ponto (PDF) <span class="fx-obrig">obrigatório</span></div>
+            <div class="fx-mudo">Fortes Ponto, leiaute detalhado, filial inteira</div>
+            <label class="fx-escolher"><input type="file" id="fx-f-espelho" accept=".pdf,application/pdf"><i class="ph ph-file-pdf" aria-hidden="true"></i> <span>Escolher arquivo</span></label>
+            <div class="fx-ok" id="fx-ok-espelho"></div>
+          </div>
+          <div class="fx-arq">
+            <div class="fx-arq-tit">Backup do Fortes Ponto (.zip) <span class="fx-reco">recomendado</span></div>
+            <div class="fx-mudo">Separa batida do relógio de batida incluída à mão; traz folgas e escalas (~30 s)</div>
+            <label class="fx-escolher"><input type="file" id="fx-f-bkp" accept=".zip"><i class="ph ph-file-zip" aria-hidden="true"></i> <span>Escolher arquivo</span></label>
+            <div class="fx-ok" id="fx-ok-bkp"></div>
+          </div>
+          <div class="fx-arq" id="fx-arq-traf" hidden>
+            <div class="fx-arq-tit">Planilha de viagens do tráfego</div>
+            <div class="fx-mudo">Esta filial tem motorista: envie a planilha do mês (.xlsb)</div>
+            <label class="fx-escolher"><input type="file" id="fx-f-traf" accept=".xlsb,.xlsx"><i class="ph ph-truck" aria-hidden="true"></i> <span>Escolher arquivo</span></label>
+            <div class="fx-ok" id="fx-ok-traf"></div>
+          </div>
+          <div class="fx-arq" id="fx-arq-apoio" hidden>
+            <div class="fx-arq-tit">Apoio de atestados (.json)</div>
+            <div class="fx-mudo">Gerado por apoio_atestados.py — avisa quem mandou atestado por e-mail</div>
+            <label class="fx-escolher"><input type="file" id="fx-f-apoio" accept=".json"><i class="ph ph-first-aid-kit" aria-hidden="true"></i> <span>Escolher arquivo</span></label>
+            <div class="fx-ok" id="fx-ok-apoio"></div>
+          </div>
+        </div>
+
+        <div class="fx-app" id="fx-app"><i class="ph ph-database" aria-hidden="true"></i> <span id="fx-app-txt">Lançamentos dos gestores e home office: lidos do app ao processar.</span></div>
+        <div class="fx-aviso fx-aviso-erro" id="fx-bloqueio" role="alert" hidden></div>
+
+        <div class="fx-acao">
+          <button type="button" class="fx-btn fx-btn-pri" id="fx-processar" disabled><i class="ph ph-play" aria-hidden="true"></i> Processar</button>
+          <span class="fx-status" id="fx-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <details class="card fx-sec" id="fx-box-ti">
+        <summary>Intervalos de sábado/domingo e janta (mesmas regras do site da TI)</summary>
+        <div class="fx-barra">
+          <label class="fx-escolher fx-escolher-p"><input type="file" id="fx-f-ti" accept=".txt"><span>AFDT completo do Fortes (com cabeçalho)</span></label>
+          <label class="fx-campo-l">Qtde batidas <select id="fx-ti-qtd"><option value="par" selected>Par</option><option value="impar">Ímpar</option><option value="todas">Todas</option></select></label>
+          <label class="fx-campo-l">Período <select id="fx-ti-per"><option value="Manhã" selected>Manhã</option><option value="Tarde">Tarde</option><option value="Noite">Noite</option><option value="todos">Todos</option></select></label>
+          <label class="fx-check"><input type="checkbox" id="fx-ti-so" checked> Só com correção</label>
+        </div>
+        <div class="fx-ok" id="fx-ok-ti"></div>
+        <div class="fx-barra" id="fx-ti-acoes" hidden>
+          <button type="button" class="fx-btn" id="fx-ti-todos">Marcar todos</button><button type="button" class="fx-btn" id="fx-ti-nenhum">Desmarcar todos</button>
+          <span class="fx-esp"></span><button type="button" class="fx-btn fx-btn-pri" id="fx-ti-gerar"><i class="ph ph-download-simple" aria-hidden="true"></i> Gerar TXT (AFDT tratado)</button>
+        </div>
+        <div class="fx-legenda">Legenda: <span class="fx-b-o">original</span> · <span class="fx-b-i">incluída</span> · <span class="fx-b-p">automática</span>. As caixas começam desmarcadas: marque só o que aprovar.</div>
+        <div class="fx-rolagem" id="fx-ti-caixa" hidden><table class="fx-tab">
+          <thead><tr><th>PIS / Funcionário</th><th>Data</th><th>E01</th><th>S01</th><th>E02</th><th>S02</th><th>E03</th><th>S03</th><th>E04</th><th>S04</th><th>Horas</th><th>Batidas</th><th>Turno</th><th>Correções sugeridas</th><th>Aprovar</th></tr></thead>
+          <tbody id="fx-ti-body"></tbody></table></div>
+      </details>
+
+      <div id="fx-resultado" hidden>
+        <div class="fx-aviso" id="fx-aviso" role="status" aria-live="polite" hidden></div>
+        <div class="fx-resumo" id="fx-resumo" role="group" aria-label="Grupos"></div>
+        <div class="fx-barra">
+          <input type="search" id="fx-busca" placeholder="Pesquisar nome, matrícula, texto…" autocomplete="off">
+          <button type="button" class="fx-btn" id="fx-todos">Marcar todos</button>
+          <button type="button" class="fx-btn" id="fx-nenhum">Desmarcar todos</button>
+          <span class="fx-esp"></span>
+          <button type="button" class="fx-btn" id="fx-b-escala"><i class="ph ph-calendar" aria-hidden="true"></i> Escala do mês (.txt)</button>
+          <button type="button" class="fx-btn" id="fx-b-afdt"><i class="ph ph-file-text" aria-hidden="true"></i> AFDT do mês (.txt)</button>
+          <button type="button" class="fx-btn" id="fx-b-excel"><i class="ph ph-microsoft-excel-logo" aria-hidden="true"></i> Planilha de pendências (.xlsx)</button>
+          <button type="button" class="fx-btn fx-btn-ok" id="fx-b-zip"><i class="ph ph-package" aria-hidden="true"></i> Baixar tudo (.zip)</button>
+        </div>
+
+        <details class="card fx-sec" id="fx-box-mot" hidden><summary>Motoristas — Movimento 3 (tempo de espera)</summary>
+          <div class="fx-barra">
+            <label class="fx-campo-l">Salário base <input type="number" id="fx-sal" value="3166.34" step="0.01"></label>
+            <label class="fx-campo-l">Motoristas sem viagem no mês (opcional) <input type="text" id="fx-motextra" placeholder="matrículas"></label>
+            <button type="button" class="fx-btn" id="fx-b-mov3"><i class="ph ph-download-simple" aria-hidden="true"></i> Baixar planilha do Movimento 3</button>
+          </div>
+          <div class="fx-mudo" id="fx-mot-resumo"></div>
+        </details>
+
+        <details class="card fx-sec" id="fx-box-sim" open>
+          <summary>Espelho simulado — como o ponto deve ficar depois de importar e corrigir</summary>
+          <div class="fx-barra">
+            <input type="search" id="fx-sim-busca" placeholder="Nome ou matrícula" autocomplete="off">
+            <label class="fx-check"><input type="checkbox" id="fx-sim-so" checked> Só dias que mudam ou ainda têm pendência</label>
+            <span class="fx-mudo" id="fx-sim-resumo"></span>
+          </div>
+          <div class="fx-legenda">Batidas: <b>normal</b> espelho · <span class="fx-b-i">azul</span> gestor/home office/ferramenta · <span class="fx-b-p">cinza</span> automática (pré-assinalada). Cálculo com tolerância de 10 min; o oficial continua sendo o do Fortes.</div>
+          <div class="fx-rolagem"><table class="fx-tab">
+            <thead><tr><th>Matrícula / Nome</th><th>Dia</th><th>Espelho hoje</th><th>Como deve ficar</th><th>Escala</th><th>Prev.</th><th>Trab.</th><th>H.Extra</th><th>AT/SA</th><th>Situação</th></tr></thead>
+            <tbody id="fx-sim-body"></tbody></table></div>
+          <div class="fx-barra fx-conf">
+            <b>Conferência:</b> depois de importar tudo, envie o espelho NOVO do Fortes
+            <label class="fx-escolher fx-escolher-p"><input type="file" id="fx-f-conf" accept=".pdf,application/pdf"><span>Escolher espelho novo</span></label>
+            <span class="fx-ok" id="fx-ok-conf"></span>
+          </div>
+          <div id="fx-conf-res"></div>
+        </details>
+
+        <div class="fx-rolagem fx-itens"><table class="fx-tab">
+          <thead><tr><th>Aprovar</th><th>Grupo</th><th>Matrícula / Nome</th><th>Dia</th><th>Espelho hoje</th><th>Situação</th><th>O que fazer</th></tr></thead>
+          <tbody id="fx-tbody"></tbody>
+        </table></div>
+      </div>
     </div>
   </div>
 
@@ -1949,6 +3807,7 @@ function limparSessaoEmMemoria() {   // tudo que um usuário carregou e o próxi
   esvaziarObj(JORNADAS); esvaziarObj(JORNADA_FUNC);
   JE.estados = {}; JE.opcoes = {}; JE.pedidos = {}; JE.st = null; E42_OPCOES = {};
   if (typeof vfResetar === 'function') vfResetar();
+  if (typeof fxResetar === 'function') fxResetar();
   const b = document.getElementById('cad-bloqueio'); if (b) b.remove();
 }
 function recarregarPagina() { location.reload(); }   // ponto único (os testes substituem)
@@ -2687,6 +4546,7 @@ function switchTab(tab) {
   if (tab === 'pendencias') carregarPendencias();
   if (tab === 'lancamento') { setTimeout(() => document.getElementById('f-matricula').focus(), 50); }
   if (tab === 'auditoria') initAuditoria();
+  if (tab === 'fechamento') fxAbrir();
   if (tab === 'relogio') hoInitRelogio();
   if (tab === 'batidas') hoRenderBatidasMes();
   if (tab === 'jornadas') initJornadas();
@@ -8260,6 +10120,401 @@ function audBaixarRelatorio() {
   showToast('✅ Relatório baixado.', 'success');
 }
 
+</script>
+<script>
+// ─────────────────────────────────────────────
+//  FECHAMENTO (v106) — a ferramenta que era a página separada fechamento/ agora é uma aba do app.
+//  As regras são as MESMAS (módulos Motor/Fluxo/Simulacao... de AUTOMATIZAR PONTO/ferramenta, juntados
+//  por v106_partes/montar_modulos.js). O que mudou é a ENTRADA:
+//   - "Respostas dos gestores (Excel)" e "AFDT do app (.txt)" não são mais enviados: são lidos do banco
+//     na hora de processar (/registros e /batidas_homeoffice), no MESMO formato que o Excel da Validação
+//     e o AFDT do app tinham (valRegistroParaLinha / dataRealBatida) — só a empresa ativa e só quem está
+//     no espelho;
+//   - "Batida Inexistente" saiu (o espelho e o backup já mostram o que falta);
+//   - viagens do tráfego só aparece quando o espelho tem motorista no cadastro;
+//   - apoio de atestados só para o admin Breno.
+//  Nada aqui grava no banco: só lê e baixa arquivos.
+// ─────────────────────────────────────────────
+const FX = (() => {
+  const $ = id => document.getElementById(id);
+  const dd = n => String(n).padStart(2, '0');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
+  const st = { dados: {}, itens: [], filtroCat: null, mesRef: null, motor3: null, sim: null, ti: null, empresa: null, processando: false, ligado: false, seq: 0 };
+
+  const ehBreno = () => !!(currentUser && currentUser.filiais === null && /^BRENO(?:\s|$)/i.test(currentUser.nome || ''));
+  const codApp = cod => (currentEmpresa === 'GBLOG' ? 'GBLOG_' : '') + cod;
+  const status = (txt) => { const s = $('fx-status'); if (s) s.textContent = txt || ''; };
+  const aviso = (txt) => { const a = $('fx-aviso'); if (!a) return; a.textContent = txt || ''; a.hidden = !txt; };
+  const okTxt = (id, txt, erro) => { const el = $(id); if (!el) return; el.textContent = txt || ''; el.classList.toggle('fx-erro', !!erro); };
+
+  async function lerPdf(file) {
+    await audCarregarPdfJs();
+    const doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+    const pages = [];
+    for (let i = 1; i <= doc.numPages; i++) {
+      status(`Lendo ${file.name}: página ${i} de ${doc.numPages}…`);
+      const c = await (await doc.getPage(i)).getTextContent();
+      pages.push(c.items.map(it => ({ str: it.str, x: it.transform[4], y: it.transform[5], w: it.width })));
+    }
+    status('');
+    return pages;
+  }
+  function carregarScript(url, global) {
+    if (window[global]) return Promise.resolve();
+    return new Promise((ok, erro) => {
+      const s = document.createElement('script'); s.src = url;
+      s.onload = () => ok(); s.onerror = () => erro(new Error('Não foi possível carregar uma biblioteca da internet. Verifique a conexão.'));
+      document.head.appendChild(s);
+    });
+  }
+
+  const demitidos = () => Object.values(st.dados.espelho || {}).filter(e => e.rescisao).map(e => e.codigo);
+  const ignorar = () => {
+    const lista = $('fx-ign').value.split(/[\s,;]+/).filter(Boolean).map(s => s.padStart(6, '0'));
+    return $('fx-demit').checked ? lista.concat(demitidos()) : lista;
+  };
+
+  // ── conferências depois do espelho: empresa certa? tem motorista? ──
+  // Matrículas se repetem entre GBEX e GBLOG: o PIS do espelho diz de qual empresa ele é.
+  function conferirEmpresa() {
+    const esp = st.dados.espelho; if (!esp) return '';
+    let atual = 0, outra = 0;
+    const outraEmp = currentEmpresa === 'GBLOG' ? 'GBEX' : 'GBLOG';
+    for (const e of Object.values(esp)) {
+      if (!e.pis) continue;
+      const p = Motor.pis11(e.pis);
+      const fa = buscarFunc(e.codigo, currentEmpresa), fo = buscarFunc(e.codigo, outraEmp);
+      if (fa && fa.pis && Motor.pis11(fa.pis) === p) atual++;
+      if (fo && fo.pis && Motor.pis11(fo.pis) === p) outra++;
+    }
+    if (outra > atual) return `Este espelho parece ser da ${outraEmp} (${outra} empregado(s) com o PIS igual ao cadastro da ${outraEmp} e ${atual} da ${currentEmpresa}). Troque a empresa no topo da tela antes de processar.`;
+    return '';
+  }
+  function temMotorista() {
+    // cargo do próprio espelho (o Fortes imprime) ou, se faltar, o do cadastro do app
+    return Object.values(st.dados.espelho || {}).some(e => { const f = buscarFunc(e.codigo, currentEmpresa); return /MOTORISTA/i.test(e.cargo || (f && f.cargo) || ''); });
+  }
+  function atualizarTela() {
+    $('fx-empresa').textContent = currentEmpresa;
+    $('fx-arq-apoio').hidden = !ehBreno();
+    if (!ehBreno()) { st.dados.apoio = null; $('fx-f-apoio').value = ''; okTxt('fx-ok-apoio', ''); }
+    const mot = !!st.dados.espelho && (temMotorista() || !!st.dados.viagens);
+    $('fx-arq-traf').hidden = !mot;
+    const bloq = conferirEmpresa(), b = $('fx-bloqueio');
+    b.textContent = bloq; b.hidden = !bloq;
+    $('fx-processar').disabled = st.processando || !st.dados.espelho || !$('fx-filial').value || !!bloq;
+    const m = st.mesRef;
+    $('fx-app-txt').textContent = st.dados.espelho
+      ? `Lançamentos dos gestores e batidas do home office da ${currentEmpresa} em ${dd(m.mes)}/${m.ano}: lidos do app ao processar (só de quem está no espelho).`
+      : 'Lançamentos dos gestores e home office: lidos do app ao processar.';
+  }
+
+  // ── leitura do app: o mesmo conteúdo do Excel da Validação e do AFDT do app ──
+  async function lerDoApp() {
+    const esp = st.dados.espelho, m = st.mesRef, emp = currentEmpresa, mes = `${m.ano}-${dd(m.mes)}`;
+    const cods = new Set(Object.keys(esp));
+    const all = await storageGet(STORAGE_KEY) || [];            // sem cache: o retrato de agora
+    const regs = all.filter(r => r && r.id && r.data && String(r.data).startsWith(mes) && (r.empresa || 'GBEX') === emp && cods.has(pCod(r.codigo)));
+    regs.sort((a, b) => a.data.localeCompare(b.data) || String(a.nome || '').localeCompare(String(b.nome || '')) || String(a.entrada || a.saida || '').localeCompare(String(b.entrada || b.saida || '')));
+    // respostas: mesmas abas e colunas do Excel da Validação
+    const abas = {};
+    VAL_TIPOS_EXPORT.forEach(t => {
+      abas[t.aba] = [VAL_COLUNAS_EXPORT.slice()].concat(regs.filter(r => r.tipo === t.tipo).map(r => { const l = valRegistroParaLinha(r); return VAL_COLUNAS_EXPORT.map(c => l[c] == null ? '' : String(l[c])); }));
+    });
+    const validacao = Motor.lerValidacao(abas);
+    // batidas: as linhas que o AFDT do app teria (PIS do cadastro + data real da batida)
+    const pisApp = cod => { const f = buscarFunc(cod, emp); return f && f.pis ? String(f.pis).replace(/\D/g, '') : ''; };
+    const linhasG = new Set(), linhasH = new Set(), semPis = new Set(), pisDif = new Set();
+    const conferePis = (cod, pis) => {
+      const e = esp[pCod(cod)]; if (!pis) { semPis.add(pCod(cod)); return false; }
+      if (e && e.pis && Motor.pis11(e.pis) !== Motor.pis11(pis)) pisDif.add(pCod(cod));
+      return true;
+    };
+    for (const r of regs) {
+      if (r.tipo !== 'lancamento') continue;
+      const pis = pisApp(r.codigo);
+      const horas = [[r.entrada, false], [r.saida, true]].filter(([h]) => HORA.test(h || ''));
+      if (!horas.length || !conferePis(r.codigo, pis)) continue;
+      horas.forEach(([h, saida]) => { const [a, mm, d] = dataRealBatida(r, h, saida).split('-'); linhasG.add(pis.padStart(11, '0') + d + mm + a + h.replace(':', '')); });
+    }
+    const lista = (await hoListaComEx()).filter(f => (f.empresa || (String(f.codigo).startsWith('GBLOG_') ? 'GBLOG' : 'GBEX')) === emp && cods.has(pCod(f.codigo)));
+    let batHO = 0;
+    for (const f of lista) {
+      const res = await fbReq(HO_NODE + '/' + f.codigo, 'GET');
+      const bats = Object.values((await res.json()) || {}).filter(v => v && String(v.data || '').startsWith(mes) && HORA.test(v.hora || ''));
+      if (!bats.length) continue;
+      const pis = pisApp(f.codigo);
+      if (!conferePis(f.codigo, pis)) continue;
+      bats.forEach(v => { const [a, mm, d] = v.data.split('-'); linhasH.add(pis.padStart(11, '0') + d + mm + a + v.hora.replace(':', '')); batHO++; });
+    }
+    const afdt = Motor.lerAFDT([...linhasG].join('\n'), 'gestor').concat(Motor.lerAFDT([...linhasH].join('\n'), 'HO'));
+    return { validacao, afdt, nRegs: regs.length, nG: linhasG.size, nH: linhasH.size, semPis: [...semPis], pisDif: [...pisDif] };
+  }
+
+  async function processar() {
+    if (st.processando || !st.dados.espelho) return;
+    const bloq = conferirEmpresa(); if (bloq) { atualizarTela(); return; }
+    st.processando = true; const seq = ++st.seq;
+    const b = $('fx-processar'); b.disabled = true; b.setAttribute('aria-busy', 'true');
+    status('Lendo os lançamentos e o home office no app…');
+    try {
+      const app = await lerDoApp();
+      if (seq !== st.seq) return;
+      st.dados.validacao = app.validacao; st.dados.afdt = app.afdt;
+      status('Processando…');
+      await new Promise(r => setTimeout(r, 0));
+      const r = Fluxo.processar(st.dados, { filial: $('fx-filial').value, ignorar: ignorar(), mesRef: st.mesRef });
+      st.itens = r.itens; st.motor3 = r.motor3; st.empresa = currentEmpresa;
+      atualizarSimulacao();
+      $('fx-box-mot').hidden = !st.motor3;
+      if (st.motor3) $('fx-mot-resumo').textContent = st.motor3.espera.map(m => `${m.nome}: ${Motor.dur(m.carga + m.posto)}`).join(' · ');
+      st.filtroCat = null; $('fx-resultado').hidden = false; render();
+      // avisos da ferramenta que falavam dos arquivos que não existem mais (Excel/AFDT do app) foram adaptados
+      const av = r.avisos.filter(x => !/Excel/.test(x)).map(x => x
+        .replace(/sem batidas suficientes no AFDT carregado/, 'sem batidas suficientes no app')
+        .replace(/Se são de home office, faltou carregar o AFDT Home Office \(selecione os dois arquivos juntos\)\./, 'Se são de home office, confira as batidas deles em Meus Lançamentos → Home office.')
+        .replace(/batida\(s\) do AFDT\./, 'batida(s) do app.'));
+      if (app.semPis.length) av.push(`${app.semPis.length} empregado(s) com lançamento ou batida no app e SEM PIS no cadastro (matrícula ${app.semPis.join(', ')}): essas batidas ficaram de fora. Corrija o PIS em Cadastros e processe de novo.`);
+      if (app.pisDif.length) av.push(`${app.pisDif.length} empregado(s) com PIS diferente no app e no espelho (matrícula ${app.pisDif.join(', ')}): as batidas do app deles não casam com o espelho. Confira em Cadastros → Jornadas e PIS.`);
+      aviso(av.map(x => '⚠ ' + x).join('\n'));
+      const h = new Date();
+      status(`✓ ${st.itens.length} itens · do app: ${app.nRegs} lançamento(s), ${app.nG} batida(s) dos gestores e ${app.nH} do home office (lidos às ${dd(h.getHours())}:${dd(h.getMinutes())}).`);
+    } catch (e) {
+      console.error(e);
+      if (seq === st.seq) { limparResultado(); status('⚠ Não foi possível processar: ' + (e && e.message ? e.message : e) + '\nNada foi gravado. Tente de novo.'); }
+    } finally {
+      if (seq === st.seq) { st.processando = false; b.removeAttribute('aria-busy'); atualizarTela(); }
+    }
+  }
+
+  function render() {
+    const cats = Object.values(Motor.CAT);
+    $('fx-resumo').innerHTML = cats.map(c => `<button type="button" class="g${c[0]}" data-c="${esc(c)}" aria-pressed="${st.filtroCat === c}"><b>${st.itens.filter(x => x.cat === c).length}</b>${esc(c)}</button>`).join('');
+    [...$('fx-resumo').children].forEach(el => el.onclick = () => { st.filtroCat = st.filtroCat === el.dataset.c ? null : el.dataset.c; render(); });
+    const q = $('fx-busca').value.toLowerCase();
+    $('fx-tbody').innerHTML = st.itens.filter(it => (!st.filtroCat || it.cat === st.filtroCat) && (!q || JSON.stringify(it).toLowerCase().includes(q))).map(it => `
+      <tr class="c${it.cat[0]}">
+        <td class="fx-c"><input type="checkbox" data-id="${it.id}" aria-label="Aprovar" ${it.ok ? 'checked' : ''}></td>
+        <td>${esc(it.cat.slice(3))}</td>
+        <td>${esc(it.cod)}<br><small>${esc(it.nome)}</small></td>
+        <td class="fx-mono">${it.dia ? dd(it.dia) + ' ' + esc(it.sem) : 'mês'}</td>
+        <td class="fx-mono">${esc(it.espelho)}<br><small>${esc(it.det)}</small>${it.nums ? `<br><small>${esc(it.nums)}</small>` : ''}</td>
+        <td>${esc(it.tipo)}${it.gestor ? `<div class="fx-gestor">Gestor: ${esc(it.gestor)}</div>` : ''}</td>
+        <td>${esc(it.acao)}</td>
+      </tr>`).join('');
+    document.querySelectorAll('#fx-tbody input[type=checkbox]').forEach(cb => cb.onchange = () => { st.itens[cb.dataset.id].ok = cb.checked; atualizarSimulacao(); });
+  }
+
+  function baixar(nome, conteudo, tipo = 'text/plain') {
+    const a = document.createElement('a'); const url = URL.createObjectURL(new Blob([conteudo], { type: tipo }));
+    a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+  const XLSX_T = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  const sufixo = () => `${dd(st.mesRef.mes)}_${st.mesRef.ano}_${$('fx-filial').value}`;
+  const instrEscala = () => `Escala única do mês (trabalho e folga juntos).\nNo Fortes: excluir a escala do mês que já existir e importar esta com Data Inicial 01/${dd(st.mesRef.mes)}/${st.mesRef.ano}.\nDepois marcar os intervalos (S1/E2) das escalas de trabalho.`;
+  function gerarEscala() { const sel = st.itens.filter(i => i.ok && i.escala); return sel.length ? { nome: `ESCALA_${sufixo()}.txt`, dados: Motor.arquivoEscala(sel) } : null; }
+  // AFDT ÚNICO do mês: tudo o que está no espelho simulado e ainda não está no espelho do Fortes
+  // (batidas do gestor e do home office + as que a ferramenta gerou), já sem as que não devem entrar.
+  function gerarAFDT() {
+    if (!st.sim) return null;
+    const linhas = Fluxo.linhasAFDT(st.sim, st.dados.espelho, st.mesRef);
+    return linhas.length ? { nome: `AFDT_${sufixo()}.txt`, dados: linhas.join('\r\n') + '\r\n' } : null;
+  }
+  function gerarPendencias() {
+    const wb = XLSX.utils.book_new();
+    for (const c of Object.values(Motor.CAT)) {
+      const rows = st.itens.filter(i => i.cat === c).map(i => ({ 'Matrícula': i.cod, Nome: i.nome, Dia: i.dia ? dd(i.dia) : 'mês', Semana: i.sem,
+        'Espelho hoje': i.espelho, Detalhe: i.det, 'Números': i.nums || '', 'Situação': i.tipo, 'Resposta do gestor': i.gestor, 'O que fazer': i.acao, Feito: '' }));
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows.length ? rows : [{ 'Matrícula': '— nada —' }]), c.replace(/[^\w ]/g, '').slice(0, 30));
+    }
+    // batidas do gestor que receberam variação de 1 a 5 min no AFDT (horário informado × horário enviado)
+    if (st.sim) {
+      const reg = []; Fluxo.linhasAFDT(st.sim, st.dados.espelho, st.mesRef, { registro: reg });
+      const rows = reg.map(r => ({ 'Matrícula': r.cod, Nome: r.nome, Dia: dd(r.dia), 'Horário informado pelo gestor': r.informado, 'Horário no AFDT': r.enviado, Motivo: 'Inclusão pelo DP por esquecimento — variação de 1 a 5 min dentro da tolerância' }));
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows.length ? rows : [{ 'Matrícula': '— nenhuma —' }]), 'Variacoes AFDT');
+    }
+    return { nome: `PENDENCIAS_${sufixo()}.xlsx`, dados: new Uint8Array(XLSX.write(wb, { type: 'array', bookType: 'xlsx' })) };
+  }
+  async function gerarMov3() {
+    if (!st.motor3) return null;
+    await carregarScript('https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js', 'ExcelJS');
+    const espera = {}; st.motor3.espera.forEach(m => espera[m.nome] = m);
+    const lista = st.motor3.espera.map(m => ({ nome: m.nome, codigo: m.codigo }));
+    for (const c of $('fx-motextra').value.split(/[\s,;]+/).filter(Boolean)) {
+      const e = st.dados.espelho[c.padStart(6, '0')]; if (e && !lista.some(l => l.codigo === e.codigo)) lista.push({ nome: e.nome, codigo: e.codigo });
+    }
+    const r = await Planilhas.movimento3(window.ExcelJS, { filial: $('fx-filial').value, ...st.mesRef, salario: +$('fx-sal').value, lista, espera });
+    return { nome: r.nome, dados: new Uint8Array(r.buffer) };
+  }
+  function gerarTI() { if (!st.ti) return null; const t = LeitorTI.gerarTratado(st.ti.jornadas); return t ? { nome: LeitorTI.nomeArquivo(st.ti.cab, $('fx-filial').value || 'OUTRA'), dados: t } : null; }
+
+  // ── TI: intervalos de sábado/domingo e janta ──
+  const pisNome = () => { const m = {}; for (const e of Object.values(st.dados.espelho || {})) if (e.pis) m[e.pis.slice(-11)] = e; return m; };
+  function tiVisiveis() {
+    const q = $('fx-ti-qtd').value, p = $('fx-ti-per').value, so = $('fx-ti-so').checked, ign = new Set(ignorar()), pn = pisNome();
+    return st.ti.jornadas.filter(j => (q === 'todas' || (q === 'par') === (j.bat.length % 2 === 0)) && (p === 'todos' || j.turno === p)
+      && (!so || j.correcoes.length) && !(pn[j.pis.slice(-11)] && ign.has(pn[j.pis.slice(-11)].codigo)));
+  }
+  function renderTI() {
+    const pn = pisNome(), cls = { O: 'fx-b-o', I: 'fx-b-i', P: 'fx-b-p' };
+    $('fx-ti-body').innerHTML = tiVisiveis().map(j => { const i = st.ti.jornadas.indexOf(j), e = pn[j.pis.slice(-11)];
+      const cel = Array.from({ length: 8 }, (_, k) => { const b = j.bat[k]; return `<td class="fx-mono ${b ? cls[b.fonte] || 'fx-b-x' : ''}">${b ? Motor.fmt(b.h) : ''}</td>`; }).join('');
+      return `<tr><td class="fx-mono">${esc(j.pis)}${e ? `<br><small>${esc(e.codigo)} ${esc(e.nome)}</small>` : ''}</td><td class="fx-mono">${j.data.slice(0, 2)}/${j.data.slice(2, 4)} ${esc(j.sem)}</td>${cel}
+        <td><b>${Motor.dur(j.trab)}</b></td><td>${j.bat.length}</td><td>${esc(j.turno)}</td><td>${esc(j.correcoes.map(c => c.h).join(' ; '))}</td>
+        <td class="fx-c">${j.correcoes.length ? `<input type="checkbox" data-ti="${i}" aria-label="Aprovar" ${j.aprovado ? 'checked' : ''}>` : ''}</td></tr>`; }).join('');
+    document.querySelectorAll('#fx-ti-body [data-ti]').forEach(cb => cb.onchange = () => st.ti.jornadas[cb.dataset.ti].aprovado = cb.checked);
+  }
+
+  // ── espelho simulado ──
+  function atualizarSimulacao() {
+    if (!st.dados.espelho) return;
+    st.sim = Simulacao.simular({ espelho: st.dados.espelho, itens: st.itens.filter(i => i.ok), afdt: st.dados.afdt || [], ignorar: ignorar() });
+    renderSim();
+  }
+  function renderSim() {
+    if (!st.sim) return;
+    const q = $('fx-sim-busca').value.toLowerCase(), so = $('fx-sim-so').checked;
+    const cor = o => o === 'espelho' ? '' : o === 'automática' ? 'fx-b-p' : 'fx-b-i';
+    const linhas = []; let n = 0, pend = 0;
+    for (const e of Object.values(st.sim)) {
+      if (q && !(e.codigo + ' ' + e.nome).toLowerCase().includes(q)) continue;
+      for (const d of Object.values(e.dias)) {
+        const pendente = d.situacao === 'batida faltando';
+        if (pendente) pend++;
+        if (so && !d.mudou && !pendente) continue;
+        n++;
+        const dep = d.bats.map(b => `<span class="${cor(b.origem)}" title="${esc(b.origem)}">${Motor.fmt(b.t)}</span>`).join(' ');
+        const sit = pendente ? '<span class="fx-falta">batida faltando</span>' : esc(d.situacao);
+        linhas.push(`<tr><td>${esc(e.codigo)}<br><small>${esc(e.nome)}</small></td><td class="fx-mono">${dd(d.num)} ${esc(d.sem)}</td>
+          <td class="fx-mono">${esc(d.antes)}<br><small>${esc(d.det)}</small></td><td class="fx-mono">${dep}</td><td class="fx-mono"><small>${esc(d.escala)}</small></td>
+          <td>${Motor.dur(d.prev)}</td><td>${d.trab === null ? '—' : Motor.dur(d.trab)}</td><td>${d.he ? Motor.dur(d.he) : ''}</td><td>${d.at ? Motor.dur(d.at) : ''}</td><td>${sit}</td></tr>`);
+      }
+    }
+    $('fx-sim-body').innerHTML = linhas.join('');
+    $('fx-sim-resumo').textContent = `${n} dia(s) listados · ${pend} ainda com batida faltando`;
+  }
+
+  // ── limpa resultado (troca de espelho, de empresa ou de usuário) ──
+  function limparResultado() {
+    st.itens = []; st.motor3 = null; st.sim = null; st.filtroCat = null; st.empresa = null;
+    $('fx-resultado').hidden = true; aviso(''); $('fx-tbody').innerHTML = ''; $('fx-sim-body').innerHTML = ''; $('fx-resumo').innerHTML = '';
+    $('fx-conf-res').innerHTML = ''; okTxt('fx-ok-conf', ''); $('fx-f-conf').value = ''; $('fx-box-mot').hidden = true;
+  }
+
+  function ligar() {
+    if (st.ligado) return; st.ligado = true;
+    $('fx-filial').onchange = atualizarTela;
+    $('fx-processar').onclick = processar;
+    $('fx-f-espelho').onchange = async e => { const f = e.target.files[0]; if (!f) return;
+      limparResultado(); st.dados.espelho = null; st.mesRef = null; atualizarTela();
+      try {
+        const esp = Motor.lerEspelho(await lerPdf(f));
+        const um = Object.values(esp)[0];
+        if (!um) { okTxt('fx-ok-espelho', 'Nenhum empregado encontrado neste PDF. É o espelho detalhado do Fortes?', true); return; }
+        st.dados.espelho = esp; st.mesRef = { mes: um.mes, ano: um.ano };
+        okTxt('fx-ok-espelho', `✓ ${Object.keys(esp).length} empregados · ${dd(um.mes)}/${um.ano}`);
+        const dm = Object.values(esp).filter(x => x.rescisao);
+        $('fx-ok-demit').textContent = dm.length ? `${dm.length} demitido(s): ${dm.map(x => x.nome.split(' ')[0] + ' (' + x.rescisao + ')').join(', ')}` : 'Nenhum demitido no espelho';
+        if (st.dados.backup && st.dados.backup.mesRef && (st.dados.backup.mesRef.mes !== um.mes || st.dados.backup.mesRef.ano !== um.ano)) { st.dados.backup = null; $('fx-f-bkp').value = ''; okTxt('fx-ok-bkp', 'O espelho mudou de mês: envie o backup de novo.', true); }
+      } catch (err) { okTxt('fx-ok-espelho', 'Não foi possível ler o PDF: ' + err.message, true); }
+      atualizarTela(); };
+    $('fx-f-bkp').onchange = async e => { const f = e.target.files[0]; if (!f) return;
+      if (!st.mesRef) { okTxt('fx-ok-bkp', 'Envie primeiro o espelho (para saber o mês).', true); e.target.value = ''; return; }
+      if (typeof fflate === 'undefined') { okTxt('fx-ok-bkp', 'A biblioteca de .zip não carregou — recarregue a página (Ctrl+F5).', true); return; }
+      okTxt('fx-ok-bkp', 'Lendo…');
+      try {
+        const mesRef = { ...st.mesRef };
+        st.dados.backup = await Backup.lerBackupPonto(fflate, f, mesRef, n => okTxt('fx-ok-bkp', `Lendo… ${Math.round(n / 1048576)} MB`));
+        st.dados.backup.mesRef = mesRef;
+        okTxt('fx-ok-bkp', `✓ ${Object.keys(st.dados.backup.batidas).length} dias com batida · ${st.dados.backup.folgas.size} folgas de escala`);
+      } catch (err) { st.dados.backup = null; okTxt('fx-ok-bkp', 'Não foi possível ler o backup: ' + err.message, true); } };
+    $('fx-f-traf').onchange = async e => { const f = e.target.files[0]; if (!f) return;
+      try {
+        const wb = XLSX.read(await f.arrayBuffer()); const ws = wb.Sheets[wb.SheetNames[0]];
+        st.dados.viagens = Motoristas.lerViagens(XLSX.utils.sheet_to_json(ws, { header: 1, raw: true }));
+        okTxt('fx-ok-traf', `✓ ${st.dados.viagens.length} viagens`);
+      } catch (err) { st.dados.viagens = null; okTxt('fx-ok-traf', 'Não foi possível ler a planilha: ' + err.message, true); } };
+    $('fx-f-apoio').onchange = async e => { const f = e.target.files[0]; if (!f || !ehBreno()) return;
+      try {
+        st.dados.apoio = JSON.parse(await f.text());
+        okTxt('fx-ok-apoio', `✓ ${st.dados.apoio.emails.length} e-mails de atestado (gerado ${st.dados.apoio.gerado})`);
+      } catch (err) { st.dados.apoio = null; okTxt('fx-ok-apoio', 'Arquivo inválido: ' + err.message, true); } };
+
+    $('fx-busca').oninput = render;
+    $('fx-todos').onclick = () => { st.itens.forEach(i => i.ok = true); render(); atualizarSimulacao(); };
+    $('fx-nenhum').onclick = () => { st.itens.forEach(i => i.ok = false); render(); atualizarSimulacao(); };
+    $('fx-b-escala').onclick = () => { const a = gerarEscala(); if (!a) return showToast('Nenhuma escala aprovada.', 'error'); baixar(a.nome, a.dados); aviso(instrEscala()); };
+    $('fx-b-afdt').onclick = () => { const a = gerarAFDT(); if (!a) return showToast('Nenhuma batida aprovada para o AFDT.', 'error'); baixar(a.nome, a.dados); };
+    $('fx-b-excel').onclick = () => { const a = gerarPendencias(); baixar(a.nome, a.dados, XLSX_T); };
+    $('fx-b-mov3').onclick = async () => { try { const a = await gerarMov3(); if (a) baixar(a.nome, a.dados, XLSX_T); } catch (err) { showToast(err.message, 'error'); } };
+    // tudo num zip: arquivos para importar + planilha de pendências (+ Movimento 3 e AFDT tratado, se houver)
+    $('fx-b-zip').onclick = async () => {
+      const bt = $('fx-b-zip'); if (bt.getAttribute('aria-busy') === 'true') return; bt.setAttribute('aria-busy', 'true');
+      try {
+        const enc = new TextEncoder(), arqs = {}, lista = [];
+        const por = (a, pasta) => { if (!a) return; arqs[pasta + a.nome] = typeof a.dados === 'string' ? enc.encode(a.dados) : a.dados; lista.push(pasta + a.nome); };
+        por(gerarEscala(), '1_IMPORTAR/'); por(gerarAFDT(), '1_IMPORTAR/'); por(gerarTI(), '1_IMPORTAR/');
+        por(gerarPendencias(), ''); por(await gerarMov3(), '');
+        const leia = ['FECHAMENTO ' + currentEmpresa + ' ' + sufixo(), '', 'Arquivos:', ...lista.map(n => ' - ' + n), '', instrEscala(),
+          '', 'AFDT: importar no Fortes Ponto SÓ o AFDT deste zip. Ele já tem tudo: batidas informadas pelo gestor e do home office, intervalos de sábado/janta, viagens e feriado (sem as batidas que não devem entrar). NÃO importar o AFDT do app separado.', 'Depois tratar a planilha de pendências (abas "Você corrige" e "Cobrar do gestor").',
+          'No fim, gerar o espelho novo e conferir na aba Fechamento (Conferência).'].join('\r\n');
+        arqs['LEIA-ME.txt'] = enc.encode(leia);
+        baixar(`FECHAMENTO_${currentEmpresa}_${sufixo()}.zip`, fflate.zipSync(arqs), 'application/zip');
+      } catch (err) { showToast('Não foi possível montar o zip: ' + err.message, 'error'); }
+      finally { bt.removeAttribute('aria-busy'); }
+    };
+
+    $('fx-f-ti').onchange = async e => { const f = e.target.files[0]; if (!f) return;
+      try {
+        st.ti = LeitorTI.lerAFDTCompleto(await f.text()); st.ti.jornadas.forEach(j => j.aprovado = false);
+        const c = st.ti.cab; okTxt('fx-ok-ti', `✓ ${c.empresa} · CNPJ ${c.cnpj} · ${c.ini.slice(0, 2)}/${c.ini.slice(2, 4)} a ${c.fim.slice(0, 2)}/${c.fim.slice(2, 4)}/${c.fim.slice(4)} · ${st.ti.jornadas.length} jornadas`);
+        $('fx-ti-acoes').hidden = false; $('fx-ti-caixa').hidden = false; renderTI();
+      } catch (err) { st.ti = null; okTxt('fx-ok-ti', 'Não foi possível ler o AFDT: ' + err.message, true); } };
+    ['fx-ti-qtd', 'fx-ti-per', 'fx-ti-so'].forEach(id => $(id).onchange = () => st.ti && renderTI());
+    $('fx-ti-todos').onclick = () => { tiVisiveis().forEach(j => j.aprovado = j.correcoes.length > 0); renderTI(); };
+    $('fx-ti-nenhum').onclick = () => { st.ti.jornadas.forEach(j => j.aprovado = false); renderTI(); };
+    $('fx-ti-gerar').onclick = () => { const a = gerarTI(); if (!a) return showToast('Nenhuma correção aprovada.', 'error'); baixar(a.nome, a.dados); };
+
+    $('fx-sim-busca').oninput = renderSim; $('fx-sim-so').onchange = renderSim;
+    $('fx-f-conf').onchange = async e => { const f = e.target.files[0]; if (!f || !st.sim) return;
+      try {
+        const real = Motor.lerEspelho(await lerPdf(f));
+        const difs = Simulacao.conferir(st.sim, real, { ignorar: ignorar() });
+        okTxt('fx-ok-conf', difs.length ? `${difs.length} dia(s) diferentes do simulado` : '✓ Espelho novo igual ao simulado', !!difs.length);
+        $('fx-conf-res').innerHTML = difs.length ? '<div class="fx-rolagem"><table class="fx-tab"><thead><tr><th>Matrícula / Nome</th><th>Dia</th><th>Espelho novo</th><th>Diferença</th></tr></thead><tbody>' +
+          difs.map(x => `<tr><td>${esc(x.cod)}<br><small>${esc(x.nome)}</small></td><td class="fx-mono">${dd(x.dia)} ${esc(x.sem)}</td><td class="fx-mono">${esc(x.espelho)}<br><small>${esc(x.det)}</small></td><td>${esc(x.acao)}</td></tr>`).join('') + '</tbody></table></div>' : '';
+      } catch (err) { okTxt('fx-ok-conf', 'Não foi possível ler o PDF: ' + err.message, true); } };
+  }
+
+  // Ao abrir a aba (e ao trocar GBEX/GBLOG, que reabre a aba ativa)
+  function abrir() {
+    ligar();
+    if (st.empresa && st.empresa !== currentEmpresa && !$('fx-resultado').hidden) {
+      limparResultado();
+      aviso(''); status(`A empresa mudou para ${currentEmpresa}: processe de novo.`);
+    }
+    atualizarTela();
+  }
+  // Saída / troca de usuário: nada do anterior fica na tela nem na memória
+  function resetar() {
+    st.seq++; st.processando = false;
+    st.dados = {}; st.mesRef = null; st.ti = null;
+    if (!$('fx-raiz')) return;
+    limparResultado();
+    ['fx-f-espelho', 'fx-f-bkp', 'fx-f-traf', 'fx-f-apoio', 'fx-f-ti', 'fx-ign', 'fx-motextra', 'fx-busca', 'fx-sim-busca'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+    $('fx-filial').value = ''; $('fx-demit').checked = true; $('fx-sal').value = '3166.34';
+    ['fx-ok-espelho', 'fx-ok-bkp', 'fx-ok-traf', 'fx-ok-apoio', 'fx-ok-ti', 'fx-ok-demit'].forEach(id => okTxt(id, ''));
+    $('fx-ti-body').innerHTML = ''; $('fx-ti-acoes').hidden = true; $('fx-ti-caixa').hidden = true; $('fx-box-ti').open = false;
+    status(''); $('fx-processar').removeAttribute('aria-busy');
+    $('fx-arq-traf').hidden = true; $('fx-arq-apoio').hidden = true; $('fx-bloqueio').hidden = true; $('fx-processar').disabled = true;
+  }
+  // _teste: usado só pelos testes automáticos (espelho já lido, sem PDF)
+  return { abrir, resetar, _teste: { usarEspelho(esp) { limparResultado(); st.dados.espelho = esp; const um = Object.values(esp)[0]; st.mesRef = { mes: um.mes, ano: um.ano }; atualizarTela(); }, lerDoApp, estado: () => st } };
+})();
+function fxAbrir() { FX.abrir(); }
+function fxResetar() { FX.resetar(); }
 </script>
 </body>
 </html>
