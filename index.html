@@ -2724,7 +2724,7 @@
         <button class="empresa-btn gblog" id="btn-gblog" onclick="setEmpresa('GBLOG')">GBLOG</button>
       </div>
       <span class="topbar-user">Olá, <strong id="topbar-nome">—</strong></span>
-      <span class="versao-tag">v106</span>
+      <span class="versao-tag">v107</span>
       <button class="btn-ghost" id="btn-tema" onclick="alternarTema()" title="Alternar tema claro/escuro"><i class="ph ph-sun" id="icone-tema" aria-hidden="true"></i><span class="rot-curto" id="rotulo-tema">Claro</span></button>
       <button class="btn-ghost" onclick="trocarMinhaSenha()" title="Trocar minha senha" aria-label="Trocar minha senha"><i class="ph ph-key" aria-hidden="true"></i><span class="rot-curto">Senha</span></button>
       <button class="btn-ghost btn-sair" onclick="doLogout()"><i class="ph ph-sign-out" aria-hidden="true"></i>Sair</button>
@@ -3709,6 +3709,18 @@
   </div>
 </div>
 
+<div class="modal-overlay" id="modal-devolver">
+  <div class="modal" style="width:640px">
+    <div class="modal-title">↩ Devolver empregados ao gestor</div>
+    <div id="jd-corpo" style="max-height:58vh;overflow:auto"></div>
+    <div id="jd-resumo" style="font-size:13px;margin-top:12px"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="jorDevFechar()">Fechar</button>
+      <button class="btn-save" id="jd-btn" onclick="jorDevConfirmar()" disabled>Devolver marcados</button>
+    </div>
+  </div>
+</div>
+
 <!-- Toast -->
 <div class="toast" id="toast"></div>
 
@@ -3808,6 +3820,7 @@ function limparSessaoEmMemoria() {   // tudo que um usuário carregou e o próxi
   JE.estados = {}; JE.opcoes = {}; JE.pedidos = {}; JE.st = null; E42_OPCOES = {};
   if (typeof vfResetar === 'function') vfResetar();
   if (typeof fxResetar === 'function') fxResetar();
+  if (typeof jorDevFechar === 'function') jorDevFechar();
   const b = document.getElementById('cad-bloqueio'); if (b) b.remove();
 }
 function recarregarPagina() { location.reload(); }   // ponto único (os testes substituem)
@@ -6931,6 +6944,7 @@ function closeModal() {
 }
 document.getElementById('modal-editar').addEventListener('click', e => { if(e.target === e.currentTarget) closeModal(); });
 document.getElementById('modal-espelho').addEventListener('click', e => { if(e.target === e.currentTarget) pfFecharEspelho(); });
+document.getElementById('modal-devolver').addEventListener('click', e => { if(e.target === e.currentTarget && !JD.gravando) jorDevFechar(); });
 
 // ─────────────────────────────────────────────
 //  IMPORTAÇÃO MANUAL DE PENDÊNCIAS (PDF)
@@ -7583,6 +7597,114 @@ async function jorAdminAcao(id, acao) {
   jorRenderSolicitacoes();
 }
 
+// ═════════════ v107 — ADMIN devolve ao gestor só PARTE dos empregados de um pedido de escala 42h ═════════════
+// Antes só havia "Cancelar" (o pedido inteiro voltava e o gestor refazia todos, inclusive os certos).
+// Agora o admin marca os empregados errados: eles saem do pedido (ficam guardados em `devolvidos`, para
+// histórico) e voltam para a tela "Nova escala 42h" do gestor; os demais continuam no pedido.
+// Gravação: relê o pedido, confere que ninguém mexeu nele enquanto a janela estava aberta e grava o pedido
+// inteiro com if-match (ETag) — se outra pessoa alterou no meio, nada é gravado.
+const JD = { id: null, etag: null, ped: null, sel: new Set(), gravando: false };
+async function jorDevLer(id) {
+  const res = await fbReq(JOR_NODE + '/' + id, 'GET', undefined, { 'X-Firebase-ETag': 'true' });
+  let etag = null;
+  try { etag = res.headers.get('ETag'); } catch (e) { etag = null; }
+  return { val: await res.json(), etag };
+}
+function jorDevNomeEscala(p, id) { return id === JE_MANTER ? 'Manter a escala atual' : (((p.escalas || {})[id] || {}).nome || id); }
+async function jorDevAbrir(id) {
+  if (currentUser.filiais !== null) return;   // só admin (a checagem fica aqui também, não só no botão)
+  let r;
+  try { r = await jorDevLer(id); }
+  catch (e) { showToast('Não foi possível abrir o pedido (' + fbMsgErro(e) + ').', 'error'); return; }
+  const p = r.val;
+  if (!p || p.tipo !== 'escala_42h') { showToast('Pedido não encontrado.', 'error'); jorRenderSolicitacoes(); return; }
+  if (p.status !== 'pendente') { showToast('Este pedido não está mais pendente — não dá para devolver empregados.', 'error'); jorRenderSolicitacoes(); return; }
+  Object.assign(JD, { id, etag: r.etag, ped: p, sel: new Set() });
+  jorDevDesenhar();
+  document.getElementById('modal-devolver').classList.add('open');
+}
+function jorDevFechar() {
+  const m = document.getElementById('modal-devolver');
+  if (m) m.classList.remove('open');
+  JD.id = null; JD.etag = null; JD.ped = null; JD.sel = new Set();
+}
+function jorDevDesenhar() {
+  const p = JD.ped; if (!p) return;
+  const emps = p.empregados || [], grupos = {};
+  emps.forEach(e => (grupos[e.escala_id] = grupos[e.escala_id] || []).push(e));
+  const cab = '<div style="font-size:13px;color:var(--text-muted);margin-bottom:12px">' + jorEsc((p.filial || '').replace('FILIAL - ', '')) + ' (' + jorEsc(p.empresa || 'GBEX') + ') · enviado por ' + jorEsc(p.solicitante || '—') + ' em ' + jorEsc(fmtDataHora(p.criado_em)) +
+    '<br>Marque os empregados que o gestor precisa refazer. Eles voltam para a aba <b>Nova escala 42h</b> do gestor; os outros continuam neste pedido.</div>';
+  const blocos = Object.entries(grupos).map(([gid, lista]) => {
+    const todos = lista.every(e => JD.sel.has(e.codigo));
+    return '<div style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;margin-bottom:8px">' +
+      '<label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:13px;cursor:pointer"><input type="checkbox" class="jd-grupo" data-g="' + jorEsc(gid) + '"' + (todos ? ' checked' : '') + ' onchange="jorDevGrupo(this.dataset.g, this.checked)"> ' + jorEsc(jorDevNomeEscala(p, gid)) + ' · ' + lista.length + '</label>' +
+      lista.map(e => '<label style="display:flex;gap:8px;align-items:center;font-size:13px;padding:3px 0 3px 22px;cursor:pointer"><input type="checkbox" class="jd-emp" data-c="' + jorEsc(e.codigo) + '"' + (JD.sel.has(e.codigo) ? ' checked' : '') + ' onchange="jorDevMarcar(this.dataset.c, this.checked)"> ' +
+        jorEsc(e.nome) + ' <span style="color:var(--text-dim);font-size:11.5px">' + jorEsc(e.codigo) + (e.setor ? ' · ' + jorEsc(e.setor) : '') + '</span></label>').join('') + '</div>';
+  }).join('');
+  document.getElementById('jd-corpo').innerHTML = cab + (blocos || '<span style="color:var(--text-dim)">Este pedido não tem empregados.</span>');
+  jorDevResumo();
+}
+function jorDevMarcar(cod, sim) { if (sim) JD.sel.add(cod); else JD.sel.delete(cod); jorDevDesenhar(); }
+function jorDevGrupo(gid, sim) {
+  (JD.ped.empregados || []).filter(e => String(e.escala_id) === String(gid)).forEach(e => { if (sim) JD.sel.add(e.codigo); else JD.sel.delete(e.codigo); });
+  jorDevDesenhar();
+}
+function jorDevResumo() {
+  const total = (JD.ped.empregados || []).length, n = JD.sel.size, btn = document.getElementById('jd-btn'), el = document.getElementById('jd-resumo');
+  btn.disabled = !n || JD.gravando;
+  el.innerHTML = !n ? '<span style="color:var(--text-dim)">Nenhum empregado marcado.</span>'
+    : n >= total ? '<span style="color:var(--yellow)">Todos os ' + total + ' marcados: o pedido inteiro será cancelado e todos voltam para o gestor.</span>'
+    : '<b>' + n + '</b> marcado(s) voltam para o gestor · <b>' + (total - n) + '</b> continuam no pedido.';
+}
+async function jorDevConfirmar() {
+  if (JD.gravando || !JD.id || !JD.sel.size || currentUser.filiais !== null) return;
+  const id = JD.id, sel = new Set(JD.sel);
+  JD.gravando = true; jorDevResumo();
+  try {
+    const r = await jorDevLer(id), p = r.val;
+    if (!p || p.tipo !== 'escala_42h' || p.status !== 'pendente') { showToast('Este pedido não está mais pendente (alguém concluiu ou cancelou). Nada foi alterado.', 'error'); jorDevFechar(); jorRenderSolicitacoes(); return; }
+    if (jsonEstavel(p) !== jsonEstavel(JD.ped)) {
+      JD.ped = p; JD.etag = r.etag; JD.sel = new Set([...sel].filter(c => (p.empregados || []).some(e => e.codigo === c)));
+      showToast('O pedido foi alterado por outra pessoa enquanto esta janela estava aberta. Confira as marcações e confirme de novo. Nada foi alterado.', 'error');
+      jorDevDesenhar(); return;
+    }
+    const emps = p.empregados || [], devolver = emps.filter(e => sel.has(e.codigo)), ficam = emps.filter(e => !sel.has(e.codigo));
+    if (!devolver.length) return;
+    const lista = devolver.slice(0, 15).map(e => '• ' + e.nome).join('\n') + (devolver.length > 15 ? '\n• … e mais ' + (devolver.length - 15) : '');
+    const msg = ficam.length
+      ? 'Devolver ' + devolver.length + ' empregado(s) ao gestor?\n\n' + lista + '\n\nEles voltam para a aba "Nova escala 42h" do gestor. Os outros ' + ficam.length + ' continuam neste pedido.\nSe o RH já alterou algum deles no Fortes, corrija lá também.'
+      : 'Todos os empregados foram marcados. O pedido inteiro será CANCELADO e todos voltam para o gestor.\nSe o RH já alterou algum deles no Fortes, corrija lá também.\n\nConfirmar?';
+    if (!confirm(msg)) return;
+    const agora = new Date().toISOString();
+    const reg = devolver.map(e => ({ ...e, escala_nome: jorDevNomeEscala(p, e.escala_id), escala_texto: ((p.escalas || {})[e.escala_id] || {}).texto || '', devolvido_por: currentUser.nome, devolvido_em: agora }));
+    const novo = { ...p, devolvidos: [...(p.devolvidos || []), ...reg], atualizado_por: currentUser.nome, atualizado_em: agora };
+    if (ficam.length) {
+      novo.empregados = ficam;
+      const usadas = new Set(ficam.map(e => e.escala_id)), esc = {};
+      Object.entries(p.escalas || {}).forEach(([k, v]) => { if (usadas.has(k)) esc[k] = v; });
+      novo.escalas = esc;
+    } else {
+      Object.assign(novo, { status: 'cancelada', cancelado_por: currentUser.nome, cancelado_em: agora, cancelado_motivo: 'todos os empregados devolvidos ao gestor' });
+    }
+    await fbReq(JOR_NODE + '/' + id, 'PUT', novo, r.etag ? { 'if-match': r.etag } : undefined);
+    showToast('✅ ' + devolver.length + ' empregado(s) devolvido(s) ao gestor. Ele já pode cadastrar de novo na aba "Nova escala 42h".', 'success');
+    jorDevFechar();
+  } catch (e) {
+    showToast(e instanceof ErroBanco && e.status === 412 ? 'O pedido foi alterado por outra pessoa agora há pouco. Nada foi alterado — abra de novo e confira.'
+      : 'Não foi possível devolver (' + fbMsgErro(e) + '). Nada foi alterado.', 'error');
+  } finally {
+    JD.gravando = false;
+    if (JD.ped) jorDevResumo();
+    jorRenderSolicitacoes();
+  }
+}
+// Linha do pedido (admin e gestor): quem foi devolvido para refazer
+function jorDevInfo(s) {
+  const d = s.devolvidos || []; if (!d.length) return '';
+  return '<details style="margin:4px 0 2px"><summary style="cursor:pointer;font-size:12px;color:var(--yellow)">↩ ' + d.length + ' devolvido(s) ao gestor para refazer</summary><div style="font-size:11.5px;color:var(--text-muted);padding:4px 0 4px 14px">' +
+    d.map(e => jorEsc(e.nome) + ' <span style="color:var(--text-dim)">(' + jorEsc(e.escala_nome || '') + ' · por ' + jorEsc(e.devolvido_por || '') + ' em ' + jorEsc(fmtDataHora(e.devolvido_em)) + ')</span>').join('<br>') + '</div></details>';
+}
+
 // Busca enquanto digita: espera o usuário parar de digitar antes de redesenhar
 const _debounceTimers = new Map();
 function debounceRender(fn, ms = 300) {
@@ -7980,9 +8102,10 @@ function jorLinhaEscala42(s, isAdmin) {
   const st = s.status === 'concluida' ? '<span style="color:var(--green)">✓ Feito no Fortes</span>' : s.status === 'cancelada' ? '<span style="color:var(--text-dim)">Cancelada</span>'
     : s.email_enviado ? '<span style="color:var(--accent)">E-mail enviado ao RH</span>' : '<span style="color:var(--yellow)">Aguardando envio</span>';
   return '<tr><td style="font-size:12px">' + jorEsc(fmtDataHora(s.criado_em)) + '</td><td><b>Escala 42h</b><br><span style="font-size:11px;color:var(--text-dim)">' + emps.length + ' empregados · ' + jorEsc((s.filial || '').replace('FILIAL - ', '')) + '</span></td>' +
-    '<td>' + det + '</td><td>' + jorEsc(fmtData(s.data_inicio)) + '</td><td style="font-size:12px">' + jorEsc(s.observacao || s.motivo || '') + '</td>' + (isAdmin ? '<td style="font-size:12px">' + jorEsc(s.solicitante) + '</td>' : '') +
+    '<td>' + det + jorDevInfo(s) + '</td><td>' + jorEsc(fmtData(s.data_inicio)) + '</td><td style="font-size:12px">' + jorEsc(s.observacao || s.motivo || '') + '</td>' + (isAdmin ? '<td style="font-size:12px">' + jorEsc(s.solicitante) + '</td>' : '') +
     '<td style="font-size:12px">' + st + '</td>' + (isAdmin ? '<td style="white-space:nowrap">' + (s.status === 'pendente' ? '<button class="btn-ghost" style="font-size:12px" onclick="jorAdminAcao(\'' + jorEsc(s.id) + '\',\'concluir\')">✓ Feito no Fortes</button> ' +
       (s.email_enviado ? '<button class="btn-ghost" style="font-size:12px" onclick="jorAdminAcao(\'' + jorEsc(s.id) + '\',\'reenviar\')">Reenviar e-mail</button> ' : '') +
+      '<button class="btn-ghost" style="font-size:12px" title="Devolve ao gestor só os empregados marcados; os demais continuam no pedido" onclick="jorDevAbrir(\'' + jorEsc(s.id) + '\')">↩ Devolver empregados</button> ' +
       '<button class="btn-ghost" style="font-size:12px" onclick="jorAdminAcao(\'' + jorEsc(s.id) + '\',\'cancelar\')">Cancelar</button>' : '') + '</td>' : '') + '</tr>';
 }
 
