@@ -2834,7 +2834,7 @@
         <button class="empresa-btn gblog" id="btn-gblog" onclick="setEmpresa('GBLOG')">GBLOG</button>
       </div>
       <span class="topbar-user">Olá, <strong id="topbar-nome">—</strong></span>
-      <span class="versao-tag">v110</span>
+      <span class="versao-tag">v111</span>
       <button class="btn-ghost" id="btn-tema" onclick="alternarTema()" title="Alternar tema claro/escuro"><i class="ph ph-sun" id="icone-tema" aria-hidden="true"></i><span class="rot-curto" id="rotulo-tema">Claro</span></button>
       <button class="btn-ghost" onclick="trocarMinhaSenha()" title="Trocar minha senha" aria-label="Trocar minha senha"><i class="ph ph-key" aria-hidden="true"></i><span class="rot-curto">Senha</span></button>
       <button class="btn-ghost btn-sair" onclick="doLogout()"><i class="ph ph-sign-out" aria-hidden="true"></i>Sair</button>
@@ -10874,7 +10874,8 @@ const FX = (() => {
   }
   function temMotorista() {
     // cargo do próprio espelho (o Fortes imprime) ou, se faltar, o do cadastro do app
-    return Object.values(st.dados.espelho || {}).some(e => { const f = buscarFunc(e.codigo, currentEmpresa); return /MOTORISTA/i.test(e.cargo || (f && f.cargo) || ''); });
+    // v111: mesma regra de motoristas.js (/MOT/), cobre cargo abreviado (ex.: "MOT RODOV II"); olha espelho E cadastro
+    return Object.values(st.dados.espelho || {}).some(e => { const f = buscarFunc(e.codigo, currentEmpresa); return /MOT/i.test(e.cargo || '') || /MOT/i.test((f && f.cargo) || ''); });
   }
   function atualizarTela() {
     $('fx-empresa').textContent = currentEmpresa;
