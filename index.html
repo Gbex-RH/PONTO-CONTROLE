@@ -1048,6 +1048,116 @@
     #tab-fechamento .fx-esp { display: none; }
     #tab-fechamento .fx-resumo button { flex: 1 1 140px; min-width: 0; }
   }
+  /* ── v109: quadros recolhidos em Jornadas atuais ── */
+  details.jor-col > summary.card-title { list-style:none; cursor:pointer; margin-bottom:0; user-select:none; }
+  details.jor-col > summary.card-title::-webkit-details-marker { display:none; }
+  details.jor-col[open] > summary.card-title { margin-bottom:14px; }
+  details.jor-col > summary .jor-col-qtd { font: 500 12.5px var(--font); color:var(--text-muted); background:var(--surface2); border:1px solid var(--border); border-radius:999px; padding:2px 10px; }
+  details.jor-col > summary .jor-col-qtd:empty { display:none; }
+  details.jor-col > summary .jor-col-seta { margin-left:auto; color:var(--text-muted); font-size:13px; transition:transform .2s; }
+  details.jor-col[open] > summary .jor-col-seta { transform:rotate(90deg); }
+  details.jor-col > summary:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:4px; }
+
+  /* ── v109: Jornadas → Acompanhamento 42h (admin) ── */
+  #jor-view-acomp .ac-lead { font-size:13px; color:var(--text-muted); margin:-6px 0 16px; }
+  #jor-view-acomp .ac-vazio { color:var(--text-dim); font-size:13px; font-style:italic; padding:8px 0; }
+  #jor-view-acomp .ac-resumo { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin-bottom:12px; }
+  #jor-view-acomp .ac-num { font-size:16px; } #jor-view-acomp .ac-num b { font-size:22px; color:var(--green); }
+  #jor-view-acomp .ac-chips { display:flex; gap:8px; flex-wrap:wrap; }
+  #jor-view-acomp .ac-chip { font-size:12.5px; padding:3px 10px; border-radius:999px; border:1px solid var(--border); }
+  #jor-view-acomp .ac-chip.par { color:var(--yellow); background:var(--yellow-dim); border-color:transparent; }
+  #jor-view-acomp .ac-chip.nao { color:var(--red); background:var(--red-dim); border-color:transparent; }
+  #jor-view-acomp .ac-ferr { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px; }
+  #jor-view-acomp .ac-esp { flex:1; }
+  #jor-view-acomp .ac-pq { font-size:12.5px; }
+  #jor-view-acomp .ac-filtro { background:var(--surface2); border:1px solid var(--border); color:var(--text-muted); font:600 12.5px var(--font); padding:6px 14px; border-radius:999px; cursor:pointer; }
+  #jor-view-acomp .ac-filtro.on { background:var(--accent-dim); border-color:var(--accent); color:var(--accent); }
+  #jor-view-acomp .ac-fil { border:1px solid var(--border); border-radius:var(--radius-sm); margin-bottom:8px; background:var(--surface); }
+  #jor-view-acomp .ac-fil.on { border-color:var(--accent); }
+  #jor-view-acomp .ac-cab { display:grid; grid-template-columns:minmax(120px,1.1fr) auto minmax(130px,1fr) minmax(150px,1.4fr) minmax(110px,.8fr) 16px; gap:12px; align-items:center;
+    width:100%; background:none; border:0; color:var(--text); font:13px var(--font); text-align:left; padding:12px 14px; cursor:pointer; border-radius:var(--radius-sm); }
+  #jor-view-acomp .ac-cab:hover { background:var(--surface2); }
+  #jor-view-acomp .ac-cab:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+  #jor-view-acomp .ac-nome { font-weight:700; font-size:14px; }
+  #jor-view-acomp .ac-tag { font-size:12px; font-weight:600; padding:3px 9px; border-radius:999px; white-space:nowrap; }
+  #jor-view-acomp .ac-tag.ok { color:var(--green); background:var(--green-dim); }
+  #jor-view-acomp .ac-tag.par { color:var(--yellow); background:var(--yellow-dim); }
+  #jor-view-acomp .ac-tag.nao { color:var(--red); background:var(--red-dim); }
+  #jor-view-acomp .ac-prog { display:flex; flex-direction:column; gap:4px; }
+  #jor-view-acomp .ac-barra { height:7px; background:var(--surface3); border-radius:8px; overflow:hidden; }
+  #jor-view-acomp .ac-barra i { display:block; height:100%; background:var(--accent); border-radius:8px; }
+  #jor-view-acomp .ac-barra.cheia i { background:var(--green); }
+  #jor-view-acomp .ac-x { font-size:12px; color:var(--text-muted); }
+  #jor-view-acomp .ac-gest, #jor-view-acomp .ac-ult { font-size:12px; color:var(--text-muted); line-height:1.45; }
+  #jor-view-acomp .ac-gest small { color:var(--text-dim); font-size:11.5px; }
+  #jor-view-acomp .ac-ult b { color:var(--text); font-weight:600; }
+  #jor-view-acomp .ac-sem { color:var(--text-dim); }
+  #jor-view-acomp .ac-seta { color:var(--text-muted); transition:transform .2s; }
+  #jor-view-acomp .ac-fil.on .ac-seta { transform:rotate(90deg); }
+  #jor-view-acomp .ac-corpo { border-top:1px solid var(--border); padding:14px; }
+  #jor-view-acomp .ac-sec { margin-bottom:18px; }
+  #jor-view-acomp .ac-h { font:600 14px var(--font-heading, var(--font)); margin-bottom:8px; }
+  #jor-view-acomp .ac-h small { font:500 12px var(--font); color:var(--text-muted); margin-left:6px; }
+  #jor-view-acomp .ac-esc { border:1px solid var(--border); border-radius:var(--radius-sm); margin-bottom:8px; overflow:hidden; }
+  #jor-view-acomp .ac-esc-cab { display:flex; gap:10px; align-items:flex-start; padding:9px 12px; background:var(--surface2); cursor:pointer; font-size:13.5px; }
+  #jor-view-acomp .ac-esc-cab small { display:block; color:var(--text-muted); font-size:12px; margin-top:2px; }
+  #jor-view-acomp .ac-emp, #jor-view-acomp .ac-semesc { display:flex; gap:10px; align-items:flex-start; padding:7px 12px; border-top:1px solid var(--border); font-size:13px; }
+  #jor-view-acomp .ac-emp { cursor:pointer; } #jor-view-acomp .ac-emp:hover { background:var(--surface2); }
+  #jor-view-acomp .ac-semesc { border:1px solid var(--border); border-radius:var(--radius-sm); margin-bottom:6px; }
+  #jor-view-acomp .ac-emp input, #jor-view-acomp .ac-esc-cab input { margin-top:3px; width:16px; height:16px; flex:0 0 auto; accent-color:var(--accent); }
+  #jor-view-acomp .ac-emp-n { flex:1 1 200px; min-width:0; } #jor-view-acomp .ac-emp-n small { display:block; color:var(--text-dim); font-size:11.5px; }
+  #jor-view-acomp .ac-emp-i { flex:1 1 220px; min-width:0; display:flex; flex-direction:column; gap:2px; font-size:12.5px; color:var(--text-muted); text-align:right; align-items:flex-end; }
+  #jor-view-acomp .ac-emp-i small { font-size:11.5px; color:var(--text-dim); }
+  #jor-view-acomp .ac-st { font-size:11.5px; font-weight:600; padding:1px 8px; border-radius:999px; }
+  #jor-view-acomp .ac-st.ok { color:var(--green); background:var(--green-dim); } #jor-view-acomp .ac-st.ag { color:var(--accent); background:var(--accent-dim); }
+  #jor-view-acomp .ac-alerta { color:var(--yellow); font-weight:600; }
+  #jor-view-acomp .ac-dev { color:var(--yellow) !important; }
+  #jor-view-acomp .ac-ok { background:var(--green-dim); color:var(--green); border-radius:var(--radius-sm); padding:10px 12px; font-size:13px; }
+  #jor-view-acomp .ac-acoes { border:1px dashed var(--border); border-radius:var(--radius-sm); padding:12px; display:flex; flex-direction:column; gap:10px; }
+  #jor-view-acomp .ac-acoes-t { font-size:13px; color:var(--text-muted); }
+  #jor-view-acomp .ac-aviso, .jd-aviso-fortes { background:var(--yellow-dim); color:var(--yellow); border-radius:var(--radius-sm); padding:9px 12px; font-size:13px; font-weight:600; margin-bottom:10px; }
+  #jor-view-acomp .ac-btns { display:flex; flex-wrap:wrap; gap:10px; }
+  #jor-view-acomp .ac-btns button:disabled { opacity:.5; cursor:not-allowed; }
+
+  /* ── v109: aviso ao gestor (Nova escala 42h) ── */
+  .je-dev { background:var(--yellow-dim); border:1px solid var(--yellow); border-radius:var(--radius-sm); padding:12px 14px; margin-bottom:14px; }
+  .je-dev-t { font-weight:700; color:var(--yellow); font-size:14px; }
+  .je-dev-s { font-size:13px; color:var(--text); margin:4px 0 6px; }
+  .je-dev ul { margin:0; padding-left:18px; font-size:13px; } .je-dev li span { color:var(--text-muted); font-size:12.5px; }
+
+  @media (max-width: 768px) {
+    #jor-view-acomp .ac-cab { grid-template-columns:1fr auto 16px; gap:8px 10px; }
+    #jor-view-acomp .ac-prog { grid-column:1 / -1; grid-row:2; }
+    #jor-view-acomp .ac-gest { grid-column:1 / -1; grid-row:3; }
+    #jor-view-acomp .ac-ult { grid-column:1 / -1; grid-row:4; }
+    #jor-view-acomp .ac-seta { grid-column:3; grid-row:1; }
+    #jor-view-acomp .ac-emp-i { text-align:left; align-items:flex-start; }
+    #jor-view-acomp .ac-btns button, #jor-view-acomp .ac-filtro { flex:1 1 auto; }
+    #jor-view-acomp .ac-esp { display:none; }
+    #jor-view-acomp #ac-motivo { font-size:16px; }
+  }
+  /* ── v110: empregados pelo backup do Fortes ── */
+  .bkf { margin-bottom:6px; }
+  .bkf-t { font:600 15px var(--font-heading, var(--font)); margin-bottom:4px; }
+  .bkf-s { font-size:13px; color:var(--text-muted); margin-bottom:10px; }
+  .bkf-ok { background:var(--green-dim); color:var(--green); border-radius:var(--radius-sm); padding:10px 12px; font-size:13px; margin-bottom:8px; }
+  .bkf-g { border:1px solid var(--border); border-radius:var(--radius-sm); margin-bottom:8px; background:var(--surface); }
+  .bkf-g > summary { list-style:none; cursor:pointer; padding:9px 12px; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; }
+  .bkf-g > summary::-webkit-details-marker { display:none; }
+  .bkf-g > summary::after { content:'▸'; margin-left:auto; color:var(--text-muted); transition:transform .2s; }
+  .bkf-g[open] > summary::after { transform:rotate(90deg); }
+  .bkf-gl { display:flex; align-items:center; gap:8px; font-size:13.5px; cursor:pointer; }
+  .bkf-gl input, .bkf-i input { width:16px; height:16px; accent-color:var(--accent); flex:0 0 auto; }
+  .bkf-n { font-size:12px; font-weight:600; background:var(--surface2); border:1px solid var(--border); border-radius:999px; padding:1px 9px; }
+  .bkf-d { font-size:12px; color:var(--text-muted); }
+  .bkf-lista { max-height:260px; overflow-y:auto; border-top:1px solid var(--border); }
+  .bkf-i { display:flex; gap:10px; align-items:flex-start; padding:6px 12px; border-top:1px solid var(--border); font-size:13px; cursor:pointer; }
+  .bkf-i:first-child { border-top:0; }
+  .bkf-i:hover { background:var(--surface2); }
+  .bkf-nm { flex:1 1 200px; min-width:0; } .bkf-nm small { display:block; color:var(--text-dim); font-size:11.5px; }
+  .bkf-mud { flex:1 1 260px; min-width:0; font-size:12.5px; color:var(--text-muted); } .bkf-mud small { display:block; color:var(--yellow); font-size:11.5px; }
+  #bkf-gravar { margin:6px 0 4px; }
+  #bkf-gravar:disabled { opacity:.45; cursor:not-allowed; }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -2724,7 +2834,7 @@
         <button class="empresa-btn gblog" id="btn-gblog" onclick="setEmpresa('GBLOG')">GBLOG</button>
       </div>
       <span class="topbar-user">Olá, <strong id="topbar-nome">—</strong></span>
-      <span class="versao-tag">v107</span>
+      <span class="versao-tag">v110</span>
       <button class="btn-ghost" id="btn-tema" onclick="alternarTema()" title="Alternar tema claro/escuro"><i class="ph ph-sun" id="icone-tema" aria-hidden="true"></i><span class="rot-curto" id="rotulo-tema">Claro</span></button>
       <button class="btn-ghost" onclick="trocarMinhaSenha()" title="Trocar minha senha" aria-label="Trocar minha senha"><i class="ph ph-key" aria-hidden="true"></i><span class="rot-curto">Senha</span></button>
       <button class="btn-ghost btn-sair" onclick="doLogout()"><i class="ph ph-sign-out" aria-hidden="true"></i>Sair</button>
@@ -3140,7 +3250,7 @@
               <span class="tool-card-chevron">▾</span>
             </button>
             <div class="tool-card-body"><div class="tool-card-body-inner">
-              <div style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">Remove pendências do Firebase pelo período e filial selecionados. Esta ação é irreversível.</div>
+              <div style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">Remove pendências do Firebase pelo período, filial e empresa selecionados — e, se preencher, só de um empregado. Esta ação é irreversível.</div>
               <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
                 <div class="field" style="min-width:140px;">
                   <label style="font-size:12px;color:var(--text-muted);font-weight:600;">Filial</label>
@@ -3163,6 +3273,10 @@
                     <option value="GBEX">GBEX</option>
                     <option value="GBLOG">GBLOG</option>
                   </select>
+                </div>
+                <div class="field" style="min-width:230px;flex:1;">
+                  <label style="font-size:12px;color:var(--text-muted);font-weight:600;">Empregado (opcional)</label>
+                  <input type="text" id="limp-pessoa" placeholder="Nome ou matrícula — vazio = todos" autocomplete="off" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:var(--font);font-size:13px;padding:7px 12px;border-radius:var(--radius-sm);outline:none;width:100%">
                 </div>
                 <button onclick="previewLimpeza()" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:var(--font);font-size:13px;padding:8px 16px;border-radius:var(--radius-sm);cursor:pointer;font-weight:600;">🔍 Verificar</button>
                 <button id="btn-executar-limpeza" onclick="executarLimpeza()" style="background:#c0392b;border:none;color:#fff;font-family:var(--font);font-size:13px;padding:8px 16px;border-radius:var(--radius-sm);cursor:pointer;font-weight:600;display:none;">🗑️ Excluir selecionados</button>
@@ -3419,7 +3533,7 @@
         <button class="subnav-btn active" id="cad-sub-logins" onclick="cadSub('logins')">🔐 Logins</button>
         <button class="subnav-btn" id="cad-sub-funcs" onclick="cadSub('funcs')">👤 Funcionários</button>
         <button class="subnav-btn" id="cad-sub-ho" onclick="cadSub('ho')">🏠 Home office</button>
-        <button class="subnav-btn" id="cad-sub-bk" onclick="cadSub('bk')">🗓️ Jornadas e PIS (backup)</button>
+        <button class="subnav-btn" id="cad-sub-bk" onclick="cadSub('bk')">🗓️ Backup do Fortes</button>
         <button class="subnav-btn" id="cad-sub-esc" onclick="cadSub('esc')">⏱️ Escalas 42h</button>
       </div>
       <div id="cad-pane-logins">
@@ -3516,10 +3630,10 @@
 
       <div id="cad-pane-bk" style="display:none">
         <div class="card">
-          <div class="card-title"><span class="dot"></span> Atualizar jornadas e PIS pelo backup do Fortes Ponto</div>
+          <div class="card-title"><span class="dot"></span> Atualizar empregados, jornadas e PIS pelo backup do Fortes Ponto</div>
           <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px;line-height:1.6">
             Envie o arquivo de backup do Fortes Ponto (<b>.zip</b> ou <b>.bt</b>) — um de cada empresa (GBEX e GBLOG), um por vez.
-            O app lê os horários, a jornada atual de cada funcionário e o PIS. Nada é gravado antes da sua confirmação.<br>
+            O app compara a <b>lista de empregados</b> (novos, desligados, filial e setor), os horários, a jornada atual de cada funcionário e o PIS. Nada é gravado antes da sua confirmação.<br>
             <span id="bk-ultima" style="color:var(--text-dim)"></span>
           </div>
           <input type="file" id="bk-arquivo" accept=".zip,.bt" onchange="bkAnalisar()" style="font-size:13px">
@@ -3541,11 +3655,7 @@
       </div>
 
       <div id="cad-pane-esc" style="display:none">
-        <div class="card">
-          <div class="card-title"><span class="dot"></span> Andamento — quem já enviou a nova escala de 42h</div>
-          <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px">Uma linha por filial. O gestor só consegue enviar quando todos os empregados dele têm escala. Use esta lista para cobrar quem ainda não enviou.</div>
-          <div id="e42-and"></div>
-        </div>
+        <div style="font-size:13px;color:var(--text-muted);margin-bottom:14px">📊 Para ver quem já enviou a nova escala, as escalas escolhidas e os empregados de cada uma, use <b>Jornadas → Acompanhamento 42h</b>.</div>
         <div class="card">
           <div class="card-title"><span class="dot"></span> Escalas de 42h (a partir de 16/12/2026)</div>
           <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px">São as escalas que o gestor vê para escolher na aba Jornadas. Cada escala tem no máximo 5 dias de trabalho, <b>cada dia com exatamente 8:24</b> (42:00 por semana).</div>
@@ -3588,24 +3698,23 @@
         <div class="subnav" style="margin-bottom:0">
           <button class="subnav-btn active" id="jor-sub-atual" onclick="jorSub('atual')">📋 Jornadas atuais</button>
           <button class="subnav-btn" id="jor-sub-nova" onclick="jorSub('nova')">🗓️ Nova escala 42h</button>
+          <button class="subnav-btn" id="jor-sub-acomp" onclick="jorSub('acomp')" style="display:none">📊 Acompanhamento 42h</button>
         </div>
-        <div style="display:flex;align-items:center;gap:8px"><label style="font-size:12px;color:var(--text-muted);font-weight:600">Filial:</label><select id="jor-filial" onchange="jorFilialMudou()" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:var(--font);font-size:13px;padding:8px 12px;border-radius:var(--radius-sm);outline:none"></select></div>
+        <div id="jor-filial-box" style="display:flex;align-items:center;gap:8px"><label style="font-size:12px;color:var(--text-muted);font-weight:600">Filial:</label><select id="jor-filial" onchange="jorFilialMudou()" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:var(--font);font-size:13px;padding:8px 12px;border-radius:var(--radius-sm);outline:none"></select></div>
       </div>
       <div class="subview active" id="jor-view-atual">
-      <div class="card" style="margin-bottom:20px">
-        <div class="card-title"><span class="dot"></span> Jornadas da filial</div>
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px">Clique em um quadro para abrir.</div>
+      <details class="card jor-col" id="jor-col-lista" style="margin-bottom:12px">
+        <summary class="card-title"><span class="dot"></span> Jornadas da filial <span class="jor-col-qtd" id="jor-lista-qtd"></span><span class="jor-col-seta" aria-hidden="true">▸</span></summary>
         <div style="font-size:12px;color:var(--text-dim);margin-bottom:14px">Somente consulta — alterações de jornada são feitas pelo RH no Fortes.</div>
-        <details id="jor-lista-det" style="border:1px solid var(--border);border-radius:var(--radius-sm)">
-          <summary style="cursor:pointer;padding:10px 12px;font-size:13px;font-weight:600;color:var(--text-muted)">Ver os horários desta filial <span id="jor-lista-qtd"></span></summary>
-          <div class="val-table-wrap" id="jor-lista" style="padding:0 6px 6px"></div>
-        </details>
-      </div>
-      <div class="card">
-        <div class="card-title"><span class="dot"></span> Jornada atual dos funcionários</div>
+        <div class="val-table-wrap" id="jor-lista"></div>
+      </details>
+      <details class="card jor-col" id="jor-col-func" style="margin-bottom:12px">
+        <summary class="card-title"><span class="dot"></span> Jornada atual dos funcionários <span class="jor-col-qtd" id="jor-func-qtd"></span><span class="jor-col-seta" aria-hidden="true">▸</span></summary>
         <input type="text" id="jor-busca" placeholder="Buscar funcionário..." oninput="debounceRender(renderJornadas)"
           style="background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:var(--font);font-size:13px;padding:7px 12px;border-radius:var(--radius-sm);outline:none;width:220px;margin-bottom:12px">
         <div class="val-table-wrap" id="jor-func"></div>
-      </div>
+      </details>
       <div class="card" id="jor-form-card" style="display:none;margin-top:20px;border:1px solid var(--accent)">
         <div class="card-title"><span class="dot"></span> Solicitar mudança de jornada</div>
         <div id="jor-form-func" style="font-size:13px;margin-bottom:12px"></div>
@@ -3630,15 +3739,22 @@
           <button class="btn-ghost" onclick="jorFecharForm()">Cancelar</button>
         </div>
       </div>
-      <div class="card" style="margin-top:20px">
-        <div class="card-title"><span class="dot"></span> Solicitações de mudança</div>
+      <details class="card jor-col" id="jor-col-solic" style="margin-top:12px">
+        <summary class="card-title"><span class="dot"></span> Solicitações de mudança <span class="jor-col-qtd" id="jor-solic-qtd"></span><span class="jor-col-seta" aria-hidden="true">▸</span></summary>
         <div class="val-table-wrap" id="jor-solic"><span style="font-size:13px;color:var(--text-dim)">Carregando...</span></div>
-      </div>
+      </details>
       </div>
       <div class="subview" id="jor-view-nova">
       <div class="card" id="je-card" style="margin-bottom:20px">
         <div class="card-title"><span class="dot"></span> Nova escala de 42 horas — a partir de 16/12/2026</div>
         <div id="je-box"></div>
+      </div>
+      </div>
+      <div class="subview" id="jor-view-acomp">
+      <div class="card">
+        <div class="card-title"><span class="dot"></span> <span>Acompanhamento da nova escala de 42h · <span id="ac-emp"></span></span></div>
+        <div class="ac-lead">Uma linha por filial. Clique na filial para ver as escalas escolhidas, quem está em cada uma e quem ainda falta. Para trocar de empresa, use GBEX/GBLOG no topo.</div>
+        <div id="ac-box"></div>
       </div>
       </div>
     </div>
@@ -3713,6 +3829,7 @@
   <div class="modal" style="width:640px">
     <div class="modal-title">↩ Devolver empregados ao gestor</div>
     <div id="jd-corpo" style="max-height:58vh;overflow:auto"></div>
+    <input class="je-in" id="jd-motivo" maxlength="200" placeholder="Motivo (opcional — o gestor vê)" style="width:100%;margin-top:12px">
     <div id="jd-resumo" style="font-size:13px;margin-top:12px"></div>
     <div class="modal-actions">
       <button class="btn-cancel" onclick="jorDevFechar()">Fechar</button>
@@ -3821,6 +3938,8 @@ function limparSessaoEmMemoria() {   // tudo que um usuário carregou e o próxi
   if (typeof vfResetar === 'function') vfResetar();
   if (typeof fxResetar === 'function') fxResetar();
   if (typeof jorDevFechar === 'function') jorDevFechar();
+  if (typeof acResetar === 'function') acResetar();
+  if (typeof bkfResetar === 'function') bkfResetar();
   const b = document.getElementById('cad-bloqueio'); if (b) b.remove();
 }
 function recarregarPagina() { location.reload(); }   // ponto único (os testes substituem)
@@ -7293,11 +7412,35 @@ async function importGravar() {
 // ─────────────────────────────────────────────
 let limpezaItensParaExcluir = []; // cache dos itens encontrados na verificação
 
+// v108 — filtro opcional por empregado. Só números = matrícula (com ou sem zeros à esquerda, sem o GBLOG_);
+// texto = parte do nome, sem diferença de acento/maiúscula. Empresa entra na identidade (GBEX e GBLOG
+// repetem matrículas): use o filtro Empresa para separar.
+function limpNorm(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ').trim(); }
+function limpPessoaBate(item, filtro) {
+  const f = String(filtro || '').trim(); if (!f) return true;
+  const cod = String(item.codigo || '').replace(/^GBLOG_/, '');
+  if (/^\d+$/.test(f)) return cod.replace(/^0+/, '') === f.replace(/^0+/, '');
+  const func = buscarFunc(item.codigo, item.empresa || currentEmpresa);
+  const nome = limpNorm(item.nome || (func && func.nome) || '');
+  return !!nome && nome.includes(limpNorm(f));
+}
+// Mudou qualquer filtro depois de Verificar: a lista antiga não vale mais (não dá para excluir com ela)
+function limpResetar() {
+  if (!limpezaItensParaExcluir.length) return;
+  limpezaItensParaExcluir = [];
+  const b = document.getElementById('btn-executar-limpeza'); if (b) b.style.display = 'none';
+  const p = document.getElementById('limp-preview'); if (p) p.innerHTML = '<span style="color:var(--text-dim)">Filtros alterados — clique em Verificar de novo.</span>';
+}
+['limp-filial', 'limp-data-ini', 'limp-data-fim', 'limp-empresa', 'limp-pessoa'].forEach(id => {
+  const el = document.getElementById(id); if (el) { el.addEventListener('input', limpResetar); el.addEventListener('change', limpResetar); }
+});
+
 async function previewLimpeza() {
   const filial = document.getElementById('limp-filial').value;
   const dataIni = document.getElementById('limp-data-ini').value;
   const dataFim = document.getElementById('limp-data-fim').value;
   const empresa = document.getElementById('limp-empresa').value;
+  const pessoa = (document.getElementById('limp-pessoa') || {}).value || '';
   const previewEl = document.getElementById('limp-preview');
   const btnExec = document.getElementById('btn-executar-limpeza');
 
@@ -7321,6 +7464,9 @@ async function previewLimpeza() {
       // Filtro de empresa
       if (empresa && (item.empresa || 'GBEX') !== empresa) continue;
 
+      // Filtro de empregado (v108)
+      if (pessoa.trim() && !limpPessoaBate(item, pessoa)) continue;
+
       // Filtro de filial (via funcionário)
       if (filial) {
         const func = buscarFunc(item.codigo, item.empresa || currentEmpresa);
@@ -7342,13 +7488,20 @@ async function previewLimpeza() {
     }
 
     let html = '<div style="margin-bottom:10px;font-weight:600;color:var(--text);">⚠️ ' + matches.length + ' pendência(s) encontrada(s):</div>';
+    if (pessoa.trim()) {
+      const pessoas = new Map();
+      matches.forEach(({item}) => { const k = (item.empresa || 'GBEX') + '|' + String(item.codigo || '').replace(/^GBLOG_/, ''); if (!pessoas.has(k)) pessoas.set(k, (item.nome || item.codigo) + ' (' + String(item.codigo || '').replace(/^GBLOG_/, '') + ' · ' + (item.empresa || 'GBEX') + ')'); });
+      html += pessoas.size > 1
+        ? '<div style="margin-bottom:10px;color:var(--yellow);font-weight:600;">⚠️ O filtro de empregado encontrou ' + pessoas.size + ' pessoas diferentes: ' + [...pessoas.values()].map(jorEsc).join('; ') + '. Confira ou digite a matrícula e escolha a empresa.</div>'
+        : '<div style="margin-bottom:10px;color:var(--text);">Empregado: <b>' + jorEsc([...pessoas.values()][0]) + '</b></div>';
+    }
     html += '<div style="max-height:200px;overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px;background:var(--surface2);font-size:12px;">';
     matches.forEach(({item}) => {
       const func = buscarFunc(item.codigo, item.empresa || currentEmpresa);
       const filialNome = func ? func.filial.replace('FILIAL - ','') : '?';
       html += '<div style="padding:3px 0;border-bottom:1px solid var(--border);">';
       html += '<span style="color:var(--text-muted)">' + (item.data_ref||'') + '</span> — ';
-      html += '<strong>' + (item.nome||item.codigo) + '</strong> ';
+      html += '<strong>' + (item.nome||item.codigo) + '</strong> <span style="color:var(--text-dim)">' + String(item.codigo||'').replace(/^GBLOG_/, '') + '</span> ';
       html += '<span style="color:var(--text-muted)">(' + filialNome + ' · ' + (item.empresa||'GBEX') + ')</span> ';
       html += '<span style="color:var(--yellow)">' + (item.horario||'') + '</span>';
       html += '</div>';
@@ -7366,7 +7519,8 @@ async function executarLimpeza() {
   const btnExec = document.getElementById('btn-executar-limpeza');
   const previewEl = document.getElementById('limp-preview');
 
-  const confirma = confirm('Confirma a exclusão de ' + limpezaItensParaExcluir.length + ' pendência(s)? Esta ação é irreversível.');
+  const pessoaTxt = ((document.getElementById('limp-pessoa') || {}).value || '').trim();
+  const confirma = confirm('Confirma a exclusão de ' + limpezaItensParaExcluir.length + ' pendência(s)' + (pessoaTxt ? ' (filtro de empregado: "' + pessoaTxt + '")' : '') + '? Esta ação é irreversível.');
   if (!confirma) return;
 
   btnExec.disabled = true;
@@ -7557,6 +7711,8 @@ async function jorRenderSolicitacoes() {
     .filter(s => s && (isAdmin || s.solicitante_cpf === currentUser.cpf))
     .sort((a, b) => ((a.status === 'pendente') === (b.status === 'pendente') ? 0 : a.status === 'pendente' ? -1 : 1)
       || (b.criado_em || '').localeCompare(a.criado_em || ''));
+  const qSol = document.getElementById('jor-solic-qtd'), nAg = lista.filter(s => s.status === 'pendente').length;
+  if (qSol) qSol.textContent = !lista.length ? '' : nAg ? nAg + ' aguardando' : lista.length + ' no total';
   if (!lista.length) { el.innerHTML = '<span style="font-size:13px;color:var(--text-dim)">Nenhuma solicitação ainda.</span>'; return; }
   const st = s => s.status === 'concluida' ? '<span style="color:var(--green)">✓ Feito no Fortes</span>' +
         (s.concluido_por ? '<br><span style="font-size:11px;color:var(--text-dim)">' + jorEsc(s.concluido_por) + '</span>' : '')
@@ -7597,11 +7753,12 @@ async function jorAdminAcao(id, acao) {
   jorRenderSolicitacoes();
 }
 
-// ═════════════ v107 — ADMIN devolve ao gestor só PARTE dos empregados de um pedido de escala 42h ═════════════
-// Antes só havia "Cancelar" (o pedido inteiro voltava e o gestor refazia todos, inclusive os certos).
-// Agora o admin marca os empregados errados: eles saem do pedido (ficam guardados em `devolvidos`, para
-// histórico) e voltam para a tela "Nova escala 42h" do gestor; os demais continuam no pedido.
-// Gravação: relê o pedido, confere que ninguém mexeu nele enquanto a janela estava aberta e grava o pedido
+// ═════════════ v107/v109 — ADMIN devolve ao gestor empregados de um pedido de escala 42h ═════════════
+// v107: devolver só PARTE dos empregados (os demais continuam no pedido).
+// v109: uma única função grava a devolução (jorDevGravar), usada pela janela das Solicitações e pelo
+// Acompanhamento 42h; vale também para pedido "Feito no Fortes" (com aviso: o Fortes precisa ser desfeito à mão);
+// guarda o motivo (o gestor vê) e a situação que o pedido tinha antes.
+// Gravação: relê o pedido, confere que ninguém mexeu nele desde que a tela foi aberta e grava o pedido
 // inteiro com if-match (ETag) — se outra pessoa alterou no meio, nada é gravado.
 const JD = { id: null, etag: null, ped: null, sel: new Set(), gravando: false };
 async function jorDevLer(id) {
@@ -7611,6 +7768,39 @@ async function jorDevLer(id) {
   return { val: await res.json(), etag };
 }
 function jorDevNomeEscala(p, id) { return id === JE_MANTER ? 'Manter a escala atual' : (((p.escalas || {})[id] || {}).nome || id); }
+function jorDevPodeDevolver(p) { return !!p && p.tipo === 'escala_42h' && (p.status === 'pendente' || p.status === 'concluida'); }
+// Devolve ao gestor os empregados `codigos` do pedido `id`. `esperado` = o pedido como estava na tela
+// (se o banco estiver diferente, não grava). Não pergunta nada: quem chama confirma antes.
+// Retorna { ok:true, devolvidos, ficam, cancelado, statusAnterior } ou { ok:false, motivo:'status'|'mudou'|'nenhum'|'conflito', atual, etag }.
+async function jorDevGravar(id, codigos, motivo, esperado) {
+  if (currentUser.filiais !== null) return { ok: false, motivo: 'admin' };
+  const r = await jorDevLer(id), p = r.val;
+  if (!jorDevPodeDevolver(p)) return { ok: false, motivo: 'status', atual: p, etag: r.etag };
+  if (esperado && jsonEstavel(p) !== jsonEstavel(esperado)) return { ok: false, motivo: 'mudou', atual: p, etag: r.etag };
+  const sel = new Set(codigos), emps = p.empregados || [];
+  const devolver = emps.filter(e => sel.has(e.codigo)), ficam = emps.filter(e => !sel.has(e.codigo));
+  if (!devolver.length) return { ok: false, motivo: 'nenhum', atual: p, etag: r.etag };
+  const agora = new Date().toISOString(), mot = String(motivo || '').trim().slice(0, 200);
+  const reg = devolver.map(e => ({ ...e, escala_nome: jorDevNomeEscala(p, e.escala_id), escala_texto: ((p.escalas || {})[e.escala_id] || {}).texto || '',
+    devolvido_por: currentUser.nome, devolvido_em: agora, motivo: mot, status_anterior: p.status }));
+  const novo = { ...p, devolvidos: [...(p.devolvidos || []), ...reg], atualizado_por: currentUser.nome, atualizado_em: agora };
+  if (ficam.length) {
+    novo.empregados = ficam;
+    const usadas = new Set(ficam.map(e => e.escala_id)), esc = {};
+    Object.entries(p.escalas || {}).forEach(([k, v]) => { if (usadas.has(k)) esc[k] = v; });
+    novo.escalas = esc;
+  } else {
+    Object.assign(novo, { status: 'cancelada', cancelado_por: currentUser.nome, cancelado_em: agora,
+      cancelado_motivo: 'todos os empregados devolvidos ao gestor' + (mot ? ' — ' + mot : '') });
+  }
+  try { await fbReq(JOR_NODE + '/' + id, 'PUT', novo, r.etag ? { 'if-match': r.etag } : undefined); }
+  catch (e) { if (e instanceof ErroBanco && e.status === 412) return { ok: false, motivo: 'conflito', atual: p, etag: r.etag }; throw e; }
+  return { ok: true, devolvidos: devolver, ficam: ficam.length, cancelado: !ficam.length, statusAnterior: p.status };
+}
+function jorDevMotivoTexto(m) {
+  return m === 'mudou' || m === 'conflito' ? 'o pedido foi alterado por outra pessoa' : m === 'status' ? 'o pedido foi cancelado'
+    : m === 'nenhum' ? 'os empregados já não estão no pedido' : 'erro';
+}
 async function jorDevAbrir(id) {
   if (currentUser.filiais !== null) return;   // só admin (a checagem fica aqui também, não só no botão)
   let r;
@@ -7618,8 +7808,9 @@ async function jorDevAbrir(id) {
   catch (e) { showToast('Não foi possível abrir o pedido (' + fbMsgErro(e) + ').', 'error'); return; }
   const p = r.val;
   if (!p || p.tipo !== 'escala_42h') { showToast('Pedido não encontrado.', 'error'); jorRenderSolicitacoes(); return; }
-  if (p.status !== 'pendente') { showToast('Este pedido não está mais pendente — não dá para devolver empregados.', 'error'); jorRenderSolicitacoes(); return; }
+  if (!jorDevPodeDevolver(p)) { showToast('Este pedido foi cancelado — não há empregados para devolver.', 'error'); jorRenderSolicitacoes(); return; }
   Object.assign(JD, { id, etag: r.etag, ped: p, sel: new Set() });
+  const mot = document.getElementById('jd-motivo'); if (mot) mot.value = '';
   jorDevDesenhar();
   document.getElementById('modal-devolver').classList.add('open');
 }
@@ -7633,7 +7824,8 @@ function jorDevDesenhar() {
   const emps = p.empregados || [], grupos = {};
   emps.forEach(e => (grupos[e.escala_id] = grupos[e.escala_id] || []).push(e));
   const cab = '<div style="font-size:13px;color:var(--text-muted);margin-bottom:12px">' + jorEsc((p.filial || '').replace('FILIAL - ', '')) + ' (' + jorEsc(p.empresa || 'GBEX') + ') · enviado por ' + jorEsc(p.solicitante || '—') + ' em ' + jorEsc(fmtDataHora(p.criado_em)) +
-    '<br>Marque os empregados que o gestor precisa refazer. Eles voltam para a aba <b>Nova escala 42h</b> do gestor; os outros continuam neste pedido.</div>';
+    '<br>Marque os empregados que o gestor precisa refazer. Eles voltam para a aba <b>Nova escala 42h</b> do gestor, com um aviso; os outros continuam neste pedido.</div>' +
+    (p.status === 'concluida' ? '<div class="jd-aviso-fortes">⚠️ Este pedido já está como <b>Feito no Fortes</b>: a jornada destes empregados JÁ FOI alterada no Fortes. Depois de devolver, desfaça lá à mão.</div>' : '');
   const blocos = Object.entries(grupos).map(([gid, lista]) => {
     const todos = lista.every(e => JD.sel.has(e.codigo));
     return '<div style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;margin-bottom:8px">' +
@@ -7658,40 +7850,35 @@ function jorDevResumo() {
 }
 async function jorDevConfirmar() {
   if (JD.gravando || !JD.id || !JD.sel.size || currentUser.filiais !== null) return;
-  const id = JD.id, sel = new Set(JD.sel);
+  const id = JD.id, p = JD.ped, sel = new Set(JD.sel);
+  const emps = p.empregados || [], devolver = emps.filter(e => sel.has(e.codigo)), ficam = emps.length - devolver.length;
+  if (!devolver.length) return;
+  const lista = devolver.slice(0, 15).map(e => '• ' + e.nome).join('\n') + (devolver.length > 15 ? '\n• … e mais ' + (devolver.length - 15) : '');
+  const fortes = p.status === 'concluida'
+    ? '\n\n⚠️ ATENÇÃO: este pedido já está como "Feito no Fortes". A jornada destes empregados JÁ FOI ALTERADA no Fortes — desfaça lá à mão.'
+    : '\nSe o RH já alterou algum deles no Fortes, corrija lá também.';
+  const msg = ficam
+    ? 'Devolver ' + devolver.length + ' empregado(s) ao gestor?\n\n' + lista + '\n\nEles voltam para a aba "Nova escala 42h" do gestor, que verá um aviso no app. Os outros ' + ficam + ' continuam neste pedido.' + fortes
+    : 'Todos os empregados foram marcados. O pedido inteiro será CANCELADO e todos voltam para o gestor.' + fortes + '\n\nConfirmar?';
+  if (!confirm(msg)) return;
+  const motEl = document.getElementById('jd-motivo'), motivo = motEl ? motEl.value : '';
   JD.gravando = true; jorDevResumo();
   try {
-    const r = await jorDevLer(id), p = r.val;
-    if (!p || p.tipo !== 'escala_42h' || p.status !== 'pendente') { showToast('Este pedido não está mais pendente (alguém concluiu ou cancelou). Nada foi alterado.', 'error'); jorDevFechar(); jorRenderSolicitacoes(); return; }
-    if (jsonEstavel(p) !== jsonEstavel(JD.ped)) {
-      JD.ped = p; JD.etag = r.etag; JD.sel = new Set([...sel].filter(c => (p.empregados || []).some(e => e.codigo === c)));
+    const r = await jorDevGravar(id, [...sel], motivo, p);
+    if (r.ok) {
+      showToast('✅ ' + r.devolvidos.length + ' empregado(s) devolvido(s) ao gestor. Ele já pode cadastrar de novo na aba "Nova escala 42h".' + (r.statusAnterior === 'concluida' ? ' Lembre de desfazer no Fortes.' : ''), 'success');
+      jorDevFechar();
+    } else if (r.motivo === 'mudou') {
+      JD.ped = r.atual; JD.etag = r.etag; JD.sel = new Set([...sel].filter(c => (r.atual.empregados || []).some(e => e.codigo === c)));
       showToast('O pedido foi alterado por outra pessoa enquanto esta janela estava aberta. Confira as marcações e confirme de novo. Nada foi alterado.', 'error');
-      jorDevDesenhar(); return;
+      jorDevDesenhar();
+    } else if (r.motivo === 'conflito') {
+      showToast('O pedido foi alterado por outra pessoa agora há pouco. Nada foi alterado — abra de novo e confira.', 'error');
+    } else if (r.motivo === 'status') {
+      showToast('Este pedido foi cancelado enquanto a janela estava aberta. Nada foi alterado.', 'error'); jorDevFechar();
     }
-    const emps = p.empregados || [], devolver = emps.filter(e => sel.has(e.codigo)), ficam = emps.filter(e => !sel.has(e.codigo));
-    if (!devolver.length) return;
-    const lista = devolver.slice(0, 15).map(e => '• ' + e.nome).join('\n') + (devolver.length > 15 ? '\n• … e mais ' + (devolver.length - 15) : '');
-    const msg = ficam.length
-      ? 'Devolver ' + devolver.length + ' empregado(s) ao gestor?\n\n' + lista + '\n\nEles voltam para a aba "Nova escala 42h" do gestor. Os outros ' + ficam.length + ' continuam neste pedido.\nSe o RH já alterou algum deles no Fortes, corrija lá também.'
-      : 'Todos os empregados foram marcados. O pedido inteiro será CANCELADO e todos voltam para o gestor.\nSe o RH já alterou algum deles no Fortes, corrija lá também.\n\nConfirmar?';
-    if (!confirm(msg)) return;
-    const agora = new Date().toISOString();
-    const reg = devolver.map(e => ({ ...e, escala_nome: jorDevNomeEscala(p, e.escala_id), escala_texto: ((p.escalas || {})[e.escala_id] || {}).texto || '', devolvido_por: currentUser.nome, devolvido_em: agora }));
-    const novo = { ...p, devolvidos: [...(p.devolvidos || []), ...reg], atualizado_por: currentUser.nome, atualizado_em: agora };
-    if (ficam.length) {
-      novo.empregados = ficam;
-      const usadas = new Set(ficam.map(e => e.escala_id)), esc = {};
-      Object.entries(p.escalas || {}).forEach(([k, v]) => { if (usadas.has(k)) esc[k] = v; });
-      novo.escalas = esc;
-    } else {
-      Object.assign(novo, { status: 'cancelada', cancelado_por: currentUser.nome, cancelado_em: agora, cancelado_motivo: 'todos os empregados devolvidos ao gestor' });
-    }
-    await fbReq(JOR_NODE + '/' + id, 'PUT', novo, r.etag ? { 'if-match': r.etag } : undefined);
-    showToast('✅ ' + devolver.length + ' empregado(s) devolvido(s) ao gestor. Ele já pode cadastrar de novo na aba "Nova escala 42h".', 'success');
-    jorDevFechar();
   } catch (e) {
-    showToast(e instanceof ErroBanco && e.status === 412 ? 'O pedido foi alterado por outra pessoa agora há pouco. Nada foi alterado — abra de novo e confira.'
-      : 'Não foi possível devolver (' + fbMsgErro(e) + '). Nada foi alterado.', 'error');
+    showToast('Não foi possível devolver (' + fbMsgErro(e) + '). Nada foi alterado.', 'error');
   } finally {
     JD.gravando = false;
     if (JD.ped) jorDevResumo();
@@ -7702,7 +7889,224 @@ async function jorDevConfirmar() {
 function jorDevInfo(s) {
   const d = s.devolvidos || []; if (!d.length) return '';
   return '<details style="margin:4px 0 2px"><summary style="cursor:pointer;font-size:12px;color:var(--yellow)">↩ ' + d.length + ' devolvido(s) ao gestor para refazer</summary><div style="font-size:11.5px;color:var(--text-muted);padding:4px 0 4px 14px">' +
-    d.map(e => jorEsc(e.nome) + ' <span style="color:var(--text-dim)">(' + jorEsc(e.escala_nome || '') + ' · por ' + jorEsc(e.devolvido_por || '') + ' em ' + jorEsc(fmtDataHora(e.devolvido_em)) + ')</span>').join('<br>') + '</div></details>';
+    d.map(e => jorEsc(e.nome) + ' <span style="color:var(--text-dim)">(' + jorEsc(e.escala_nome || '') + ' · por ' + jorEsc(e.devolvido_por || '') + ' em ' + jorEsc(fmtDataHora(e.devolvido_em)) + (e.motivo ? ' · motivo: ' + jorEsc(e.motivo) : '') + ')</span>').join('<br>') + '</div></details>';
+}
+
+// ═════════════ v109 — Jornadas → 📊 Acompanhamento 42h (só admin) ═════════════
+// Uma linha por filial da empresa ativa (GBEX/GBLOG pelo botão do topo): situação, "X de Y", gestores e último envio.
+// Ao abrir a filial: as escalas escolhidas (juntando todos os pedidos da filial) com os empregados de cada uma,
+// quem ainda está sem escala (e qual gestor deveria enviar) e o "desfazer" (devolver marcados ou tudo da filial).
+// Só lê /usuarios e /solicitacoes_jornada; a única gravação é a devolução, pela mesma jorDevGravar das Solicitações.
+const AC = { pedidos: {}, linhas: [], filtro: 'todas', aberto: null, sel: new Set(), motivo: '', gravando: false, empresa: null, tok: 0 };
+const AC_ORDEM = { nao: 0, parcial: 1, ok: 2 };
+function acResetar() {
+  Object.assign(AC, { pedidos: {}, linhas: [], filtro: 'todas', aberto: null, sel: new Set(), motivo: '', gravando: false, empresa: null });
+  AC.tok++;
+  const b = document.getElementById('ac-box'); if (b) b.innerHTML = '';
+}
+function acFil(s) { return String(s || '').replace('FILIAL - ', ''); }
+function acCalcular(usuarios, pedidos, empresa) {
+  const gest = Object.entries(usuarios || {}).filter(([cpf, u]) => u && !u.admin && u.perfil !== 'empregado' && u.ativo !== false)
+    .map(([cpf, u]) => ({ nome: u.nome || cpf, email: u.email || '', u: usuarioDoBanco(u) }));
+  const F = {};
+  const fil = nome => (F[nome] = F[nome] || { filial: nome, funcs: [], escalas: {}, envios: [], com: new Set() });
+  FUNCIONARIOS.forEach(f => { if ((f.empresa || 'GBEX') === empresa && f.filial) fil(f.filial).funcs.push(f); });   // só ativos (desligado sai da lista)
+  const todos = Object.entries(pedidos || {}).filter(([id, p]) => p && p.tipo === 'escala_42h' && (p.empresa || 'GBEX') === empresa && p.filial);
+  const ultEnvio = {}, devs = {};
+  todos.forEach(([id, p]) => {
+    (p.empregados || []).forEach(e => { const k = p.filial + '|' + e.codigo; if (String(p.criado_em || '') > String(ultEnvio[k] || '')) ultEnvio[k] = p.criado_em || ''; });
+    (p.devolvidos || []).forEach(d => { const k = p.filial + '|' + d.codigo; if (!devs[k] || String(d.devolvido_em || '') > String(devs[k].devolvido_em || '')) devs[k] = d; });
+    if (p.status === 'cancelada') return;
+    const L = fil(p.filial);
+    L.envios.push({ id, por: p.solicitante || '', em: p.criado_em || '', status: p.status });
+    (p.empregados || []).forEach(e => {
+      const o = (p.escalas || {})[e.escala_id] || {}, manter = e.escala_id === JE_MANTER;
+      const k = manter ? JE_MANTER : (o.nome || e.escala_id) + '|' + (o.texto || '');   // mesma escala em pedidos diferentes fica junta
+      const g = L.escalas[k] = L.escalas[k] || { chave: k, nome: jorDevNomeEscala(p, e.escala_id), texto: manter ? 'Continua com a escala que já tem hoje' : (o.texto || ''), emps: [] };
+      g.emps.push({ codigo: e.codigo, nome: e.nome || e.codigo, setor: e.setor || '', jornada_atual: e.jornada_atual || '', pedido: id, status: p.status, por: p.solicitante || '', em: p.criado_em || '' });
+      L.com.add(e.codigo);
+    });
+  });
+  return Object.values(F).map(L => {
+    const ativos = new Set(L.funcs.map(f => f.codigo));
+    const escalas = Object.values(L.escalas);
+    escalas.forEach(g => { g.emps.forEach(e => { e.foraLista = !ativos.has(e.codigo); }); g.emps.sort((a, b) => String(a.nome).localeCompare(String(b.nome))); });
+    escalas.sort((a, b) => ((a.chave === JE_MANTER) - (b.chave === JE_MANTER)) || (b.emps.length - a.emps.length) || String(a.nome).localeCompare(String(b.nome)));
+    const sem = L.funcs.filter(f => !L.com.has(f.codigo)).sort((a, b) => a.nome.localeCompare(b.nome)).map(f => {
+      const d = devs[L.filial + '|' + f.codigo], ue = ultEnvio[L.filial + '|' + f.codigo];
+      return { codigo: f.codigo, nome: f.nome, setor: f.setor || '', jornada_atual: JORNADA_FUNC[f.codigo] || '',
+               gestores: gest.filter(g => regraAcessoVe(g.u, f.codigo, f.filial, f.setor)).map(g => g.nome),
+               devolvido: d && !(ue && String(ue) > String(d.devolvido_em || '')) ? d : null };
+    });
+    const total = L.funcs.length, feitos = L.funcs.filter(f => L.com.has(f.codigo)).length;
+    const status = !feitos && !L.envios.length ? 'nao' : feitos >= total ? 'ok' : 'parcial';
+    const gestores = gest.filter(g => L.funcs.some(f => regraAcessoVe(g.u, f.codigo, f.filial, f.setor))).map(g => ({ nome: g.nome, email: g.email }));
+    const ultimo = L.envios.slice().sort((a, b) => String(b.em).localeCompare(String(a.em)))[0] || null;
+    return { filial: L.filial, total, feitos, faltam: Math.max(0, total - feitos), status, escalas, sem, envios: L.envios, ultimo, gestores,
+             nEsc: escalas.reduce((t, g) => t + g.emps.length, 0) };
+  }).sort((a, b) => (AC_ORDEM[a.status] - AC_ORDEM[b.status]) || a.filial.localeCompare(b.filial));
+}
+async function acCarregar() {
+  const box = document.getElementById('ac-box'); if (!box) return;
+  if (currentUser.filiais !== null) { box.innerHTML = ''; return; }   // só admin
+  acLigar();
+  const emp = currentEmpresa, tok = ++AC.tok;
+  document.getElementById('ac-emp').textContent = emp;
+  if (AC.empresa !== emp) { AC.aberto = null; AC.sel = new Set(); AC.motivo = ''; }
+  if (!AC.linhas.length || AC.empresa !== emp) box.innerHTML = '<div class="ac-vazio">Carregando…</div>';
+  let u, p;
+  try { [u, p] = await Promise.all([e42Json('usuarios'), e42Json('solicitacoes_jornada')]); }
+  catch (e) { if (tok === AC.tok) box.innerHTML = '<div class="ac-vazio" style="color:var(--red)">Não foi possível carregar o acompanhamento (' + jorEsc(e.message) + ').</div>'; return; }
+  if (tok !== AC.tok) return;   // outra carga começou depois desta (ex.: troca de empresa)
+  AC.pedidos = p || {}; AC.linhas = acCalcular(u || {}, AC.pedidos, emp); AC.empresa = emp;
+  const x = AC.linhas.find(l => l.filial === AC.aberto);
+  if (!x) AC.aberto = null;
+  const vale = new Set(); if (x) x.escalas.forEach(g => g.emps.forEach(e => vale.add(e.pedido + '|' + e.codigo)));
+  AC.sel = new Set([...AC.sel].filter(k => vale.has(k)));
+  acDesenhar();
+}
+function acItem(x, k) { for (const g of x.escalas) for (const e of g.emps) if (e.pedido + '|' + e.codigo === k) return e; return null; }
+function acTag(x) {
+  return x.status === 'ok' ? '<span class="ac-tag ok">✅ Concluída</span>' : x.status === 'parcial' ? '<span class="ac-tag par">🟡 Faltam ' + x.faltam + '</span>' : '<span class="ac-tag nao">⛔ Não iniciada</span>';
+}
+function acDesenhar() {
+  const box = document.getElementById('ac-box'); if (!box) return;
+  const L = AC.linhas, ok = L.filter(x => x.status === 'ok').length, par = L.filter(x => x.status === 'parcial').length, nao = L.filter(x => x.status === 'nao').length;
+  const vis = L.filter(x => AC.filtro === 'todas' || (AC.filtro === 'faltam' ? x.status !== 'ok' : x.status === 'ok'));
+  const bt = (f, t) => '<button type="button" class="ac-filtro' + (AC.filtro === f ? ' on' : '') + '" data-ac-filtro="' + f + '">' + t + '</button>';
+  box.innerHTML = '<div class="ac-resumo"><div class="ac-num"><b>' + ok + '</b> de ' + L.length + ' filiais concluídas</div><div class="ac-chips"><span class="ac-chip par">🟡 ' + par + ' em andamento</span><span class="ac-chip nao">⛔ ' + nao + (nao === 1 ? ' não iniciou' : ' não iniciaram') + '</span></div></div>' +
+    '<div class="ac-ferr">' + bt('todas', 'Todas') + bt('faltam', 'Faltam') + bt('ok', 'Concluídas') + '<span class="ac-esp"></span>' +
+    '<button type="button" class="btn-ghost ac-pq" data-ac-acao="atualizar">↻ Atualizar</button><button type="button" class="btn-ghost ac-pq" data-ac-acao="excel">📊 Excel detalhado</button></div>' +
+    (vis.length ? vis.map(acLinhaHTML).join('') : '<div class="ac-vazio">Nenhuma filial neste filtro.</div>');
+}
+function acLinhaHTML(x) {
+  const on = AC.aberto === x.filial, pct = x.total ? Math.round(x.feitos / x.total * 100) : (x.status === 'ok' ? 100 : 0);
+  const gest = x.gestores.length ? x.gestores.map(g => jorEsc(g.nome) + (g.email ? ' <small>' + jorEsc(g.email) + '</small>' : ' <small class="ac-sem">sem e-mail</small>')).join('<br>') : '<span class="ac-sem">nenhum gestor cadastrado</span>';
+  return '<div class="ac-fil' + (on ? ' on' : '') + '"><button type="button" class="ac-cab" data-ac-f="' + jorEsc(x.filial) + '" aria-expanded="' + on + '">' +
+    '<span class="ac-nome">' + jorEsc(acFil(x.filial)) + '</span>' + acTag(x) +
+    '<span class="ac-prog"><span class="ac-barra' + (x.status === 'ok' ? ' cheia' : '') + '"><i style="width:' + pct + '%"></i></span><span class="ac-x"><b>' + x.feitos + '</b> de ' + x.total + ' com escala</span></span>' +
+    '<span class="ac-gest">' + gest + '</span>' +
+    '<span class="ac-ult">' + (x.ultimo ? 'Último envio<br><b>' + jorEsc(fmtDataHora(x.ultimo.em)) + '</b>' : '<span class="ac-sem">nenhum envio</span>') + '</span>' +
+    '<span class="ac-seta" aria-hidden="true">▸</span></button>' + (on ? '<div class="ac-corpo">' + acCorpoHTML(x) + '</div>' : '') + '</div>';
+}
+function acCorpoHTML(x) {
+  const escHTML = x.escalas.length ? x.escalas.map(g => {
+    const ks = g.emps.map(e => e.pedido + '|' + e.codigo), todos = ks.length > 0 && ks.every(k => AC.sel.has(k));
+    return '<div class="ac-esc"><label class="ac-esc-cab"><input type="checkbox" class="ac-g" data-k="' + jorEsc(g.chave) + '"' + (todos ? ' checked' : '') + '>' +
+      '<span><b>' + jorEsc(g.nome) + '</b> · ' + g.emps.length + ' empregado' + (g.emps.length > 1 ? 's' : '') + '<small>' + jorEsc(g.texto) + '</small></span></label>' +
+      g.emps.map(e => {
+        const k = e.pedido + '|' + e.codigo;
+        return '<label class="ac-emp"><input type="checkbox" class="ac-e" data-s="' + jorEsc(k) + '"' + (AC.sel.has(k) ? ' checked' : '') + '>' +
+          '<span class="ac-emp-n"><b>' + jorEsc(e.nome) + '</b><small>' + jorEsc(e.codigo) + (e.setor ? ' · ' + jorEsc(e.setor) : '') + (e.jornada_atual ? ' · jornada atual ' + jorEsc(e.jornada_atual) : '') + '</small></span>' +
+          '<span class="ac-emp-i">' + (e.status === 'concluida' ? '<span class="ac-st ok">Feito no Fortes</span>' : '<span class="ac-st ag">Aguardando RH</span>') +
+          '<small>enviado por ' + jorEsc(e.por || '—') + ' em ' + jorEsc(fmtDataHora(e.em)) + '</small>' + (e.foraLista ? '<small class="ac-sem">não está mais na lista de empregados</small>' : '') + '</span></label>';
+      }).join('') + '</div>';
+  }).join('') : '<div class="ac-vazio">Nenhum empregado desta filial tem escala enviada ainda.</div>';
+  const semHTML = x.sem.length ? x.sem.map(s => '<div class="ac-semesc"><span class="ac-emp-n"><b>' + jorEsc(s.nome) + '</b><small>' + jorEsc(s.codigo) + (s.setor ? ' · ' + jorEsc(s.setor) : '') + '</small></span>' +
+      '<span class="ac-emp-i">' + (s.gestores.length ? '<span>Quem deve enviar: <b>' + jorEsc(s.gestores.join(', ')) + '</b></span>' : '<span class="ac-alerta">⚠️ nenhum gestor vê este empregado</span>') +
+      (s.devolvido ? '<small class="ac-dev">↩ devolvido pelo RH em ' + jorEsc(fmtDataHora(s.devolvido.devolvido_em)) + (s.devolvido.motivo ? ' — ' + jorEsc(s.devolvido.motivo) : '') + '</small>' : '') + '</span></div>').join('')
+    : '<div class="ac-ok">✓ Todos os empregados desta filial já têm escala.</div>';
+  const n = AC.sel.size, conc = [...AC.sel].filter(k => { const e = acItem(x, k); return e && e.status === 'concluida'; }).length;
+  return '<div class="ac-sec"><div class="ac-h">Escalas escolhidas <small>' + x.nEsc + ' empregado(s) em ' + x.escalas.length + ' escala(s)</small></div>' + escHTML + '</div>' +
+    '<div class="ac-sec"><div class="ac-h">Ainda sem escala <small>' + x.sem.length + '</small></div>' + semHTML + '</div>' +
+    (x.escalas.length ? '<div class="ac-acoes"><div class="ac-acoes-t"><b>Desfazer:</b> marque acima quem o gestor precisa refazer. Eles voltam para a aba "Nova escala 42h" dele, com um aviso. Os outros continuam valendo.</div>' +
+      '<input class="je-in" id="ac-motivo" maxlength="200" placeholder="Motivo (opcional — o gestor vê)" value="' + jorEsc(AC.motivo) + '">' +
+      (conc ? '<div class="ac-aviso">⚠️ ' + conc + ' marcado(s) já estão como "Feito no Fortes": a jornada deles já foi alterada no Fortes e terá de ser desfeita lá à mão.</div>' : '') +
+      '<div class="ac-btns"><button type="button" class="btn-afdt" data-ac-acao="devolver"' + (n && !AC.gravando ? '' : ' disabled') + '>↩ Devolver marcados ao gestor' + (n ? ' (' + n + ')' : '') + '</button>' +
+      '<button type="button" class="btn-ghost" data-ac-acao="tudo"' + (AC.gravando ? ' disabled' : '') + '>Desfazer tudo desta filial</button></div></div>' : '');
+}
+function acLigar() {
+  const box = document.getElementById('ac-box'); if (!box || box.dataset.ligado) return;
+  box.dataset.ligado = '1';
+  box.addEventListener('click', ev => {
+    const f = ev.target.closest('[data-ac-f]');
+    if (f) { const fil = f.dataset.acF; AC.aberto = AC.aberto === fil ? null : fil; AC.sel = new Set(); AC.motivo = ''; acDesenhar(); return; }
+    const fl = ev.target.closest('[data-ac-filtro]');
+    if (fl) { AC.filtro = fl.dataset.acFiltro; acDesenhar(); return; }
+    const a = ev.target.closest('[data-ac-acao]'); if (!a || a.disabled) return;
+    const q = a.dataset.acAcao;
+    if (q === 'atualizar') acCarregar(); else if (q === 'excel') acExcel(); else if (q === 'devolver') acDevolver(false); else if (q === 'tudo') acDevolver(true);
+  });
+  box.addEventListener('change', ev => {
+    const t = ev.target, x = AC.linhas.find(l => l.filial === AC.aberto); if (!x || AC.gravando) return;
+    if (t.classList.contains('ac-e')) { if (t.checked) AC.sel.add(t.dataset.s); else AC.sel.delete(t.dataset.s); acDesenhar(); }
+    else if (t.classList.contains('ac-g')) {
+      const g = x.escalas.find(y => y.chave === t.dataset.k);
+      if (g) g.emps.forEach(e => { const k = e.pedido + '|' + e.codigo; if (t.checked) AC.sel.add(k); else AC.sel.delete(k); });
+      acDesenhar();
+    }
+  });
+  box.addEventListener('input', ev => { if (ev.target.id === 'ac-motivo') AC.motivo = ev.target.value; });
+}
+async function acDevolver(tudo) {
+  if (AC.gravando || currentUser.filiais !== null) return;
+  const x = AC.linhas.find(l => l.filial === AC.aberto); if (!x) return;
+  const itens = [];
+  x.escalas.forEach(g => g.emps.forEach(e => { if (tudo || AC.sel.has(e.pedido + '|' + e.codigo)) itens.push(e); }));
+  if (!itens.length) return;
+  const porPed = {}; itens.forEach(e => (porPed[e.pedido] = porPed[e.pedido] || []).push(e));
+  const conc = itens.filter(e => e.status === 'concluida').length;
+  const lista = itens.slice(0, 15).map(e => '• ' + e.nome).join('\n') + (itens.length > 15 ? '\n• … e mais ' + (itens.length - 15) : '');
+  const msg = (tudo ? 'DESFAZER TUDO de ' + acFil(x.filial) + ' (' + AC.empresa + ')?\n\nTodos os ' + itens.length + ' empregado(s) com escala enviada voltam para o gestor:\n\n'
+                    : 'Devolver ' + itens.length + ' empregado(s) ao gestor?\n\n') + lista +
+    '\n\nEles voltam para a aba "Nova escala 42h" do gestor, que verá um aviso no app.' +
+    (conc ? '\n\n⚠️ ATENÇÃO: ' + conc + ' deles já estão como "Feito no Fortes". A jornada deles JÁ FOI ALTERADA no Fortes — desfaça lá à mão.' : '');
+  if (!confirm(msg)) return;
+  AC.gravando = true; acDesenhar();
+  let feitos = 0; const falhas = [];
+  for (const [id, emps] of Object.entries(porPed)) {
+    const quem = emps.length + ' de ' + (emps[0].por || 'um pedido');
+    try {
+      const r = await jorDevGravar(id, emps.map(e => e.codigo), AC.motivo, AC.pedidos[id]);
+      if (r.ok) feitos += r.devolvidos.length; else falhas.push(quem + ' (' + jorDevMotivoTexto(r.motivo) + ')');
+    } catch (e) { falhas.push(quem + ' (' + fbMsgErro(e) + ')'); }
+  }
+  AC.gravando = false; AC.sel = new Set();
+  if (!falhas.length) {
+    AC.motivo = '';
+    showToast('✅ ' + feitos + ' empregado(s) devolvido(s) ao gestor. Ele vê o aviso na aba "Nova escala 42h".' + (conc ? ' Lembre de desfazer no Fortes os que já estavam feitos.' : ''), 'success');
+  } else {
+    showToast((feitos ? '⚠️ ' + feitos + ' devolvido(s), mas não foi possível devolver ' : '⚠️ Não foi possível devolver ') + falhas.join('; ') + '. A lista foi atualizada — confira e tente de novo.', 'error');
+  }
+  await acCarregar();
+}
+function acExcel() {
+  if (typeof XLSX === 'undefined') { showToast('Biblioteca de Excel não carregou. Recarregue a página.', 'error'); return; }
+  if (!AC.linhas.length) { showToast('Nada para exportar.', 'error'); return; }
+  const sit = { ok: 'Concluída', parcial: 'Em andamento', nao: 'Não iniciada' }, emp = AC.empresa, emps = [];
+  AC.linhas.forEach(x => {
+    x.escalas.forEach(g => g.emps.forEach(e => emps.push({ Empresa: emp, Filial: acFil(x.filial), Setor: e.setor, 'Matrícula': e.codigo, Nome: e.nome,
+      'Situação': e.status === 'concluida' ? 'Feito no Fortes' : 'Aguardando RH', 'Escala escolhida': g.nome, 'Horários': g.chave === JE_MANTER ? '' : g.texto,
+      'Jornada atual (Fortes)': e.jornada_atual, 'Enviado por': e.por, 'Data do envio': fmtDataHora(e.em), 'Observação': e.foraLista ? 'Não está mais na lista de empregados' : '' })));
+    x.sem.forEach(s => emps.push({ Empresa: emp, Filial: acFil(x.filial), Setor: s.setor, 'Matrícula': s.codigo, Nome: s.nome, 'Situação': 'Sem escala', 'Escala escolhida': '', 'Horários': '',
+      'Jornada atual (Fortes)': s.jornada_atual, 'Enviado por': '', 'Data do envio': '',
+      'Observação': (s.gestores.length ? 'Quem deve enviar: ' + s.gestores.join(', ') : 'Nenhum gestor vê este empregado') + (s.devolvido ? ' · devolvido pelo RH em ' + fmtDataHora(s.devolvido.devolvido_em) + (s.devolvido.motivo ? ' (' + s.devolvido.motivo + ')' : '') : '') }));
+  });
+  const resumo = AC.linhas.map(x => ({ Empresa: emp, Filial: acFil(x.filial), 'Situação': sit[x.status], Empregados: x.total, 'Com escala': x.feitos, Faltam: x.faltam,
+    'Último envio': x.ultimo ? fmtDataHora(x.ultimo.em) : '', 'Enviado por': x.ultimo ? x.ultimo.por : '', Gestores: x.gestores.map(g => g.nome).join('; '), 'E-mails': x.gestores.map(g => g.email).filter(Boolean).join('; ') }));
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(resumo), 'Resumo por filial');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(emps), 'Empregados');
+  XLSX.writeFile(wb, 'Escala_42h_' + emp + '_' + new Date().toISOString().slice(0, 10) + '.xlsx');
+}
+
+// ── Gestor: aviso no topo de "Nova escala 42h" quando o RH devolveu empregados para refazer ──
+// Um empregado sai do aviso quando volta a estar num pedido enviado depois da devolução.
+function jeCalcDevolvidos(pend, filial) {
+  const devs = {}, ult = {};
+  Object.values(JE.pedidos || {}).forEach(p => {
+    if (!p || p.tipo !== 'escala_42h' || (p.empresa || 'GBEX') !== currentEmpresa || p.filial !== filial) return;
+    (p.empregados || []).forEach(e => { if (String(p.criado_em || '') > String(ult[e.codigo] || '')) ult[e.codigo] = p.criado_em || ''; });
+    (p.devolvidos || []).forEach(d => { if (!devs[d.codigo] || String(d.devolvido_em || '') > String(devs[d.codigo].devolvido_em || '')) devs[d.codigo] = d; });
+  });
+  return pend.filter(f => devs[f.codigo] && !(ult[f.codigo] && String(ult[f.codigo]) > String(devs[f.codigo].devolvido_em || '')))
+    .map(f => ({ codigo: f.codigo, nome: f.nome, escala_nome: devs[f.codigo].escala_nome || '', motivo: devs[f.codigo].motivo || '', em: devs[f.codigo].devolvido_em || '' }));
+}
+function jeAvisoDev() {
+  const d = (JE.st && JE.st.devolvidos) || []; if (!d.length) return '';
+  return '<div class="je-dev" role="status"><div class="je-dev-t">↩ O RH devolveu ' + d.length + ' empregado' + (d.length > 1 ? 's' : '') + ' para você refazer</div>' +
+    '<div class="je-dev-s">Escolha de novo a escala ' + (d.length > 1 ? 'deles' : 'dele') + ' abaixo e envie. Quem você já enviou e não está nesta lista continua valendo.</div><ul>' +
+    d.map(x => '<li><b>' + e42Esc(x.nome) + '</b> <span>— tinha ido para: ' + e42Esc(x.escala_nome || '—') + (x.motivo ? ' · motivo: ' + e42Esc(x.motivo) : '') + '</span></li>').join('') + '</ul></div>';
 }
 
 // Busca enquanto digita: espera o usuário parar de digitar antes de redesenhar
@@ -7802,7 +8206,6 @@ async function e42CadRender() {
   const faltam = e42ModelosPendentes().length + e42ModelosObsoletos().length;
   document.getElementById('e42-cad-modelos').style.display = faltam ? '' : 'none';
   document.getElementById('e42-cad-modelos').textContent = '⬇ Carregar / atualizar os modelos de 8h24 (' + faltam + ')';
-  e42AndRender();
   el.innerHTML = lista.length ? '<table class="val-table"><thead><tr><th>Turno</th><th>Escala</th><th>Horários</th><th>Carga</th><th>Empresa</th><th>Situação</th><th></th></tr></thead><tbody>' +
     lista.map(o => { const dias = o.dias || [], v = e42Valida(dias);
       return '<tr><td>' + e42Esc(o.turno || '') + '</td><td><b>' + e42Esc(o.nome) + '</b></td><td style="font-size:12px">' + e42Esc(e42Texto(dias)) + '</td>' +
@@ -7960,6 +8363,7 @@ async function jeIniciar() {
     st.grupos = Object.values(gmap).sort((a, b) => b.emps.length - a.emps.length);
     JE.estados[chave] = st;
   } else st.jaN = jaN;
+  st.devolvidos = jeCalcDevolvidos(pend, filial);
   JE.st = st;
   jeRender();
 }
@@ -7988,7 +8392,7 @@ function jeRender() {
     const tag = f === n ? '<span class="je-tag ok">✓ completo</span>' : f ? '<span class="je-tag falta">faltam ' + (n - f) + '</span>' : '<span class="je-tag">' + n + ' empregado' + (n > 1 ? 's' : '') + '</span>';
     return '<div class="je-esc ' + (st.ativo === g.id ? 'on' : '') + '" data-je-g="' + e42Esc(g.id) + '"><div class="je-tit"><div class="je-t1">' + e42Esc(g.titulo) + '</div><div class="je-t2">' + n + ' empregados · ' + e42Esc(g.sub) + '</div></div>' + tag + '<span class="je-seta">▶</span></div>';
   }).join('');
-  box.innerHTML =
+  box.innerHTML = jeAvisoDev() +
     '<div class="je-lead">Defina a nova escala de cada empregado da sua equipe, uma escala atual por vez. Vale a partir de <b>16/12/2026</b>.' + (st.jaN ? ' <span style="color:var(--text-dim)">(' + st.jaN + ' empregado' + (st.jaN > 1 ? 's' : '') + ' já com pedido enviado)</span>' : '') + '</div>' +
     '<details class="je-ajuda"><summary>Como funciona ▾</summary><div><b>1.</b> Clique em uma escala atual, à esquerda.<br><b>2.</b> À direita, abra a nova escala e confira quem vai para ela.<br><b>3.</b> Toque em <b>Aplicar</b>. Repita com as outras escalas atuais. Só depois que todos tiverem escala o botão <b>Enviar</b> libera.</div></details>' +
     '<div class="je-cols"><div><div class="je-h">Escala atual</div><div class="je-sub">Clique em uma para escolher a nova escala dela</div>' + esq + '</div>' +
@@ -8106,17 +8510,22 @@ function jorLinhaEscala42(s, isAdmin) {
     '<td style="font-size:12px">' + st + '</td>' + (isAdmin ? '<td style="white-space:nowrap">' + (s.status === 'pendente' ? '<button class="btn-ghost" style="font-size:12px" onclick="jorAdminAcao(\'' + jorEsc(s.id) + '\',\'concluir\')">✓ Feito no Fortes</button> ' +
       (s.email_enviado ? '<button class="btn-ghost" style="font-size:12px" onclick="jorAdminAcao(\'' + jorEsc(s.id) + '\',\'reenviar\')">Reenviar e-mail</button> ' : '') +
       '<button class="btn-ghost" style="font-size:12px" title="Devolve ao gestor só os empregados marcados; os demais continuam no pedido" onclick="jorDevAbrir(\'' + jorEsc(s.id) + '\')">↩ Devolver empregados</button> ' +
-      '<button class="btn-ghost" style="font-size:12px" onclick="jorAdminAcao(\'' + jorEsc(s.id) + '\',\'cancelar\')">Cancelar</button>' : '') + '</td>' : '') + '</tr>';
+      '<button class="btn-ghost" style="font-size:12px" onclick="jorAdminAcao(\'' + jorEsc(s.id) + '\',\'cancelar\')">Cancelar</button>'
+      : s.status === 'concluida' ? '<button class="btn-ghost" style="font-size:12px" title="Já feito no Fortes: depois de devolver, desfaça lá à mão" onclick="jorDevAbrir(\'' + jorEsc(s.id) + '\')">↩ Devolver empregados</button>' : '') + '</td>' : '') + '</tr>';
 }
 
 // ── duas abas dentro de Jornadas: "Jornadas atuais" (consulta) e "Nova escala 42h" ──
 function jorSub(qual) {
-  const nova = qual === 'nova';
-  document.getElementById('jor-view-atual').classList.toggle('active', !nova);
-  document.getElementById('jor-view-nova').classList.toggle('active', nova);
-  document.getElementById('jor-sub-atual').classList.toggle('active', !nova);
-  document.getElementById('jor-sub-nova').classList.toggle('active', nova);
-  if (nova) jeIniciar(); else window.scrollTo({ top: 0 });
+  if (qual === 'acomp' && !(currentUser && currentUser.filiais === null)) qual = 'atual';   // acompanhamento: só admin
+  if (qual !== 'nova' && qual !== 'acomp') qual = 'atual';
+  ['atual', 'nova', 'acomp'].forEach(q => {
+    document.getElementById('jor-view-' + q).classList.toggle('active', q === qual);
+    document.getElementById('jor-sub-' + q).classList.toggle('active', q === qual);
+  });
+  // no acompanhamento a tela mostra todas as filiais: o seletor de Filial some
+  if (qual === 'acomp') document.getElementById('jor-filial-box').style.display = 'none';
+  else document.getElementById('jor-filial-box').style.display = 'flex';
+  if (qual === 'nova') jeIniciar(); else if (qual === 'acomp') acCarregar(); else window.scrollTo({ top: 0 });
 }
 function jorFilialMudou() { renderJornadas(); if (document.getElementById('jor-view-nova').classList.contains('active')) jeIniciar(); }
 
@@ -8132,12 +8541,16 @@ function initJornadas() {
   jorFecharForm();
   renderJornadas();
   jorRenderSolicitacoes();
+  // v109: guia "Acompanhamento 42h" só para admin — sempre define (multi-login sem recarregar a página)
+  const bAc = document.getElementById('jor-sub-acomp');
+  if (currentUser.filiais === null) bAc.style.display = '';
+  else bAc.style.display = 'none';
   jorSub('atual');
 }
 function renderJornadas() {
   const filial = document.getElementById('jor-filial').value;
   const lista = (JORNADAS[filial] || []).filter(j => (j.empresa || 'GBEX') === currentEmpresa);
-  document.getElementById('jor-lista-qtd').textContent = '(' + lista.length + ')';
+  document.getElementById('jor-lista-qtd').textContent = lista.length + ' horário' + (lista.length === 1 ? '' : 's');
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   document.getElementById('jor-lista').innerHTML = lista.length ? `<table class="val-table"><thead><tr>
       <th>Cód. Fortes</th><th>Nome no Fortes</th><th>Dias</th><th>Entrada</th><th>Saída int.</th><th>Retorno</th><th>Saída</th><th>Horas/dia</th><th>Semana</th></tr></thead><tbody>` +
@@ -8153,6 +8566,7 @@ function renderJornadas() {
     .filter(f => f.filial === filial)
     .filter(f => !busca || f.nome.toUpperCase().includes(busca) || f.codigo.includes(busca))
     .sort((a, b) => a.nome.localeCompare(b.nome));
+  document.getElementById('jor-func-qtd').textContent = funcs.length + ' funcionário' + (funcs.length === 1 ? '' : 's') + (busca ? ' na busca' : '');
   document.getElementById('jor-func').innerHTML = funcs.length ? `<table class="val-table"><thead><tr>
       <th>Código</th><th>Nome</th><th>Setor</th><th>Jornada atual</th><th>Horário</th><th></th></tr></thead><tbody>` +
     funcs.map(f => {
@@ -8608,9 +9022,10 @@ function bkInfo() {
   if (elEmp) elEmp.textContent = currentEmpresa;
 }
 async function bkLerTabelas(file, progresso) {
-  const QUER = { EPG: ['CODIGO','PIS','DTRESCISAO','NOME'], HOR: ['CODIGO','NOME','ESCALA'], DHO: ['HOR_CODIGO','ORDEM'],
-                 TDH: ['DHO_HOR_CODIGO','DHO_ORDEM','BTPINICIAL','BTPFINAL','TURNO'], SEP: ['EPG_CODIGO','DATA','HOR_CODIGO','BATEPONTO'] };
-  const out = { EPG: [], HOR: [], DHO: [], TDH: [], SEP: [] }; let empresa = '';
+  const QUER = { EPG: ['CODIGO','PIS','DTRESCISAO','NOME','DTADMISSAO'], HOR: ['CODIGO','NOME','ESCALA'], DHO: ['HOR_CODIGO','ORDEM'],
+                 TDH: ['DHO_HOR_CODIGO','DHO_ORDEM','BTPINICIAL','BTPFINAL','TURNO'], SEP: ['EPG_CODIGO','DATA','HOR_CODIGO','BATEPONTO','LOT_CODIGO','CAR_CODIGO'],
+                 LOT: ['CODIGO','NOME','LOT_CODIGO_MAE'], CAR: ['CODIGO','NOME'] };   // v110: lotação (filial › setor) e cargo
+  const out = { EPG: [], HOR: [], DHO: [], TDH: [], SEP: [], LOT: [], CAR: [] }; let empresa = '';
   const dec = v => v === '@' ? null : v.replace(/\$([0-9A-F]{2})/g, (m, x) => String.fromCharCode(parseInt(x, 16)));
   let cur = null, idx = null, pend = null, resto = '';
   const td = new TextDecoder('latin1');
@@ -8684,20 +9099,152 @@ function bkMontar(t) {
   Object.values(J).forEach(l => l.sort((a, b) => a.grupo.localeCompare(b.grupo)));
   return { emp, J, F, pisDif, qtdFunc: Object.keys(F).length };
 }
-async function bkAnalisar() {
-  const inp = document.getElementById('bk-arquivo'), out = document.getElementById('bk-preview');
-  bkResultado = null; if (!inp.files.length) return;
-  if (typeof fflate === 'undefined') { out.innerHTML = '<span style="color:var(--red)">Biblioteca de leitura de .zip não carregou — recarregue a página (Ctrl+F5).</span>'; return; }
-  const file = inp.files[0];
-  out.innerHTML = 'Lendo o backup... <b id="bk-pct">0%</b> <span style="color:var(--text-dim)">(o da GBEX pode levar 1 a 2 minutos)</span>';
-  try {
-    const t = await bkLerTabelas(file, f => { const e = document.getElementById('bk-pct'); if (e) e.textContent = Math.round(f * 100) + '%'; });
-    if (!t.HOR.length || !t.SEP.length) throw new Error('não encontrei as tabelas de horário — confira se é o backup do Fortes Ponto');
+// ═════════════ v110 — EMPREGADOS pelo backup do Fortes Ponto (Cadastros → Backup do Fortes) ═════════════
+// O mesmo arquivo que já atualizava jornadas e PIS agora também compara a LISTA de empregados:
+// novos no Fortes, desligados no Fortes, mudança de filial/setor/nome, quem não bate mais ponto e cargo diferente.
+// Filial e setor vêm da lotação do Fortes (tabela LOT): "UF › FILIAL - X › SETOR" (na GBLOG a filial vem sem o "FILIAL - ").
+// Nada é gravado sem a marcação e a confirmação do admin; grava em /funcionarios (camada de ajustes) por fcGravar, um por vez.
+let bkTabelas = null, BKF = null;
+const BKF_GRUPOS = [
+  { g: 'novos',   t: 'Novos no Fortes (não estão no app)', d: 'Entram no app com nome, PIS, filial, setor, cargo e admissão do Fortes.', marcado: true },
+  { g: 'deslig',  t: 'Desligados no Fortes que ainda estão ativos no app', d: 'Saem da lista do app (o histórico fica guardado).', marcado: true },
+  { g: 'mudou',   t: 'Mudaram de filial, setor ou nome', d: 'O cadastro do app passa a ficar igual ao do Fortes.', marcado: true },
+  { g: 'naoBate', t: 'Não batem mais ponto no Fortes', d: 'Continuam ativos no Fortes, mas sem bater ponto. Marque só quem deve sair da lista do app.', marcado: false },
+  { g: 'cargo',   t: 'Cargo diferente do Fortes', d: 'Diferença de grafia é comum: marque só o que quiser corrigir.', marcado: false }
+];
+function bkfResetar() { bkTabelas = null; BKF = null; }
+function bkNorm(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ').trim(); }
+function bkData(s) { const m = /^(\d{4})(\d{2})(\d{2})/.exec(s || ''); return m && m[1] !== '1899' ? m[1] + '-' + m[2] + '-' + m[3] : ''; }
+function bkConhecidos(campo) {
+  const s = new Set();
+  FUNCIONARIOS.forEach(f => { if (f[campo]) s.add(f[campo]); });
+  Object.values(FUNC_BASE).forEach(f => { if (f && f[campo]) s.add(f[campo]); });
+  if (campo === 'filial') Object.keys(JORNADAS).forEach(k => s.add(k));
+  return [...s];
+}
+// nome da lotação do Fortes → nome que o app já usa (mesma grafia), acrescentando "FILIAL - " quando faltar
+function bkFilialApp(nome, conhecidas) {
+  const n = String(nome || '').trim().toUpperCase(); if (!n) return '';
+  const cand = [n]; if (n !== 'MATRIZ' && !n.startsWith('FILIAL - ')) cand.push('FILIAL - ' + n);
+  for (const c of cand) { const k = conhecidas.find(x => bkNorm(x) === bkNorm(c)); if (k) return k; }
+  return cand[cand.length - 1];
+}
+function bkSetorApp(nome, conhecidos) {
+  const n = String(nome || '').trim().toUpperCase(); if (!n) return '';
+  return conhecidos.find(x => bkNorm(x) === bkNorm(n)) || n;
+}
+function bkFuncionarios(t) {
+  const emp = t.empresa === 'GBLOG' ? 'GBLOG' : 'GBEX', pref = emp === 'GBLOG' ? 'GBLOG_' : '';
+  const filiais = bkConhecidos('filial'), setores = bkConhecidos('setor');
+  const lot = {}; (t.LOT || []).forEach(x => { lot[x.CODIGO] = x; });
+  const car = {}; (t.CAR || []).forEach(x => { car[x.CODIGO] = String(x.NOME || '').trim().toUpperCase(); });
+  const hoje = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+  const sep = {}; t.SEP.forEach(x => { if ((x.DATA || '') <= hoje && (!sep[x.EPG_CODIGO] || (x.DATA || '') > (sep[x.EPG_CODIGO].DATA || ''))) sep[x.EPG_CODIGO] = x; });
+  const F = {};
+  t.EPG.forEach(e => {
+    const s = sep[e.CODIGO] || {}, L = lot[s.LOT_CODIGO] || {}, M = lot[L.LOT_CODIGO_MAE] || {};
+    F[pref + e.CODIGO] = { codigo: pref + e.CODIGO, nome: String(e.NOME || '').trim().toUpperCase(), pis: String(e.PIS || '').replace(/\D/g, ''), admissao: bkData(e.DTADMISSAO),
+      desligado: e.DTRESCISAO ? (bkData(e.DTRESCISAO) || 'sim') : '', bate: s.BATEPONTO === '1',
+      filial: M.NOME ? bkFilialApp(M.NOME, filiais) : '', setor: L.NOME ? bkSetorApp(L.NOME, setores) : '', cargo: car[s.CAR_CODIGO] || '' };
+  });
+  const app = {}; FUNCIONARIOS.filter(f => (f.empresa || 'GBEX') === emp).forEach(f => { app[f.codigo] = f; });
+  const ho = new Set(HO_FUNCIONARIOS.map(h => h.codigo));
+  const fil = (a) => String(a.filial || '').replace('FILIAL - ', '') + (a.setor ? ' · ' + a.setor : '');
+  const G = { novos: [], deslig: [], mudou: [], naoBate: [], cargo: [], ausentes: [] };
+  let ativosFortes = 0;
+  Object.values(F).forEach(x => {
+    if (!x.desligado && x.bate) ativosFortes++;
+    const a = app[x.codigo];
+    if (!a) {
+      if (x.desligado || !x.bate) return;
+      if (!x.filial) { G.ausentes.push({ c: x.codigo, nome: x.nome, de: 'novo no Fortes, sem lotação (filial) — cadastre à mão' }); return; }
+      const reg = { nome: x.nome, empresa: emp, filial: x.filial, setor: x.setor, ativo: true, origem: 'backup do Fortes' };
+      if (x.cargo) reg.cargo = x.cargo; if (x.pis.length === 11) reg.pis = x.pis; if (x.admissao) reg.admissao = x.admissao;
+      const antes = FUNC_BANCO[x.codigo] && FUNC_BANCO[x.codigo].ativo === false;
+      G.novos.push({ c: x.codigo, nome: x.nome, de: '', para: fil(x) + (x.cargo ? ' · ' + x.cargo : ''), nota: antes ? 'estava desativado no app — volta a ficar ativo' : '', reg });
+      return;
+    }
+    if (x.desligado) { G.deslig.push({ c: x.codigo, nome: a.nome, de: fil(a), para: 'desligado no Fortes' + (x.desligado !== 'sim' ? ' em ' + fmtData(x.desligado) : ''), reg: { ativo: false, desligado_fortes: x.desligado } }); return; }
+    if (!x.bate) { G.naoBate.push({ c: x.codigo, nome: a.nome, de: fil(a), para: 'não bate ponto no Fortes', nota: ho.has(x.codigo) ? 'está no home office do app' : '', reg: { ativo: false } }); return; }
+    const mud = {}, txt = [];
+    if (x.filial && bkNorm(x.filial) !== bkNorm(a.filial)) { mud.filial = x.filial; txt.push('filial'); }
+    if (x.setor && bkNorm(x.setor) !== bkNorm(a.setor)) { mud.setor = x.setor; txt.push('setor'); }
+    if (x.nome && bkNorm(x.nome) !== bkNorm(a.nome)) { mud.nome = x.nome; txt.push('nome'); }
+    if (txt.length) G.mudou.push({ c: x.codigo, nome: a.nome, de: fil(a) + (mud.nome ? ' · ' + a.nome : ''), para: fil({ filial: mud.filial || a.filial, setor: mud.setor || a.setor }) + (mud.nome ? ' · ' + mud.nome : ''), nota: 'muda: ' + txt.join(', '), reg: mud });
+    if (x.cargo && bkNorm(x.cargo) !== bkNorm(a.cargo)) G.cargo.push({ c: x.codigo, nome: a.nome, de: a.cargo || 'sem cargo', para: x.cargo, reg: { cargo: x.cargo } });
+  });
+  Object.values(app).forEach(a => { if (!F[a.codigo]) G.ausentes.push({ c: a.codigo, nome: a.nome, de: fil(a) + ' — está no app, mas não existe neste backup' }); });
+  Object.values(G).forEach(l => l.sort((p, q) => String(p.de).localeCompare(String(q.de)) || String(p.nome).localeCompare(String(q.nome))));
+  return { emp, G, ativosFortes, totalApp: Object.keys(app).length };
+}
+function bkfPreparar(t) {
+  const r = bkFuncionarios(t), sel = new Set();
+  BKF_GRUPOS.forEach(x => { if (x.marcado) r.G[x.g].forEach(i => sel.add(x.g + '|' + i.c)); });
+  BKF = { ...r, sel, gravando: false };
+}
+function bkfHTML() {
+  if (!BKF) return '';
+  const n = BKF.sel.size;
+  const grupo = x => {
+    const l = BKF.G[x.g]; if (!l.length) return '';
+    const todos = l.every(i => BKF.sel.has(x.g + '|' + i.c));
+    return '<details class="bkf-g"' + (x.marcado ? ' open' : '') + '><summary><label class="bkf-gl" onclick="event.stopPropagation()"><input type="checkbox" class="bkf-gk" data-g="' + x.g + '"' + (todos ? ' checked' : '') + '> <b>' + cadEsc(x.t) + '</b> <span class="bkf-n">' + l.length + '</span></label><span class="bkf-d">' + cadEsc(x.d) + '</span></summary>' +
+      '<div class="bkf-lista">' + l.map(i => '<label class="bkf-i"><input type="checkbox" class="bkf-ck" data-k="' + cadEsc(x.g + '|' + i.c) + '"' + (BKF.sel.has(x.g + '|' + i.c) ? ' checked' : '') + '>' +
+        '<span class="bkf-nm"><b>' + cadEsc(i.nome) + '</b><small>' + cadEsc(i.c) + '</small></span><span class="bkf-mud">' + (i.de ? cadEsc(i.de) + ' → ' : '') + '<b>' + cadEsc(i.para) + '</b>' + (i.nota ? '<small>' + cadEsc(i.nota) + '</small>' : '') + '</span></label>').join('') + '</div></details>';
+  };
+  const aus = BKF.G.ausentes.length ? '<details class="bkf-g"><summary><span class="bkf-gl"><b>Para conferir à mão</b> <span class="bkf-n">' + BKF.G.ausentes.length + '</span></span><span class="bkf-d">Só aviso — nada é gravado.</span></summary><div class="bkf-lista">' +
+    BKF.G.ausentes.map(i => '<div class="bkf-i"><span class="bkf-nm"><b>' + cadEsc(i.nome) + '</b><small>' + cadEsc(i.c) + '</small></span><span class="bkf-mud">' + cadEsc(i.de) + '</span></div>').join('') + '</div></details>' : '';
+  const nada = BKF_GRUPOS.every(x => !BKF.G[x.g].length);
+  return '<div class="bkf"><div class="bkf-t">👥 Empregados — ' + cadEsc(BKF.emp) + '</div>' +
+    '<div class="bkf-s">No Fortes: <b>' + BKF.ativosFortes + '</b> ativos que batem ponto · no app hoje: <b>' + BKF.totalApp + '</b>. Marque o que deve ser atualizado; nada é gravado antes de clicar em Gravar.</div>' +
+    (nada ? '<div class="bkf-ok">✓ A lista de empregados do app já está igual ao Fortes.</div>' : BKF_GRUPOS.map(grupo).join('')) + aus +
+    (nada ? '' : '<button class="btn-afdt" id="bkf-gravar" onclick="bkfGravar()"' + (n && !BKF.gravando ? '' : ' disabled') + '>Gravar ' + n + ' alteração(ões) marcada(s)</button>') + '</div>';
+}
+function bkfLigar() {
+  const out = document.getElementById('bk-preview'); if (!out || out.dataset.bkf) return;
+  out.dataset.bkf = '1';
+  out.addEventListener('change', ev => {
+    const t = ev.target; if (!BKF || BKF.gravando) return;
+    if (t.classList.contains('bkf-ck')) { if (t.checked) BKF.sel.add(t.dataset.k); else BKF.sel.delete(t.dataset.k); bkfAtualizar(); }
+    else if (t.classList.contains('bkf-gk')) { BKF.G[t.dataset.g].forEach(i => { const k = t.dataset.g + '|' + i.c; if (t.checked) BKF.sel.add(k); else BKF.sel.delete(k); }); bkfAtualizar(); }
+  });
+}
+// redesenha só a parte de empregados, mantendo quais grupos estão abertos
+function bkfAtualizar() {
+  const box = document.getElementById('bkf-box'); if (!box) return;
+  const abertos = [...box.querySelectorAll('details.bkf-g')].map(d => d.open);
+  box.innerHTML = bkfHTML();
+  box.querySelectorAll('details.bkf-g').forEach((d, i) => { if (abertos[i] !== undefined) d.open = abertos[i]; });
+}
+async function bkfGravar() {
+  if (!cadEhAdmin() || !BKF || BKF.gravando || !BKF.sel.size) return;
+  const porCod = {}, cont = {};
+  BKF_GRUPOS.forEach(x => BKF.G[x.g].forEach(i => { if (!BKF.sel.has(x.g + '|' + i.c)) return; porCod[i.c] = { ...(porCod[i.c] || {}), ...i.reg }; cont[x.g] = (cont[x.g] || 0) + 1; }));
+  const linhas = BKF_GRUPOS.filter(x => cont[x.g]).map(x => '• ' + x.t + ': ' + cont[x.g]).join('\n');
+  if (!confirm('Atualizar a lista de empregados da ' + BKF.emp + ' pelo backup do Fortes?\n\n' + linhas + '\n\nTodos os gestores passam a ver a lista nova na próxima vez que entrarem.')) return;
+  BKF.gravando = true; bkfAtualizar();
+  let ok = 0; const falhas = [];
+  for (const [cod, reg] of Object.entries(porCod)) {
+    try { await fcGravar(cod, reg); ok++; } catch (e) { falhas.push(cod); }
+  }
+  BKF.gravando = false;
+  showToast(falhas.length ? '⚠️ ' + ok + ' empregado(s) atualizado(s); não foi possível gravar ' + falhas.length + ' (' + falhas.slice(0, 8).join(', ') + (falhas.length > 8 ? '…' : '') + '). Eles continuam marcados — tente de novo.'
+    : '✅ ' + ok + ' empregado(s) atualizado(s) pelo backup do Fortes.', falhas.length ? 'error' : 'success');
+  const ficam = new Set(falhas), selAntes = BKF.sel;
+  bkfPreparar(bkTabelas);
+  BKF.sel = new Set([...selAntes].filter(k => ficam.has(k.split('|').slice(1).join('|'))));
+  bkRender();
+}
+
+// v110: desenha o resultado do backup (empregados + jornadas + PIS) a partir das tabelas lidas (bkTabelas)
+function bkRender() {
+  const out = document.getElementById('bk-preview'), t = bkTabelas; if (!out || !t) return;
+  bkfLigar();
     const r = bkMontar(t); bkResultado = r;
     const atual = Object.values(JORNADAS).flat().filter(j => (j.empresa || 'GBEX') === r.emp).length;
     const novo = Object.values(r.J).flat().length;
     const mudou = Object.keys({ ...JORNADA_FUNC, ...r.F }).filter(c => (c.startsWith('GBLOG_') ? 'GBLOG' : 'GBEX') === r.emp && JORNADA_FUNC[c] !== r.F[c]);
-    out.innerHTML = '<b>Empresa: ' + r.emp + '</b> · ' + r.qtdFunc + ' funcionário(s) com jornada · ' + novo + ' horário(s) em uso (hoje no app: ' + atual + ')<br>' +
+    out.innerHTML = '<div id="bkf-box">' + bkfHTML() + '</div><div class="bkf-t" style="margin-top:18px">🗓️ Jornadas e PIS — ' + cadEsc(r.emp) + '</div><b>Empresa: ' + r.emp + '</b> · ' + r.qtdFunc + ' funcionário(s) com jornada · ' + novo + ' horário(s) em uso (hoje no app: ' + atual + ')<br>' +
       '<b style="color:var(--yellow)">' + mudou.length + '</b> funcionário(s) com jornada diferente da que está no app' +
       (mudou.length ? '<div style="max-height:140px;overflow-y:auto;border:1px solid var(--border);border-radius:6px;padding:6px 8px;margin:6px 0;font-size:12px;background:var(--surface2)">' +
         mudou.slice(0, 300).map(c => { const f = FUNCIONARIOS.find(x => x.codigo === c) || {}; return cadEsc(c + ' ' + (f.nome || '') + ': ' + (JORNADA_FUNC[c] || '—') + ' → ' + (r.F[c] || 'sem jornada')); }).join('<br>') + '</div>' : '<br>') +
@@ -8706,6 +9253,17 @@ async function bkAnalisar() {
       (r.pisDif.length ? '<div style="max-height:140px;overflow-y:auto;border:1px solid var(--border);border-radius:6px;padding:6px 8px;margin:6px 0;font-size:12px;background:var(--surface2)">' +
         r.pisDif.map(x => cadEsc(x.codigo + ' ' + x.nome + ': ' + (x.atual || 'sem PIS') + ' → ' + x.fortes)).join('<br>') + '</div>' +
         '<button class="btn-afdt" onclick="bkGravarPis()">Corrigir ' + r.pisDif.length + ' PIS</button>' : '');
+}
+async function bkAnalisar() {
+  const inp = document.getElementById('bk-arquivo'), out = document.getElementById('bk-preview');
+  bkResultado = null; bkfResetar(); if (!inp.files.length) return;
+  if (typeof fflate === 'undefined') { out.innerHTML = '<span style="color:var(--red)">Biblioteca de leitura de .zip não carregou — recarregue a página (Ctrl+F5).</span>'; return; }
+  const file = inp.files[0];
+  out.innerHTML = 'Lendo o backup... <b id="bk-pct">0%</b> <span style="color:var(--text-dim)">(o da GBEX pode levar 1 a 2 minutos)</span>';
+  try {
+    const t = await bkLerTabelas(file, f => { const e = document.getElementById('bk-pct'); if (e) e.textContent = Math.round(f * 100) + '%'; });
+    if (!t.HOR.length || !t.SEP.length) throw new Error('não encontrei as tabelas de horário — confira se é o backup do Fortes Ponto');
+    bkTabelas = t; bkfPreparar(t); bkRender();
   } catch (e) { out.innerHTML = '<span style="color:var(--red)">Erro ao ler o backup: ' + cadEsc(e.message) + '</span>'; }
 }
 async function bkGravarJornadas() {
